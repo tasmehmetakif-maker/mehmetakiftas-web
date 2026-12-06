@@ -8,9 +8,9 @@
 <meta name="text-scale" content="scale" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ağnene Traverten Alanı-Otlukbeli (Erzincan) — 3B Model</title>
-<meta name="description" content="Otlukbeli Gölü (Erzincan) yakınındaki güncel traverten oluşum alanı Ağnene’nin (~1860–1980 m) yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı)." />
+<meta name="description" content="Otlukbeli Gölü (Erzincan) yakınındaki güncel traverten oluşum alanı Ağnene’nin (~1930–2045 m) yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı)." />
 <meta property="og:title" content="Ağnene Traverten Alanı (Otlukbeli, Erzincan) — İnteraktif 3B Model" />
-<meta property="og:description" content="Otlukbeli Gölü (Erzincan) yakınındaki güncel traverten oluşum alanı Ağnene’nin (~1860–1980 m) yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı)." />
+<meta property="og:description" content="Otlukbeli Gölü (Erzincan) yakınındaki güncel traverten oluşum alanı Ağnene’nin (~1930–2045 m) yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı)." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://mehmetakiftas.com/agnene/" />
 <meta property="og:image" content="https://mehmetakiftas.com/agnene-onizleme.jpg" />
@@ -22,7 +22,7 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <meta name="theme-color" content="#0C0E0D" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Ağnene Traverten Alanı-Otlukbeli (Erzincan) — İHA fotogrametrisi 3B modeli","description":"Otlukbeli Gölü (Erzincan) yakınındaki güncel traverten oluşum alanı Ağnene’nin (~1860–1980 m) yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı).","url":"https://mehmetakiftas.com/agnene/","image":"https://mehmetakiftas.com/agnene-onizleme.jpg","creator":{"@type":"Person","name":"Mehmet Akif Taş"},"measurementTechnique":"SfM–MVS fotogrametri (Agisoft Metashape)","keywords":["fotogrametri","3B model","SfM","DEM","ortofoto","Gaussian Splatting","jeomorfoloji"],"isAccessibleForFree":true,"dateCreated":"2026-06-15","spatialCoverage":{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":40.026931,"longitude":39.965006}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Ağnene Traverten Alanı-Otlukbeli (Erzincan) — İHA fotogrametrisi 3B modeli","description":"Otlukbeli Gölü (Erzincan) yakınındaki güncel traverten oluşum alanı Ağnene’nin (~1930–2045 m) yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı).","url":"https://mehmetakiftas.com/agnene/","image":"https://mehmetakiftas.com/agnene-onizleme.jpg","creator":{"@type":"Person","name":"Mehmet Akif Taş"},"measurementTechnique":"SfM–MVS fotogrametri (Agisoft Metashape)","keywords":["fotogrametri","3B model","SfM","DEM","ortofoto","Gaussian Splatting","jeomorfoloji"],"isAccessibleForFree":true,"dateCreated":"2026-06-15","spatialCoverage":{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":40.026931,"longitude":39.965006}}}</script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261112" />
 <link rel="stylesheet" href="/tokens.css?v=20261112" />
 <!-- model anahtarı (Worker) ve bot denetimi (Turnstile) için bağlantı erken kurulur -->
@@ -31,7 +31,7 @@
 <!-- OpenSeadragon yalnız Ortofoto/DEM sekmesinde gerekir: ayrıştırmayı durdurmasın (defer; sıra korunur) -->
 <script defer src="/vendor/openseadragon@4.1.0/build/openseadragon/openseadragon.min.js"></script>
 <script defer src="../openseadragon-scalebar.js"></script>
-<script src="../i18n.js?v=20261112"></script>
+<script src="../i18n.js?v=20261117"></script>
 <script>/* Sekme başlığı dile göre: "<model adı> — 3B Model" / "<model name> — 3D Model" */
 (function () { function tt() { if (!window.T) return; var n = window.T('ak.mn.agnene'); if (n && n.indexOf('ak.mn.') !== 0) document.title = n + ' — ' + window.T('tab.model'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tt); else tt(); window.addEventListener('langchange', tt); })();</script>
@@ -63,10 +63,17 @@
   #lang-switch { --ls-line:var(--rule); --ls-bg:transparent; --ls-fg:var(--fg2); --ls-on-bg:var(--bone); --ls-on-fg:var(--ink); --ls-radius:0; font-family:var(--mono); }
   .homelink { color:var(--fg2); background:transparent; border:1px solid var(--rule); padding:8px 12px 7px; border-radius:0; font:500 .6562rem/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; text-decoration:none; white-space:nowrap; cursor:pointer; transition:color .25s ease, border-color .25s ease; }
   .homelink:hover { color:var(--bone); border-color:var(--rule2); }
+  /* Konum (Google Haritalar, uydu): iğne simgesi + etiket; dar ekranda yalnız simge (adı aria-label taşır). */
+  .maplink { display:inline-flex; align-items:center; gap:6px; }
+  .maplink .pin { width:.5625rem; height:.75rem; flex:0 0 auto; color:var(--accent); }
+  .maplink:hover .pin { color:var(--bone); }
   .view { position:fixed; top:var(--hdr); left:0; right:0; bottom:var(--vg-ftr, 0px); display:none; }
   .view.active { display:block; }
-  /* Dar ekran (≤760 px): iki satır — 1) başlık (…) + TR-EN/Portföy, 2) yatay kaydırılan sekmeler. */
-  @media (max-width:760px){
+  /* Dar ekran (≤64rem = 16 px kökte 1024 px): iki satır — 1) başlık (…) + TR-EN/Konum/Portföy, 2) yatay kaydırılan
+     sekmeler. Eşik rem: metin ölçeği büyük olan cihazda (ör. Windows %131 → 1rem 21 px) eşik de büyür; üst çubuk tek
+     satıra sığmazken iki satıra geçer (eski 760 px eşikte 768–1024 px arasında başlık 0–228 px'e düşüyordu). */
+  @media (max-width:30rem){ .maplink .maplbl { display:none; } }   /* telefonda Konum yalnız simge (adı aria-label'da) */
+  @media (max-width:64rem){
     :root { --hdr:5rem; }
     #tabs { flex-wrap:wrap; align-content:center; row-gap:6px; column-gap:6px; padding:6px 10px; }
     #tabs h1 { flex:1 1 0; font-size:.9375rem; margin-right:0; }
@@ -74,6 +81,7 @@
     .tabbar { gap:2px; }
     .tab { padding:8px 9px 7px; font-size:.625rem; letter-spacing:.08em; }
     .homelink { padding:7px 9px 6px; font-size:.5938rem; }
+    .maplink .pin { width:.625rem; height:.8125rem; }
   }
   /* İki dilli satır içi metinler (künye değerleri, "Bu nedir?"): i18n.js <html lang>'ı değiştirir. */
   .l-en { display:none; }
@@ -222,6 +230,7 @@
     </div>
     <div class="hdr-right">
       <span id="lang-switch"></span>
+      <a href="https://www.google.com/maps/place/40.026931,39.965006/@40.026931,39.965006,1600m/data=!3m1!1e3" class="homelink maplink" target="_blank" rel="noopener" data-i18n-aria="nav.map.t" data-i18n-title="nav.map.t" title="Konumu Google Haritalar'da uydu görüntüsü üzerinde göster (yeni sekmede açılır)" aria-label="Konumu Google Haritalar'da uydu görüntüsü üzerinde göster (yeni sekmede açılır)"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 .75A5.25 5.25 0 0 0 .75 6c0 3.9 5.25 9.25 5.25 9.25S11.25 9.9 11.25 6A5.25 5.25 0 0 0 6 .75Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6" r="1.9" fill="currentColor"/></svg><span class="maplbl" data-i18n="nav.map">Konum</span></a>
       <a href="/" class="homelink" data-i18n="nav.portfolio" data-i18n-title="nav.portfolio.t" title="Akademik portföy / tüm modeller">Portföy</a>
     </div>
   </header>
@@ -296,7 +305,8 @@
       <div class="row"><span data-i18n="info.location">Konum</span><span><span class="l-tr">40,0269°K, 39,9650°D</span><span class="l-en">40.0269°N, 39.9650°E</span></span></div>
       <div class="row"><span data-i18n="info.crs">Koordinat sistemi</span><span>UTM 37N · EPSG:32637</span></div>
       <div class="row"><span data-i18n="info.area">Kapsanan alan</span><span>≈ 791 × 868 m</span></div>
-      <div class="row"><span data-i18n="info.elevrange">Yükseklik aralığı</span><span>1864 – 1980 m</span></div>
+      <div class="row"><span data-i18n="info.elevrange">Yükseklik aralığı</span><span>1929 – 2045 m</span></div>
+      <div class="row"><span data-i18n="info.vref">Düşey referans</span><span><span class="l-tr">Deniz seviyesi (EGM2008) · Copernicus GLO-30'a göre düzeltildi (±1,5 m)</span><span class="l-en">Mean sea level (EGM2008) · corrected to Copernicus GLO-30 (±1.5 m)</span></span></div>
       <div class="row"><span data-i18n="info.relief">Rölyef (fark)</span><span>≈ 116 m</span></div>
       <div class="row"><span data-i18n="info.gsd">Çözünürlük (GSD)</span><span><span class="l-tr">≈ 6,9 cm/piksel</span><span class="l-en">≈ 6.9 cm/px</span></span></div>
       <div class="row"><span data-i18n="info.camera">Kamera</span><span>DJI FC3582</span></div>
@@ -330,7 +340,7 @@
     <div id="dem-legend" class="maplegend">
       <div class="leg" data-leg="dem">
         <div class="lt" data-i18n="leg.elev">Yükseklik (m)</div>
-        <div class="lbar"><div class="lg lg-dem"></div><div class="ll"><span>1980</span><span>1922</span><span>1864</span></div></div>
+        <div class="lbar"><div class="lg lg-dem"></div><div class="ll"><span>2045</span><span>1987</span><span>1929</span></div></div>
       </div>
       <div class="leg" data-leg="contour" style="display:none">
         <div class="lt" data-i18n="leg.contour">Eşyükselti</div>
@@ -388,7 +398,7 @@
       <div id="cmp-legend" class="maplegend">
         <div class="leg" data-leg="dem">
           <div class="lt" data-i18n="leg.elev">Yükseklik (m)</div>
-          <div class="lbar"><div class="lg lg-dem"></div><div class="ll"><span>1980</span><span>1922</span><span>1864</span></div></div>
+          <div class="lbar"><div class="lg lg-dem"></div><div class="ll"><span>2045</span><span>1987</span><span>1929</span></div></div>
         </div>
         <div class="leg" data-leg="slope" style="display:none">
           <div class="lt" data-i18n="leg.slope">Eğim (°)</div>
@@ -512,7 +522,7 @@
   // ECDH ile sarılı alır, dışa aktarılamayan anahtarla çözer. API sayfaya bir kez verilir (__vgTake). =====
   const VG = window.__vgTake ? window.__vgTake() : null;
   const SLUG = 'agnene';
-  const ASSET_V = {"low":"6bcb97837e","medium":"1bc43db9a2","high":"9ce8d4e20a","ultra":"43985e67fb","ortho":"463d0f56ce","dem_relief":"06b3a4907e","slope":"7dc164c767","aspect":"5d01db51ef","contour_overlay":"277c4cfcf0","contour":"85e2bc71ec","foto":"71fe48a219"};      // varlık → R2 ETag'in ilk 10'u (?v=): dosya değişince URL değişir
+  const ASSET_V = {"low":"6bcb97837e","medium":"1bc43db9a2","high":"9ce8d4e20a","ultra":"43985e67fb","ortho":"463d0f56ce","dem_relief":"06b3a4907e","slope":"7dc164c767","aspect":"5d01db51ef","contour_overlay":"fd6bc04e68","contour":"89b1728efe","foto":"71fe48a219"};      // varlık → R2 ETag'in ilk 10'u (?v=): dosya değişince URL değişir
   const base = name => name.split('?')[0].replace(/\.[^.]+$/, '');   // 'medium.glb' → 'medium'
   const CRYPTO_OK = !!(VG && window.isSecureContext !== false && window.crypto && window.crypto.subtle);
 
@@ -701,7 +711,12 @@
     }
     const measureGroup = new THREE.Group(); scene.add(measureGroup);
     let measuring = false, mpts = [], volMode = false, vpts = [], elevMode = false, areaMode = false, apts = [];
-    const MIDZ = 1922;  // model orta rakımı (m, deniz seviyesinden); null ise bağıl yükseklik
+    const MIDZ = 1986.7;  // model orta rakımı (m, deniz seviyesinden); null ise bağıl yükseklik
+    // Yükseklik düzeltmesi (Copernicus GLO-30 / EGM2008'e çakıştırma): eğik modellerde konuma bağlı düzlem terimi
+    const ZTX = 0, ZTZ = 0;
+    // p: SAHNE koordinatı. frame() modeli sınır kutusu merkezine taşır; tüm kalite düzeyleri bu merkezde ±0,1 m çakışır
+    // (Polat "En Yüksek" GLB'si yerelde ~590 m yukarıda kayıtlı, sahnede yine aynı yere oturur) → worldToLocal KULLANMA.
+    const absZ = p => p.y + MIDZ + ZTX * p.x + ZTZ * p.z;   // deniz seviyesinden rakım (m)
     const readout = document.getElementById('measure-readout');
     function clearMeasure(){ measureGroup.clear(); mpts = []; readout.replaceChildren(); readout.style.display = 'none'; }
     // Ölçüm işaretleri ekranda SABİT boyutta (yarıçap DOT_PX piksel): birim küre her karede kamera uzaklığına göre
@@ -782,7 +797,8 @@
       if(pts.length < 2 || !profPanel) return;
       const cv = document.getElementById('profile-canvas'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, pad = 62;
       ctx.clearRect(0, 0, W, H);
-      const ys = pts.map(p => p.y), dmax = pts[pts.length - 1].d || 1;
+      // Rakım: düzeltilmiş mutlak yükseklik (MIDZ varsa), yoksa bağıl y
+      const ys = pts.map(p => (MIDZ != null) ? absZ(p.p) : p.y), dmax = pts[pts.length - 1].d || 1;
       let ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
       if(ymax - ymin < 1){ ymax += 1; ymin -= 1; }
       const X = d => pad + d / dmax * (W - pad - 16), Y = y => H - pad - (y - ymin) / (ymax - ymin) * (H - pad - 18);
@@ -790,14 +806,14 @@
       ctx.beginPath(); ctx.moveTo(pad, 12); ctx.lineTo(pad, H - pad); ctx.lineTo(W - 8, H - pad); ctx.stroke();
       const grad = ctx.createLinearGradient(0, 12, 0, H - pad);
       grad.addColorStop(0, 'rgba(255,106,61,.42)'); grad.addColorStop(1, 'rgba(255,106,61,.03)');
-      ctx.beginPath(); ctx.moveTo(X(pts[0].d), Y(pts[0].y));
-      pts.forEach(p => ctx.lineTo(X(p.d), Y(p.y)));
+      ctx.beginPath(); ctx.moveTo(X(pts[0].d), Y(ys[0]));
+      pts.forEach((p, i) => ctx.lineTo(X(p.d), Y(ys[i])));
       ctx.lineTo(X(dmax), H - pad); ctx.lineTo(pad, H - pad); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(X(pts[0].d), Y(pts[0].y));
-      pts.forEach(p => ctx.lineTo(X(p.d), Y(p.y)));
+      ctx.beginPath(); ctx.moveTo(X(pts[0].d), Y(ys[0]));
+      pts.forEach((p, i) => ctx.lineTo(X(p.d), Y(ys[i])));
       ctx.strokeStyle = '#FF6A3D'; ctx.lineWidth = 2.5; ctx.stroke();
-      const off = (MIDZ != null) ? MIDZ : 0;
-      lastProfile = pts.map(p => ({ d: +p.d.toFixed(2), z: +(p.y + off).toFixed(2) }));
+      const off = 0;   // ys zaten mutlak (düzeltilmiş) rakım
+      lastProfile = pts.map((p, i) => ({ d: +p.d.toFixed(2), z: +ys[i].toFixed(2) }));
       ctx.fillStyle = '#A9ACA5'; ctx.font = "14px 'IBM Plex Mono', ui-monospace, monospace";
       ctx.textAlign = 'right'; ctx.fillText(Math.round(ymax + off) + ' m', pad - 6, 18); ctx.fillText(Math.round(ymin + off) + ' m', pad - 6, H - pad + 2);
       ctx.textAlign = 'center'; ctx.fillText('0', pad, H - pad + 22); ctx.fillText(Math.round(dmax) + ' m', W - 30, H - pad + 22);
@@ -831,7 +847,7 @@
       measureGroup.clear(); measureGroup.add(dotMesh(p));
       readout.replaceChildren();
       const b = document.createElement('b');
-      if(MIDZ != null){ b.textContent = Math.round(p.y + MIDZ).toLocaleString(LOC()) + ' m'; readout.append(Tt('el.elev'), b); }
+      if(MIDZ != null){ b.textContent = Math.round(absZ(p)).toLocaleString(LOC()) + ' m'; readout.append(Tt('el.elev'), b); }
       else { b.textContent = p.y.toLocaleString(LOC(),{maximumFractionDigits:1}) + ' m'; readout.append(Tt('el.relh'), b); }
       readout.style.display = 'block';
     }
