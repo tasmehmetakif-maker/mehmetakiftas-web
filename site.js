@@ -149,7 +149,7 @@
   var order = plates.map(function (p) { return p.getAttribute('data-slug'); });
   var bySlug = {}; plates.forEach(function (p) { bySlug[p.getAttribute('data-slug')] = p; });
   var elev = $('#elev'), elevSvg = $('#elev-svg'), cols = {};
-  var Z0 = 800, Z1 = 3000;
+  var Z0 = 800, Z1 = 3100;   // üst sınır > en yüksek model (Buzul 3038 m, Copernicus düzeltmeli)
 
   function hl(slug, on) {
     var p = bySlug[slug], c = cols[slug];

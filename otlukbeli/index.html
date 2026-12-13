@@ -31,7 +31,7 @@
 <!-- OpenSeadragon yalnız Ortofoto/DEM sekmesinde gerekir: ayrıştırmayı durdurmasın (defer; sıra korunur) -->
 <script defer src="/vendor/openseadragon@4.1.0/build/openseadragon/openseadragon.min.js"></script>
 <script defer src="../openseadragon-scalebar.js"></script>
-<script src="../i18n.js?v=20261117"></script>
+<script src="../i18n.js?v=20261213"></script>
 <script>/* Sekme başlığı dile göre: "<model adı> — 3B Model" / "<model name> — 3D Model" */
 (function () { function tt() { if (!window.T) return; var n = window.T('ak.mn.otlukbeli'); if (n && n.indexOf('ak.mn.') !== 0) document.title = n + ' — ' + window.T('tab.model'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tt); else tt(); window.addEventListener('langchange', tt); })();</script>
@@ -682,7 +682,7 @@
       } catch (er) { console.error(er); if (mine()) setStatus(VT('st.decfail',{u:name, r:errText(er)}), false); return; }
       if (!mine()) return;
       loader.parse(plain, '',
-      g=>{ plain = null; if(!mine() || (VG && VG.tampered())){ dispose(g.scene); return; } if(current){scene.remove(current);dispose(current);} current=g.scene; bvhReady=false; scene.add(current); frame(current); if(!_hashApplied){ _hashApplied=true; applyHashCam(); } stats(current); resetTools(); applyWire(); current.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); if(typeof sunOn!=='undefined' && sunOn){ configShadowCam(); updateSun(); } lastLoadedUrl=name; setStatus(Tt('st.loaded',{u:name}), true); document.querySelectorAll('.q').forEach(b=>b.classList.remove('active')); btn?.classList.add('active'); },
+      g=>{ plain = null; if(!mine() || (VG && VG.tampered())){ dispose(g.scene); return; } if(current){scene.remove(current);dispose(current);} current=g.scene; bvhReady=false; scene.add(current); level(current); frame(current); if(!_hashApplied){ _hashApplied=true; applyHashCam(); } stats(current); resetTools(); applyWire(); current.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); if(typeof sunOn!=='undefined' && sunOn){ configShadowCam(); updateSun(); } lastLoadedUrl=name; setStatus(Tt('st.loaded',{u:name}), true); document.querySelectorAll('.q').forEach(b=>b.classList.remove('active')); btn?.classList.add('active'); },
       e=>{ plain = null; if(!mine()) return; console.error(e); setStatus(Tt('st.fail',{u:name}), false); });
     }
     // Geliştirici araçları açıldı: model bellekten ve GPU'dan silinir, yeni yükleme yapılmaz.
@@ -714,9 +714,23 @@
     const MIDZ = 1895.57;  // model orta rakımı (m, deniz seviyesinden); null ise bağıl yükseklik
     // Yükseklik düzeltmesi (Copernicus GLO-30 / EGM2008'e çakıştırma): eğik modellerde konuma bağlı düzlem terimi
     const ZTX = 0, ZTZ = 0;
+    // Eğik modeller (Mezra, Polat, Okul) yüklenirken level() ile döndürülür: düzlem normali n = (ZTX, 1, ZTZ) sahnenin
+    // +Y eksenine çevrilir. Model görsel olarak yataya oturur; ölçüm, profil, alan ve hacim gerçek yatay/düşeyi kullanır.
+    // Rakım, döndürmeden önceki doğrulanmış formülle (y + MIDZ + ZTX·x + ZTZ·z; kutu merkezli) BİREBİR aynı kalır:
+    //   n·(q − c0) = |n|·(R(q − c0))_y = |n|·(p.y + ZOFF),  ZOFF = c_dönük.y − (R·c0).y
     // p: SAHNE koordinatı. frame() modeli sınır kutusu merkezine taşır; tüm kalite düzeyleri bu merkezde ±0,1 m çakışır
     // (Polat "En Yüksek" GLB'si yerelde ~590 m yukarıda kayıtlı, sahnede yine aynı yere oturur) → worldToLocal KULLANMA.
-    const absZ = p => p.y + MIDZ + ZTX * p.x + ZTZ * p.z;   // deniz seviyesinden rakım (m)
+    const TILT_N = Math.hypot(ZTX, 1, ZTZ);
+    const TILT_Q = (ZTX || ZTZ) ? new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(ZTX, 1, ZTZ).normalize(), new THREE.Vector3(0, 1, 0)) : null;
+    let ZOFF = 0;
+    function level(obj){
+      if(!TILT_Q) return;
+      const c0 = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
+      obj.quaternion.copy(TILT_Q); obj.updateMatrixWorld(true);
+      const cr = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
+      ZOFF = cr.y - c0.applyQuaternion(TILT_Q).y;
+    }
+    const absZ = p => MIDZ + TILT_N * (p.y + ZOFF);   // deniz seviyesinden rakım (m)
     const readout = document.getElementById('measure-readout');
     function clearMeasure(){ measureGroup.clear(); mpts = []; readout.replaceChildren(); readout.style.display = 'none'; }
     // Ölçüm işaretleri ekranda SABİT boyutta (yarıçap DOT_PX piksel): birim küre her karede kamera uzaklığına göre
