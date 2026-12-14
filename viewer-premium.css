@@ -1,13 +1,13 @@
 /* PAFTA — görüntüleyici için tamamlayıcı katman (2026-11). Asıl arayüz stili _viewer_template.html içindedir;
-   bu dosya şablondan SONRA yüklenir ve yalnız ince ayarları taşır. Renk/yazı değişkenleri şablonun :root'unda. */
+   3B inceleme arayüzü inceleme.css'tedir; bu dosya şablondan SONRA yüklenir ve yalnız ince ayarları taşır. Renk/yazı değişkenleri şablonun :root'unda. */
 
 /* Panellerde ince kaydırma çubuğu */
 /* Tutamak zemine karşı en az 3:1 (koyu panelde rgba(...,.42) ≈ 3,6:1); yüksek karşıtlık tercihinde tam kemik rengi. */
-#help-panel .hp-card, #kunye, .trail, .tabbar { scrollbar-width:thin; scrollbar-color:rgba(236,233,225,.42) transparent; }
-@media (prefers-contrast:more) { #help-panel .hp-card, #kunye, .trail, .tabbar { scrollbar-color:var(--bone) var(--night); } }
+#help-panel .hp-card, .tabbar { scrollbar-width:thin; scrollbar-color:rgba(236,233,225,.42) transparent; }
+@media (prefers-contrast:more) { #help-panel .hp-card, .tabbar { scrollbar-color:var(--bone) var(--night); } }
 
-/* Sayılar hizalı dursun (ölçüm okumaları, künye değerleri) */
-#measure-readout, #kunye .row > span:last-child, .hud, .status { font-variant-numeric:tabular-nums; }
+/* Sayılar hizalı dursun (ölçüm sonuçları, künye değerleri) */
+#inc, #inc-sonuc, .hud, .status { font-variant-numeric:tabular-nums; }
 
 /* Sayfalar arası yumuşak geçiş (destekleyen tarayıcılarda; hareket azaltma tercihinde yok) */
 @media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }

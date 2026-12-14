@@ -27,40 +27,53 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://mehmetakiftas.com/#person", "name": "Mehmet Akif Taş", "jobTitle": "Dr. Öğr. Üyesi", "url": "https://mehmetakiftas.com/", "email": "mailto:akif.tas@erzincan.edu.tr", "affiliation": {"@type": "CollegeOrUniversity", "name": "Erzincan Binali Yıldırım Üniversitesi"}, "sameAs": ["https://orcid.org/0000-0003-3543-037X", "https://scholar.google.com/citations?user=zmL04OYAAAAJ", "https://avesis.ebyu.edu.tr/akif.tas"], "knowsAbout": ["fotogrametri", "jeomorfoloji", "uzaktan algılama", "coğrafi bilgi sistemleri", "SfM"]}, {"@type": "ItemList", "name": "İHA fotogrametrisi 3B arazi modelleri", "numberOfItems": 11, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Otlukbeli Gölü-Otlukbeli (Erzincan)", "url": "https://mehmetakiftas.com/otlukbeli/"}, {"@type": "ListItem", "position": 2, "name": "Mezra-Kemah (Erzincan)", "url": "https://mehmetakiftas.com/mezra/"}, {"@type": "ListItem", "position": 3, "name": "Katır Buzul Gölleri-Kemah (Erzincan)", "url": "https://mehmetakiftas.com/buzul/"}, {"@type": "ListItem", "position": 4, "name": "Peribacaları-Kemah (Erzincan)", "url": "https://mehmetakiftas.com/kemah/"}, {"@type": "ListItem", "position": 5, "name": "Polat Gölü-İliç (Erzincan)", "url": "https://mehmetakiftas.com/polat/"}, {"@type": "ListItem", "position": 6, "name": "Sürek Şelalesi-Kemah (Erzincan)", "url": "https://mehmetakiftas.com/surek/"}, {"@type": "ListItem", "position": 7, "name": "Erzincan Stadyumu", "url": "https://mehmetakiftas.com/stadyum/"}, {"@type": "ListItem", "position": 8, "name": "Tomara Şelalesi-Şiran (Gümüşhane)", "url": "https://mehmetakiftas.com/tomara/"}, {"@type": "ListItem", "position": 9, "name": "Konarlı Şelalesi-Tercan (Erzincan)", "url": "https://mehmetakiftas.com/konarli/"}, {"@type": "ListItem", "position": 10, "name": "Ağnene Traverten Alanı-Otlukbeli (Erzincan)", "url": "https://mehmetakiftas.com/agnene/"}, {"@type": "ListItem", "position": 11, "name": "Fen-Edebiyat Fakültesi – EBYÜ (Erzincan)", "url": "https://mehmetakiftas.com/okul/"}]}]}</script>
 <script>/* 'js': açılma animasyonları yalnız JS varken gizli başlar. Önyükleyici oturumda bir kez: tekrar ziyarette boyamadan önce gizle. */
 document.documentElement.classList.add('js');
-try { if (sessionStorage.getItem('pl_seen')) document.documentElement.classList.add('pl-seen'); } catch (e) {}
+try { document.documentElement.classList.add(sessionStorage.getItem('pl_seen') ? 'pl-seen' : 'pl-ilk'); } catch (e) { document.documentElement.classList.add('pl-ilk'); }
 /* Sayfalar arası geçiş (site.css @view-transition) atlanırsa tarayıcının konsola hata düşürmesini önle. */
 ['pagereveal','pageswap'].forEach(function (n) { window.addEventListener(n, function (e) { var v = e.viewTransition; if (v) { v.finished.catch(function () {}); if (v.ready) v.ready.catch(function () {}); } }); });</script>
 <link rel="preload" href="/fonts/newsreader-italic-200_800-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/newsreader-normal-200_800-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/archivo-normal-100_900-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261112" />
-<link rel="stylesheet" href="/tokens.css?v=20261112" />
-<link rel="stylesheet" href="site.css?v=20261112" />
-<script src="view-guard.js?v=a4019b69cb" data-mode="lite"></script>
-<script src="i18n.js?v=20261213"></script>
+<link rel="stylesheet" href="/tokens.css?v=20261214" />
+<link rel="stylesheet" href="site.css?v=20261214" />
+<script src="view-guard.js?v=ef99b8cabc" data-mode="lite"></script>
+<script src="i18n.js?v=20261214"></script>
 <script defer src="/counter.js"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<!-- İçe aktarma haritası gövdeden ÖNCE: açılış perdesi ve canlı model aynı three.js kopyasını kullanır -->
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three@0.169.0/build/three.module.min.js",
+  "three/addons/": "/vendor/three@0.169.0/examples/jsm/"
+}}
+</script>
 <style id="pl-css">
-/* ===== Açılış perdesi: kâğıt üzerinde çizilen eşyükselti eğrileri (ana sayfaya oturumda ilk girişte) ===== */
+/* ===== Açılış perdesi: kâğıt üzerinde çizilen gerçek eşyükselti haritası → 3B arazi (oturumda ilk girişte) ===== */
 #preloader { position:fixed; inset:0; z-index:9999; display:grid; grid-template-rows:minmax(0,1fr) auto; overflow:hidden; background:var(--paper); color:var(--ink);
-  font-family:var(--sans); clip-path:inset(0 0 0 0); transition:clip-path 1.15s cubic-bezier(.65,0,.35,1); }
-#preloader.pl-out { clip-path:inset(0 0 100% 0); pointer-events:none; }
+  transition:opacity .9s cubic-bezier(.4,0,.2,1); }
+#preloader.pl-out { opacity:0; pointer-events:none; }
 html.pl-seen #preloader { display:none !important; }
-#preloader .pl-topo { position:absolute; left:50%; top:44%; width:min(124vmin,1040px); height:min(124vmin,1040px); transform:translate(-50%,-50%); overflow:visible; }
-#preloader .pl-topo path { fill:none; stroke:var(--ink); stroke-width:1; vector-effect:non-scaling-stroke; opacity:.34; stroke-dasharray:1; stroke-dashoffset:1; }
-#preloader .pl-topo path.idx { opacity:.72; stroke-width:1.5; }
-#preloader #pl-peak { fill:var(--accent); opacity:0; transition:opacity .5s ease; }
-#preloader.pl-summit #pl-peak { opacity:1; }
-#preloader .pl-base { grid-row:2; position:relative; z-index:1; background:var(--paper); padding:0 clamp(20px,4.2vw,64px) clamp(20px,3.6vh,40px); }
+#preloader .pl-3b { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .5s ease; }
+#preloader.pl-gl .pl-3b { opacity:1; }
+#preloader .pl-topo { grid-row:1; min-height:0; padding:64px clamp(20px,4.2vw,64px) 22px; }
+#preloader .pl-topo img { display:block; width:100%; height:100%; object-fit:contain; }
+#preloader .pl-topo img:not([src]) { visibility:hidden; }
+#preloader.pl-gl .pl-topo { visibility:hidden; }
+#preloader .pl-base { grid-row:2; position:relative; z-index:1; padding:0 clamp(20px,4.2vw,64px) clamp(20px,3.6vh,40px); transition:opacity .45s ease, transform .7s cubic-bezier(.65,0,.35,1); }
+#preloader.pl-dive .pl-base, #preloader.pl-dive .pl-skip { opacity:0; transform:translate3d(0,26px,0); }
 #preloader .pl-line { height:1px; background:var(--rule-paper); margin-bottom:clamp(16px,2.4vh,26px); }
-#preloader #pl-bar { display:block; height:100%; width:0; background:var(--ink); }
+#preloader #pl-bar { display:block; height:100%; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; }
 #preloader .pl-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:24px; }
 #preloader .pl-eyebrow { font:500 .7rem/1.25 var(--sans); letter-spacing:.17em; text-transform:uppercase; color:var(--fg2-paper); margin-bottom:12px; }
 #preloader .pl-name { font:300 clamp(2.1rem,1rem + 4.6vw,4.6rem)/1 var(--serif); letter-spacing:-.03em; }
 #preloader .pl-tag { margin-top:12px; font-size:.86rem; line-height:1.4; color:var(--fg2-paper); }
-#preloader .pl-pct { font:300 clamp(4.8rem,2rem + 12vw,12rem)/.78 var(--serif); letter-spacing:-.05em; font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
-#preloader .pl-pct i { font-style:normal; font-size:.26em; letter-spacing:0; margin-left:.12em; vertical-align:top; position:relative; top:.25em; color:var(--fg2-paper); }
+#preloader .pl-pct { font:300 clamp(4rem,1.6rem + 9vw,9rem)/.82 var(--serif); letter-spacing:-.045em; font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
+#preloader .pl-pct i { font-style:normal; font-size:.3em; letter-spacing:0; margin-left:.16em; color:var(--fg2-paper); }
+#preloader .pl-skip { position:absolute; z-index:2; top:clamp(14px,2.4vh,26px); right:clamp(20px,4.2vw,64px); padding:10px 0; min-width:44px; min-height:44px; background:none; border:0; cursor:pointer; text-align:right;
+  color:var(--fg2-paper); font:500 .76rem/1.4 var(--sans); letter-spacing:.11em; text-transform:uppercase; transition:opacity .45s ease, transform .7s ease, color .3s ease; }
+#preloader .pl-skip:hover { color:var(--ink); } #preloader .pl-skip:focus-visible { outline:2px solid var(--acct-paper); outline-offset:3px; }
 @media (max-width:640px) { #preloader .pl-row { grid-template-columns:1fr; gap:14px; } #preloader .pl-pct { order:-1; } }
-@media (prefers-reduced-motion:reduce) { #preloader { transition:opacity .4s ease; } #preloader.pl-out { clip-path:none; opacity:0; } }
+@media (prefers-reduced-motion:reduce) { #preloader, #preloader .pl-base { transition:opacity .4s ease; } }
 </style>
 </head>
 <body>
@@ -69,138 +82,144 @@ html.pl-seen #preloader { display:none !important; }
     <symbol id="i-arr" viewBox="0 0 16 16"><path d="M2 8h11.2M8.8 3.6 13.2 8l-4.4 4.4"/></symbol>
     <symbol id="i-ne" viewBox="0 0 16 16"><path d="M4 12 12 4M5.6 4H12v6.4"/></symbol>
     <symbol id="i-x" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></symbol>
+    <symbol id="i-nir" viewBox="0 0 18 18"><path d="M9 2.2 16.3 15.2H1.7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.8" r="1.7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-gun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.2v2.6M10 16.2v2.6M1.2 10h2.6M16.2 10h2.6M3.8 3.8l1.8 1.8M14.4 14.4l1.8 1.8M16.2 3.8l-1.8 1.8M5.6 14.4l-1.8 1.8"/></symbol>
   </defs></svg>
 
-  <!-- ===== Açılış perdesi — oturumda ana sayfaya ilk girişte bir kez (sessionStorage pl_seen). ===== -->
-  <div id="preloader" role="progressbar" aria-label="Site yükleniyor" data-i18n-aria="ak.pl.aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-    <svg class="pl-topo" viewBox="-300 -300 600 600" aria-hidden="true"><g id="pl-rings"></g><circle id="pl-peak" cx="62" cy="-40" r="3.4"/></svg>
+  <!-- ===== Açılış perdesi — oturumda ana sayfaya ilk girişte bir kez (sessionStorage pl_seen). =====
+       Mezra'nın gerçek eşyükselti haritası (acilis-mezra.png, efekt.js) çizilir, sayaç rakımla tırmanır, harita 3B araziye kabarır.
+       WebGL yoksa / hareket-azalt / veri tasarrufu / modül gecikirse: aynı sayaçla aynı haritanın çizgisel sürümü (acilis-mezra.svg). -->
+  <div id="preloader">
+    <div class="pl-topo" aria-hidden="true"><img id="pl-cizim" alt="" /></div>
+    <button class="pl-skip" id="pl-skip" type="button" data-i18n="ak.pl.skip">Geç</button>
     <div class="pl-base">
-      <div class="pl-line"><span id="pl-bar"></span></div>
+      <div class="pl-line" id="pl-line" role="progressbar" aria-label="Site yükleniyor" data-i18n-aria="ak.pl.aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="pl-bar"></span></div>
       <div class="pl-row">
         <div>
           <div class="pl-eyebrow" data-i18n="ak.pl.eyebrow">Akademik Portföy · 3B Arazi Modelleri</div>
           <div class="pl-name">Mehmet Akif Taş</div>
-          <div class="pl-tag" data-i18n="ak.pl.tag">Saha modelleri ve yayınlar hazırlanıyor…</div>
+          <div class="pl-tag"><span data-i18n="ak.mn.mezra">Mezra-Kemah (Erzincan)</span> · <span data-i18n="ak.pl.map">eşyükselti haritası</span></div>
         </div>
-        <div class="pl-pct"><span id="pl-num">0</span><i>%</i></div>
+        <div class="pl-pct" style="visibility:hidden" aria-hidden="true"><span id="pl-num">&nbsp;</span><i>m</i></div>
       </div>
     </div>
   </div>
-  <script>/* Açılış perdesi kontrolcüsü — HEMEN ve KOŞULSUZ çalışır (WebGL denetiminin DIŞINDA); mobilde ve hareket-azalt
-     ayarında da ilerler ve KAPANIR. Kapanırken <html>'e 'is-ready' ekler: açılış (hero) yazıları o an yükselir. */
+  <script>/* Açılış perdesi kontrolcüsü — HEMEN ve KOŞULSUZ çalışır; her koşulda KAPANIR (en geç 9 sn). Kapanırken <html>'e
+     'is-ready' ekler: açılış (hero) yazıları o an yükselir. Bütün süreler gerçek zamana bağlıdır, kare hızına değil. */
   (function(){
     "use strict";
     var root = document.documentElement, el = document.getElementById('preloader');
     // İki kare bekle: gizli başlangıç durumu boyansın, sonra yazılar yükselsin. Arka plandaki sekmede kareler
     // durduğu için zamanlayıcı yedeği de var (içerik hiçbir koşulda gizli kalmaz).
     function ready(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.add('is-ready'); }); }); setTimeout(function(){ root.classList.add('is-ready'); }, 900); }
-    var NOOP = { set:function(){}, done:function(){} };
-    if(!el){ window.__heroLoader = NOOP; ready(); return; }
+    if(!el){ ready(); return; }
     // Oturumda yalnız ilk girişte göster; tekrar ziyarette (aynı sekme oturumu) doğrudan kaldır.
     var seen=false;
     try{ seen=!!sessionStorage.getItem('pl_seen'); if(!seen) sessionStorage.setItem('pl_seen','1'); }catch(e){}
-    if(seen){ if(el.parentNode) el.parentNode.removeChild(el); window.__heroLoader = NOOP; ready(); return; }
-    // Eşyükselti eğrileri: iç içe, hafifçe bozulmuş halkalar (her 4. eğri "ana eğri": daha kalın — harita geleneği).
-    var g=document.getElementById('pl-rings'), rings=[], N=11, NS='http://www.w3.org/2000/svg';
-    for(var k=0;k<N;k++){
-      var R=286-k*25, a=.1, p1=.6+k*.23, p2=1.9-k*.31, p3=3.1+k*.17, cx=k*6.2, cy=-k*4, d='';
-      for(var t=0;t<144;t++){
-        var th=t/144*6.2831853, r=R*(1+a*Math.sin(2*th+p1)+a*.55*Math.sin(3*th+p2)+a*.3*Math.sin(5*th+p3));
-        d+=(t?'L':'M')+(cx+r*Math.cos(th)).toFixed(1)+' '+(cy+r*Math.sin(th)).toFixed(1);
-      }
-      var pth=document.createElementNS(NS,'path'); pth.setAttribute('d',d+'Z'); pth.setAttribute('pathLength','1');
-      if(k%4===0) pth.setAttribute('class','idx');
-      g.appendChild(pth); rings.push(pth);
+    if(seen){ el.remove(); ready(); return; }
+
+    var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+    var tasarruf = !!(navigator.connection && navigator.connection.saveData);
+    var num=document.getElementById('pl-num'), bar=document.getElementById('pl-bar'), line=document.getElementById('pl-line');
+    var now=function(){ return performance.now(); }, t0=now();
+    var sahne=null, cizim=null, basla=null, cikisT=null, kapandi=false;
+    var CIZIM=RM?900:2600, CIKIS=1350;                                  // ms: haritanın çizimi, araziye dalış
+    try{ document.body.setAttribute('aria-busy','true'); }catch(e){}
+
+    // Çizgisel sürüm: aynı yükseklik ağından üretilmiş 25 m eşyükselti çizimi, alttan yukarı açılır.
+    function cizgisel(){
+      if(cizim || sahne) return; cizim=document.getElementById('pl-cizim'); cizim.src='/acilis-mezra.svg?v=20261214';
+      if(basla===null) basla=now();
     }
-    var num=document.getElementById('pl-num'), bar=document.getElementById('pl-bar');
-    var target=0, shown=0, finished=false, ending=false, raf=null, lastT=0;
-    var t0=(window.performance&&performance.now)?performance.now():0;
-    try{ document.body && document.body.setAttribute('aria-busy','true'); }catch(e){}
-    function clamp(v){ v=+v; if(isNaN(v)) v=0; return v<0?0:(v>100?100:v); }
+    var D=function(){ return window.PAFTA && window.PAFTA.mezra; };     // rakım aralığı sayfadaki tek kaynaktan (kunye.json)
     function paint(p){
-      for(var i=0;i<rings.length;i++){ var f=(p-i*7)/30; f=f<0?0:(f>1?1:f); rings[i].style.strokeDashoffset=(1-f).toFixed(3); }
-      var ip=Math.round(p);
-      if(num) num.textContent=ip;
-      if(bar) bar.style.width=p.toFixed(1)+'%';
-      el.setAttribute('aria-valuenow', ip);
-      if(p>=96) el.classList.add('pl-summit'); else el.classList.remove('pl-summit');   // zirve noktası
+      var d=D();
+      if(num && d){ num.textContent=Math.round(d.zmin+(d.zmax-d.zmin)*p); num.parentNode.style.visibility=''; }
+      if(bar) bar.style.transform='scaleX('+p.toFixed(4)+')';
+      if(line) line.setAttribute('aria-valuenow', Math.round(p*100));
+      if(cizim && !RM) cizim.style.clipPath='inset('+((1-p)*100).toFixed(2)+'% 0 0 0)';
     }
-    function loop(t){
-      if(!lastT) lastT=t;
-      var dt=Math.min(0.05,(t-lastT)/1000); lastT=t;
-      var ceiling=finished?100:Math.max(target, Math.min(92, shown+dt*55)); // hızlı ilerleme (üst sınır 92)
-      shown += (ceiling-shown)*Math.min(1, dt*3.2);
-      if(shown>99.4 && (finished||target>=100)) shown=100;
-      paint(shown);
-      if(finished && shown>=99.9){ paint(100); setTimeout(fade, 260); return; }
-      raf=requestAnimationFrame(loop);
+    function kare(){
+      if(kapandi) return;
+      requestAnimationFrame(kare);
+      if(basla===null){ if(D()) paint(0); return; }                     // harita hazırlanırken en düşük rakım görünür
+      var t=now(), x=Math.min(1,(t-basla)/CIZIM), p=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;   // yavaş başla, yavaş bitir
+      if(cikisT===null){ paint(p); if(x>=1) cik(); }
+      var e=cikisT===null?0:Math.min(1,(t-cikisT)/CIKIS);
+      if(sahne) try{ sahne.ciz(cikisT===null?p:1, e); }catch(err){ kapat(); }
     }
-    raf=requestAnimationFrame(loop);
-    // İçerik zaten hazır: yazı tipleri gelince (en geç 2,2 sn) tamamla; böylece açılış doğru yazı tipiyle görünür.
-    var fontsOk=false, minOk=false;
-    function maybeFinish(){ if(fontsOk && minOk) finished=true; }
-    setTimeout(function(){ minOk=true; maybeFinish(); }, 1500);
-    setTimeout(function(){ fontsOk=true; maybeFinish(); }, 2200);
-    try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fontsOk=true; maybeFinish(); }); else fontsOk=true; }catch(e){ fontsOk=true; }
-    var faded=false;
-    function fade(){
-      if(faded) return; faded=true;
-      if(raf) cancelAnimationFrame(raf);
-      try{ document.body && document.body.removeAttribute('aria-busy'); }catch(e){}
-      el.setAttribute('aria-hidden','true'); el.style.pointerEvents='none'; el.classList.add('pl-out');
-      root.classList.add('is-ready');
-      var gone=false;
-      function rm(){ if(gone) return; gone=true; if(el && el.parentNode) el.parentNode.removeChild(el); }
-      el.addEventListener('transitionend', function(e){ if(e.target===el) rm(); });
-      setTimeout(rm, 1500); // transitionend hiç tetiklenmezse yedek
+    // Çıkış: yazı şeridi çekilir, kâğıt geceye döner, kamera araziye dalar; perde erirken ana sayfanın yazıları yükselir.
+    function cik(){
+      if(cikisT!==null) return; cikisT=now(); paint(1);
+      if(!sahne){ kapat(); return; }
+      el.classList.add('pl-dive');
+      setTimeout(function(){ root.classList.add('is-ready'); }, CIKIS*.62);
+      setTimeout(kapat, CIKIS*.72);
     }
-    var api={
-      set:function(p){ if(finished) return; target=clamp(p); },
-      // en az ~650 ms görünür kalsın (önbellekli model anında yüklenirse çakma olmasın)
-      done:function(){ if(ending) return; ending=true; var wait=t0?Math.max(0,650-(performance.now()-t0)):0; setTimeout(function(){ fontsOk=true; minOk=true; finished=true; target=100; }, wait); }
-    };
-    window.__heroLoader=api;
-    setTimeout(function(){ api.done(); }, 9000);            // MUTLAK güvenlik: asla takılma
+    function kapat(){
+      if(kapandi===true || el.classList.contains('pl-out')) return;
+      try{ arkaAc(); }catch(e){}
+      try{ document.body.removeAttribute('aria-busy'); }catch(e){}
+      if(!document.querySelector('#sahne canvas')) root.classList.remove('pl-ilk');      // canlı yüzey henüz yok: durağan kare hemen görünür (site.js hiç gelmese de)
+      el.setAttribute('aria-hidden','true'); el.setAttribute('inert',''); el.classList.add('pl-out'); root.classList.add('is-ready');
+      setTimeout(function(){ kapandi=true; if(sahne) sahne.bitir(); el.remove(); window.dispatchEvent(new Event('pl:bitti')); }, 950);
+    }
+    document.getElementById('pl-skip').addEventListener('click', kapat);
+    window.addEventListener('keydown', function esc(e){ if(e.key==='Escape'){ kapat(); window.removeEventListener('keydown', esc); } });
+    setTimeout(kapat, 9000);                                            // MUTLAK güvenlik: asla takılma
+    // Perde dururken arkadaki bağlantılar odak almaz. Öğeler bu betikten sonra ayrıştırıldığı için geldikçe işaretlenir.
+    var arka=[], goz=new MutationObserver(function(l){ l.forEach(function(k){ [].forEach.call(k.addedNodes, sus); }); });
+    function sus(n){ if(n.matches && n.matches('.skip,.top,#main,.foot')){ n.setAttribute('inert',''); arka.push(n); } }
+    function arkaAc(){ if(goz) goz.disconnect(); if(arka) arka.splice(0).forEach(function(n){ n.removeAttribute('inert'); }); }
+    [].forEach.call(document.body.children, sus); goz.observe(document.body, { childList:true });
+
+    if(RM || tasarruf || !window.WebGL2RenderingContext){ cizgisel(); }
+    else {
+      var gec=false, sure=setTimeout(function(){ gec=true; cizgisel(); }, 2400);          // modül bu sürede gelmezse çizgisel sürüm
+      var bas=function(){
+        var d=D(); if(!d){ cizgisel(); return; }
+        import('/efekt.js?v=20261213').then(function(m){ return m.acilis(el,{ veri:'/acilis-mezra.png?v=20261214', en:d.w, boy:d.h, zmin:d.zmin, zmax:d.zmax, alt:function(){ return line.getBoundingClientRect().top; }, iptal:function(){ return gec; } }); })
+          .then(function(s){ clearTimeout(sure); if(!s) return; if(gec||kapandi){ s.bitir(); return; } sahne=s; el.insertBefore(s.el, el.firstChild); s.ciz(0,0); el.classList.add('pl-gl'); basla=now(); })
+          .catch(function(){ clearTimeout(sure); cizgisel(); });
+      };
+      if(D()) bas(); else document.addEventListener('DOMContentLoaded', bas);
+    }
+    requestAnimationFrame(kare);
   })();
   </script>
 
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
   <header class="top" id="top"><div class="wrap">
     <a class="brand" href="#hakkinda" aria-label="Mehmet Akif Taş">
-      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 16.3 15.2H1.7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.8" r="1.7" fill="currentColor"/></svg>
-      Mehmet Akif Taş
+      <svg aria-hidden="true"><use href="#i-nir"/></svg><span>Mehmet Akif Taş</span>
     </a>
+    <nav class="nav" aria-label="Bölümler" data-i18n-aria="ak.nav.aria">
+      <a href="#modeller" data-i18n="v2.nav.atlas">Atlas</a>
+      <a href="#yayinlar" data-i18n="ak.nav.pubs">Yayınlar</a>
+      <a href="#projeler" data-i18n="v2.nav.res">Araştırmalar</a>
+    </nav>
     <div class="top-r">
-      <nav class="nav" aria-label="Bölümler" data-i18n-aria="ak.nav.aria">
-        <a href="#profil" data-i18n="ak.nav.about">Hakkında</a>
-        <a href="#etkinlik">ERJEOKUM 2026</a>
-        <a href="#modeller" data-i18n="ak.nav.models">3B Modeller</a>
-        <a href="#harita" data-i18n="ak.nav.map">Harita</a>
-        <a href="#yayinlar" data-i18n="ak.nav.pubs">Yayınlar</a>
-        <a href="#projeler" data-i18n="ak.nav.projects">Projeler</a>
-      </nav>
       <span id="lang-switch"></span>
       <button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mt" data-i18n="ak.menu">Menü</span><span class="bars" aria-hidden="true"></span></button>
     </div>
   </div></header>
 
-  <div class="menu" id="menu" inert>
-    <div class="wrap menu-in">
-      <nav class="menu-main" aria-label="Bölümler" data-i18n-aria="ak.nav.aria">
-        <a class="st" style="--i:0" href="#profil"><span class="mono">01</span><span data-i18n="ak.nav.about">Hakkında</span></a>
-        <a class="st" style="--i:1" href="#etkinlik"><span class="mono">02</span><span>ERJEOKUM 2026</span></a>
-        <a class="st" style="--i:2" href="#modeller"><span class="mono">03</span><span data-i18n="ak.nav.models">3B Modeller</span></a>
-        <a class="st" style="--i:3" href="#harita"><span class="mono">04</span><span data-i18n="ak.nav.map">Harita</span></a>
-        <a class="st" style="--i:4" href="#yayinlar"><span class="mono">05</span><span data-i18n="ak.nav.pubs">Yayınlar</span></a>
-        <a class="st" style="--i:5" href="#atif"><span class="mono">06</span><span data-i18n="ak.cite.h2">Atıf Metrikleri</span></a>
-        <a class="st" style="--i:6" href="#projeler"><span class="mono">07</span><span data-i18n="ak.nav.projects">Projeler</span></a>
-        <a class="st" style="--i:7" href="#dersler"><span class="mono">08</span><span data-i18n="ak.teach.h2">Dersler &amp; Danışmanlık</span></a>
-        <a class="st" style="--i:8" href="#iletisim"><span class="mono">09</span><span data-i18n="ak.nav.contact2">İletişim</span></a>
+  <div class="menu gece" id="menu" role="dialog" aria-modal="true" aria-label="Site menüsü" data-i18n-aria="v2.menu.aria" inert>
+    <div class="wrap menu-ic">
+      <nav class="menu-ana" aria-label="Bölümler" data-i18n-aria="ak.nav.aria">
+        <a href="#modeller" data-kapak="agnene" data-ac="v2.m.atlas"><span class="no">01</span><span data-i18n="v2.atlas.h2">Arazi atlası</span></a>
+        <a href="#harita" data-kapak="mezra" data-ac="v2.m.harita"><span class="no">02</span><span data-i18n="ak.nav.map">Harita</span></a>
+        <a href="#yayinlar" data-kapak="otlukbeli" data-ac="v2.m.yayin"><span class="no">03</span><span data-i18n="ak.nav.pubs">Yayınlar</span></a>
+        <a href="#atif" data-ac="v2.m.atif"><span class="no">04</span><span data-i18n="ak.cite.h2">Atıf metrikleri</span></a>
+        <a href="#profil" data-kapak="portre" data-ac="v2.m.profil"><span class="no">05</span><span data-i18n="v2.profil.h2">Hakkımda</span></a>
+        <a href="#projeler" data-ac="v2.m.proje"><span class="no">06</span><span data-i18n="ak.nav.projects">Projeler</span></a>
+        <a href="#etkinlik" data-ac="v2.m.etkinlik"><span class="no">07</span><span>ERJEOKUM 2026</span></a>
+        <a href="#dersler" data-ac="v2.m.ders"><span class="no">08</span><span data-i18n="ak.teach.h2">Dersler ve danışmanlık</span></a>
+        <a href="#iletisim" data-ac="v2.m.iletisim"><span class="no">09</span><span data-i18n="ak.nav.contact2">İletişim</span></a>
       </nav>
-      <div class="menu-side">
-        <div class="lbl st" style="--i:3" data-i18n="ak.nav.models">3B Modeller</div>
-        <ol class="menu-models st" style="--i:4">
+      <div class="menu-yan">
+        <div class="menu-kapak" id="menu-kapak" aria-hidden="true"><div class="katman"></div><p class="menu-ac"></p></div>
+        <h2 class="etk" data-i18n="v2.sahalar">Sahalar</h2>
+        <ol class="menu-models">
           <li><a href="otlukbeli/"><span class="mono">01</span><span data-i18n="ak.mn.otlukbeli">Otlukbeli Gölü-Otlukbeli (Erzincan)</span></a></li>
           <li><a href="mezra/"><span class="mono">02</span><span data-i18n="ak.mn.mezra">Mezra-Kemah (Erzincan)</span></a></li>
           <li><a href="buzul/"><span class="mono">03</span><span data-i18n="ak.mn.buzul">Katır Buzul Gölleri-Kemah (Erzincan)</span></a></li>
@@ -213,7 +232,7 @@ html.pl-seen #preloader { display:none !important; }
           <li><a href="agnene/"><span class="mono">10</span><span data-i18n="ak.mn.agnene">Ağnene Traverten Alanı-Otlukbeli (Erzincan)</span></a></li>
           <li><a href="okul/"><span class="mono">11</span><span data-i18n="ak.mn.okul">Fen-Edebiyat Fakültesi – EBYÜ (Erzincan)</span></a></li>
         </ol>
-        <div class="menu-ext st" style="--i:6">
+        <div class="menu-ext">
           <a class="lnk" href="cv.html" target="_blank" rel="noopener"><span data-i18n="ak.cv">Özgeçmiş (CV)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
           <a class="lnk" href="yayinlar.html"><span data-i18n="ak.pub.all">Tüm yayınlar (29)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
           <a class="lnk" href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener">AVESİS<svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
@@ -224,286 +243,228 @@ html.pl-seen #preloader { display:none !important; }
 
   <main id="main">
 
-  <!-- ============ AÇILIŞ ============ -->
-  <section class="hero" id="hakkinda" data-theme="night">
-    <div class="hero-media" id="hero-canvas-wrap" aria-hidden="true">
-      <img class="hero-poster" id="hero-poster" src="otlukbeli-kapak.jpg" alt="" fetchpriority="high" />
-      <canvas id="hero-canvas"></canvas>
+  <!-- ============ KİŞİ VE ARAZİ ============
+       Durağan ilk kare (vitrin-ilk*.webp) sahnenin kendisinden alınmıştır; canlı sahne hazır olunca yerini sessizce alır.
+       WebGL yoksa, veri tasarrufu açıksa ya da dosya gelmezse kare kalır, denetimler hiç görünmez. -->
+  <section class="hero gece" id="hakkinda" data-theme="night">
+    <div class="hero-alan">
+      <picture class="hero-kare" id="hero-kare"><source media="(orientation:portrait)" srcset="/vitrin-ilk-m.webp?v=20261213" /><img src="/vitrin-ilk.webp?v=20261213" alt="" fetchpriority="high" decoding="async" /></picture>
+      <div class="hero-sahne" id="sahne"></div>
     </div>
-    <script>/* Açılış: kapak her zaman yüksek çözünürlüklü Otlukbeli ortofotosu. 3B çalışacaksa (masaüstü) havuzdan
-       rastgele bir model yüklenir ve kapağın yerini alır; şeritteki etiket o zaman "Canlı 3B model · <model>" olur. */
-    (function(){
-      var gl = !!(window.matchMedia && !matchMedia('(prefers-reduced-motion:reduce)').matches && !matchMedia('(hover:none)').matches && innerWidth>=760);
-      var POOL=[ {s:'otlukbeli', k:'ak.hc.otlukbeli'}, {s:'stadyum', k:'ak.hc.stadyum'} ];
-      window.__heroGL = gl; window.__heroPick = POOL[Math.floor(Math.random()*POOL.length)];
-    })();
-    </script>
-    <i class="reg tl" aria-hidden="true"></i><i class="reg tr" aria-hidden="true"></i>
-    <div class="wrap">
-      <h1>
-        <span class="h-pre lbl hf" style="--i:0"><span data-i18n="ak.hero.eyebrow">Akademik Portföy</span> — <span data-i18n="ak.title">Dr. Öğr. Üyesi</span></span>
-        <span class="h-name"><span class="w"><span>Mehmet</span></span> <span class="w"><span>Akif</span></span> <span class="w"><span>Taş</span></span></span>
-      </h1>
-      <div class="hero-foot">
-        <div>
-          <p class="hero-role hf" style="--i:1" data-i18n="ak.hero.role">Erzincan Binali Yıldırım Üniversitesi · Fen-Edebiyat Fakültesi · Coğrafya Bölümü (CBS)</p>
-          <div class="hero-acts hf" style="--i:2">
-            <a class="btn btn--solid" href="#modeller"><span data-i18n="ak.hero.cta">3B Modelleri Keşfet</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a>
-            <a class="btn" href="#yayinlar"><span data-i18n="ak.nav.pubs">Yayınlar</span></a>
-          </div>
+    <div class="wrap hero-ic">
+      <div class="hero-yazi" id="hero-yazi">
+        <p class="hero-un"><span data-i18n="ak.title">Dr. Öğr. Üyesi</span> · <span data-i18n="v2.cografya">Coğrafya</span></p>
+        <h1><span>Mehmet</span> <i>Akif Taş</i></h1>
+        <p class="hero-cumle" data-i18n="v2.cumle">İHA fotogrametrisi ve coğrafi bilgi sistemleriyle yeryüzü şekillerini inceliyorum.</p>
+        <div class="hero-eylem">
+          <a class="btn btn--dolu" href="#modeller"><span data-i18n="v2.kesfet">Arazi atlasını keşfet</span><svg class="i asagi" aria-hidden="true"><use href="#i-arr"/></svg></a>
+          <a class="cizgili" href="#yayinlar"><span data-i18n="ak.nav.pubs">Yayınlar</span></a>
         </div>
-        <div class="figs hf" style="--i:3">
-          <div><b data-count="11">11</b><span class="lbl" data-i18n="ak.m.models">3B Model</span></div>
-          <div><b data-m="pubs" data-count="29">29</b><span class="lbl" data-i18n="ak.m.pubs">Yayın</span></div>
-          <div><b data-count="3">3</b><span class="lbl" data-i18n="ak.m.proj">Proje</span></div>
+        <p class="hero-kurum"><a href="#profil" data-i18n="v2.kurum">Erzincan Binali Yıldırım Üniversitesi, Coğrafya Bölümü</a></p>
+      </div>
+      <div class="kotc" id="kotc" hidden>
+        <span class="kotc-uc" id="kot-ust"></span>
+        <div class="kotc-y"><div class="kotc-c" id="kotc-c" aria-hidden="true"></div>
+          <input id="kot" class="kot" type="range" step="1" aria-label="Seçili kot (m)" data-i18n-aria="v2.kot" />
+          <output id="kot-d" for="kot" aria-hidden="true"></output></div>
+        <span class="kotc-uc" id="kot-alt"></span>
+      </div>
+      <div class="hero-alt" id="hero-alt">
+        <div class="kimlik"><b id="kim-ad" data-i18n="v2.n.buzul">Katır Buzul Gölleri</b><span id="kim-ac" data-i18n="v2.kim.kare">Kemah · Erzincan</span><button type="button" class="sifir" id="sifir" hidden data-i18n="v2.sifir">Başlangıç görünümü</button></div>
+        <div class="denetim" id="denetim" role="group" aria-label="Arazi görünümü" data-i18n-aria="v2.denetim" hidden>
+          <button type="button" class="ab" id="malz"><span class="iki"><span data-i18n="v2.isikla">Işıkla incele</span><span data-i18n="v2.doku">Gerçek doku</span></span></button>
+          <div class="isik"><svg class="i" aria-hidden="true"><use href="#i-gun"/></svg><label for="isik" data-i18n="v2.isik">Işık yönü</label><input id="isik" type="range" min="0" max="360" step="1" value="205" /><button type="button" class="ab" id="tur"><span class="iki"><span data-i18n="v2.tur">Işığı gezdir</span><span data-i18n="v2.dur">Durdur</span></span></button></div>
+          <button type="button" class="ab" id="izo" aria-pressed="false" aria-controls="kotc" data-i18n="v2.izo">İzohips</button>
+          <button type="button" class="ab" id="bak"><span class="iki"><span data-i18n="v2.ust">Üstten bak</span><span data-i18n="v2.egik">Eğik bak</span></span></button>
         </div>
       </div>
-      <div class="hero-strip hf" style="--i:4">
-        <div class="hero-live mono"><i aria-hidden="true"></i><span><span id="hc-kind" data-i18n="ak.hero.still">Ortofoto</span> · <span id="hc-model" data-i18n="ak.hc.otlukbeli">Otlukbeli Gölü</span></span><button class="hero-pause" id="hero-pause" type="button" hidden data-i18n="ak.hero.pause">Durdur</button></div>
-        <a class="scroll-cue lbl" href="#profil"><span data-i18n="ak.scroll.t">Kaydır</span><span class="ln" aria-hidden="true"></span></a>
+      <p class="vh" id="sahne-ses" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ============ SEÇİLİ SAHALAR (kâğıdın kenarı ilk ekranda görünür: bağlantılı küçük dizin) ============ -->
+  <section class="sec kagit secili" id="secili" data-theme="paper">
+    <div class="wrap">
+      <div class="kenar">
+        <a class="kenar-a" href="#secili-b"><span data-i18n="v2.secili">Seçili sahalar</span><svg class="i asagi" aria-hidden="true"><use href="#i-arr"/></svg></a>
+        <ul class="dizin">
+          <li><a href="#modeller"><b data-count="11">11</b> <span data-i18n="v2.d.model">3B model</span></a></li>
+          <li><a href="yayinlar.html"><b data-m="pubs" data-count="29">29</b> <span data-i18n="v2.d.yayin">yayın</span></a></li>
+          <li><a href="#projeler"><b data-count="3">3</b> <span data-i18n="v2.d.proje">proje</span></a></li>
+        </ul>
+      </div>
+      <div class="secili-b" id="secili-b" data-reveal>
+        <h2 data-i18n="v2.secili.h2">Üç saha, üç yüzey biçimi</h2>
+        <p data-i18n="v2.secili.p">Traverten alanında bir göl, peribacaları ve jips karstında bir dolin gölü. Her biri insansız hava aracı fotoğraflarından üretilmiş, ölçülebilir bir üç boyutlu model.</p>
+      </div>
+      <div class="uclu" id="uclu">
+        <a class="uc" href="otlukbeli/" data-slug="otlukbeli" data-reveal>
+          <figure class="fig"><img src="otlukbeli-kapak-800.jpg" srcset="otlukbeli-kapak-800.jpg 800w, otlukbeli-kapak.jpg 1600w" sizes="(max-width:40em) 190vw, 66vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <h3 class="ad" data-i18n="v2.n.otlukbeli">Otlukbeli Gölü</h3><span class="yer" data-i18n="v2.y.otlukbeli">Otlukbeli · Erzincan</span>
+          <span class="uc-git"><span data-i18n="v2.incele">Sahayı incele</span><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg></span></a>
+        <a class="uc" href="kemah/" data-slug="kemah" data-reveal>
+          <figure class="fig"><img src="kemah-kapak-800.jpg" srcset="kemah-kapak-800.jpg 800w, kemah-kapak.jpg 1600w" sizes="(max-width:40em) 190vw, 66vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <h3 class="ad" data-i18n="v2.n.kemah">Peribacaları</h3><span class="yer" data-i18n="v2.y.kemah">Kemah · Erzincan</span>
+          <span class="uc-git"><span data-i18n="v2.incele">Sahayı incele</span><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg></span></a>
+        <a class="uc" href="polat/" data-slug="polat" data-reveal>
+          <figure class="fig"><img src="polat-kapak-800.jpg" srcset="polat-kapak-800.jpg 800w, polat-kapak.jpg 1600w" sizes="(max-width:40em) 190vw, 66vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <h3 class="ad" data-i18n="v2.n.polat">Polat Gölü</h3><span class="yer" data-i18n="v2.y.polat">İliç · Erzincan</span>
+          <span class="uc-git"><span data-i18n="v2.incele">Sahayı incele</span><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg></span></a>
       </div>
     </div>
   </section>
 
-  <!-- ============ 01 HAKKINDA ============ -->
-  <section class="sec" id="profil" data-theme="paper">
+  <!-- ============ ATLAS: dört görünüm, tek seçim ============ -->
+  <section class="sec kagit atlas" id="modeller" data-theme="paper">
     <div class="wrap">
-      <hr class="rule" data-reveal="rule" />
-      <div class="g12">
-        <div class="about-side">
-          <div class="sec-idx" style="margin-bottom:clamp(22px,3vw,38px)"><span class="mono">01</span><h2 class="lbl" data-i18n="ak.b.about" style="letter-spacing:.17em">Hakkında</h2></div>
-          <figure class="portrait" data-reveal="up">
-            <div class="ph"><img src="akif-avatar.jpg" alt="Mehmet Akif Taş" width="316" height="316" loading="lazy" decoding="async" /></div>
-            <figcaption><b><span data-i18n="ak.title">Dr. Öğr. Üyesi</span> Mehmet Akif Taş</b><span data-i18n="ak.edu.v2">EBYÜ, Coğrafya Bölümü — CBS Anabilim Dalı</span></figcaption>
-          </figure>
-        </div>
-        <div class="about-main">
-          <p class="lead" id="lead" data-i18n="ak.hero.tag">Saha verilerini İHA fotogrametrisiyle yüksek çözünürlüklü, ölçülebilir 3B arazi modellerine dönüştürüyorum.</p>
-          <div class="about-cols">
-            <div class="about-bio" data-reveal="up">
-              <p data-i18n="ak.hero.bio">Coğrafi Bilgi Sistemleri (CBS) ve uzaktan algılama tabanlı fiziki ve beşeri coğrafya araştırmaları yürütüyorum. Başlıca çalışma konularım: doğal afet duyarlılık analizleri (heyelan ve taşkın; AHP / Frekans Oranı yöntemleri), arazi kullanımı ve ekosistem değişimi, göl seviyesi ile orman örtüsü değişimlerinin uydu görüntüleriyle (Landsat, Sentinel) izlenmesi, jeomorfoloji ve jeolojik–kültürel miras (travertenler). Saha verilerini drone fotogrametrisi (Agisoft Metashape) ile yüksek çözünürlüklü 3B model, ortofoto ve sayısal yükseklik modeline (DEM) dönüştürüyorum.</p>
-              <p class="note" data-i18n="ak.hero.src">Bilgiler ve fotoğraf AVESİS profilinden alındı.</p>
-            </div>
-            <div class="facts" data-reveal="up" style="--d:120ms">
-              <div>
-                <h3 class="lbl" data-i18n="ak.b.edu">Eğitim ve Kurum</h3>
-                <div class="fact-edu"><b data-i18n="ak.edu.l1">Doktora:</b><span data-i18n="ak.edu.v1">Marmara Üniversitesi, Coğrafya (2021)</span><b data-i18n="ak.edu.l3">Yüksek Lisans:</b><span data-i18n="ak.edu.v3">Marmara Üniversitesi, Coğrafya (2015)</span><b data-i18n="ak.edu.l4">Lisans:</b><span data-i18n="ak.edu.v4">Marmara Üniversitesi, Coğrafya (2012)</span><b data-i18n="ak.edu.l2">Kurum:</b><span data-i18n="ak.edu.v2">EBYÜ, Coğrafya Bölümü — CBS Anabilim Dalı</span><b data-i18n="ak.edu.l5">Görev:</b><span data-i18n="ak.edu.v5">Bölüm Başkan Yardımcısı (2023–), Anabilim Dalı Başkanı (2021–)</span></div>
-              </div>
-              <div>
-                <h3 class="lbl" data-i18n="ak.b.research">Araştırma Alanları</h3>
-                <p class="areas"><span data-i18n="ak.tag.gis">CBS</span><span data-i18n="ak.tag.rs">Uzaktan Algılama</span><span data-i18n="ak.tag.haz">Doğal Afetler</span><span data-i18n="ak.tag.land">Heyelan</span><span data-i18n="ak.tag.flood">Taşkın</span><span data-i18n="ak.tag.geom">Jeomorfoloji</span><span data-i18n="ak.tag.photo">Fotogrametri</span><span data-i18n="ak.tag.tr">Türkiye Coğrafyası</span></p>
-              </div>
-              <div>
-                <h3 class="lbl" data-i18n="ak.b.links">Bağlantılar</h3>
-                <div class="linklist">
-                  <a href="cv.html" target="_blank" rel="noopener"><span data-i18n="ak.cv2">Özgeçmiş (CV)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-                  <a href="mailto:akif.tas@erzincan.edu.tr"><span data-i18n="ak.c.email">E-posta</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-                  <a href="https://orcid.org/0000-0003-3543-037X" target="_blank" rel="noopener"><span>ORCID</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-                  <a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ" target="_blank" rel="noopener"><span>Google Scholar</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-                  <a href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener"><span>AVESİS</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-                </div>
-              </div>
-              <div class="qr">
-                <img id="qr" alt="Site karekodu" data-i18n-alt="ak.qr.alt" width="84" height="84" />
-                <div><b data-i18n="ak.qr.t">Telefonla aç</b><span data-i18n="ak.qr.d">Poster/sunumda okut, site açılsın.</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="atlas-b" data-reveal>
+        <h2 data-i18n="v2.atlas.h2">Arazi atlası</h2>
+        <p data-i18n="v2.atlas.p">On bir saha, çekim tarihine göre eskiden yeniye. Tarayıcıda döndürülür, yaklaşılır ve metre cinsinden ölçülür.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ 02 ÇALIŞTAY ============ -->
-  <section class="sec" id="etkinlik" data-theme="paper">
-    <div class="wrap">
-      <hr class="rule" data-reveal="rule" />
-      <div class="sec-head g12">
-        <div class="sec-idx"><span class="mono">02</span><span class="lbl" data-i18n="ak.ev.eyebrow">Düzenlenen Çalıştay</span></div>
-        <div class="sec-ttl">
-          <h2 data-reveal="mask"><span>ERJEOKUM 2026</span></h2>
-          <p class="sec-sub" data-reveal="up" data-i18n="ak.ev.sub">Erzincan'ın jeolojik ve kültürel mirası üzerine uluslararası çalıştay — düzenleme kurulunda görevli.</p>
-        </div>
-      </div>
-      <div class="notice g12" data-reveal="up">
-        <div class="notice-when"><span class="mono" data-i18n="ak.ev.badge">18–20 Haziran 2026 · Erzincan</span></div>
-        <div class="notice-body">
-          <h3 data-i18n="ak.ev.h3">ERJEOKUM 2026 — Erzincan'ın Jeolojik ve Kültürel Mirası Çalıştayı</h3>
-          <p class="it" data-i18n="ak.ev.meta">Erzincan Binali Yıldırım Üniversitesi · "Milyonlarca yıllık jeolojik mirası keşfet"</p>
-          <p data-i18n="ak.ev.body">Erzincan bölgesinin jeolojik ve kültürel mirası: travertenler, volkanik yapılar, jeomorfoloji, tarihi mimari ve kültürel koruma. EBYÜ ev sahipliğinde; MTA, UNESCO Türkiye Millî Komisyonu ve jeoloji/coğrafya derneklerinin desteğiyle, dört oturum ve teknik arazi gezileriyle uluslararası katılımlı çalıştay.</p>
-        </div>
-        <div class="notice-side">
-          <div class="role"><span class="lbl" data-i18n="ak.ev.rolel">Görev</span><b data-i18n="ak.ev.rolev">Ulusal Sekreterya</b><span data-i18n="ak.ev.rolep">(Düzenleme Kurulu) · Davetli Konuşmacı</span></div>
-          <a class="btn" href="https://erjeokum2026.org/" target="_blank" rel="noopener"><span data-i18n="ak.ev.btn">Çalıştay sitesi</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 03 3B MODELLER ============ -->
-  <section class="sec" id="modeller" data-theme="night">
-    <div class="wrap">
-      <hr class="rule" data-reveal="rule" />
-      <div class="sec-head g12">
-        <div class="sec-idx"><span class="mono">03</span><span class="lbl" data-i18n="ak.md.eyebrow">İnteraktif Vitrin</span></div>
-        <div class="sec-ttl">
-          <h2 data-reveal="mask"><span data-i18n="ak.nav.models">3B Modeller</span></h2>
-          <p class="sec-sub" data-reveal="up" data-i18n="ak.md.sub">Fotogrametri (Agisoft Metashape) ile üretilmiş, web'de interaktif arazi modelleri. Döndür, yakınlaş, gerçek metre ile ölç.</p>
-        </div>
+      <div class="sekme" id="sekme" role="tablist" aria-label="Atlas görünümü" data-i18n-aria="v2.atlas.aria">
+        <button type="button" role="tab" id="s-pafta" aria-controls="g-pafta" aria-selected="true" data-i18n="v2.g.pafta">Paftalar</button>
+        <button type="button" role="tab" id="s-liste" aria-controls="g-liste" aria-selected="false" tabindex="-1" data-i18n="v2.g.liste">Liste</button>
+        <button type="button" role="tab" id="s-harita" aria-controls="harita" aria-selected="false" tabindex="-1" data-i18n="ak.nav.map">Harita</button>
+        <button type="button" role="tab" id="s-cetvel" aria-controls="g-cetvel" aria-selected="false" tabindex="-1" data-i18n="v2.g.cetvel">Yükselti</button>
       </div>
 
-      <div class="elev" id="elev">
-        <div class="elev-head"><span class="lbl" data-i18n="ak.el.t">Yükselti cetveli</span><span class="mono" style="color:var(--fg3)" data-i18n="ak.el.d">Her modelin kapsadığı yükselti aralığı, ortak eksende (m)</span></div>
-        <svg id="elev-svg" role="group" aria-label="Modellerin yükselti aralıkları" data-i18n-aria="ak.el.aria"></svg>
-      </div>
-
+      <div class="gor" id="g-pafta" role="tabpanel" aria-labelledby="s-pafta">
       <div class="plates" id="plates">
         <a class="plate w7" href="otlukbeli/" data-slug="otlukbeli">
-          <figure class="plate-fig"><img src="otlukbeli-kapak-800.jpg" srcset="otlukbeli-kapak-800.jpg 800w, otlukbeli-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, (max-width:1040px) 50vw, 56vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">01</span><h3 class="plate-ttl" data-i18n="ak.mn.otlukbeli">Otlukbeli Gölü-Otlukbeli (Erzincan)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.otlukbeli">Fotogrametri · 1983 foto · 1810–1974 m</span></div>
+          <figure class="fig"><img src="otlukbeli-kapak-800.jpg" srcset="otlukbeli-kapak-800.jpg 800w, otlukbeli-kapak.jpg 1600w" sizes="(max-width:40em) 130vw, (max-width:64em) 104vw, 56vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">01</span><h3 class="ad" data-i18n="v2.n.otlukbeli">Otlukbeli Gölü</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.otlukbeli">Otlukbeli · Erzincan</span><span class="meta" data-i18n="ak.meta.otlukbeli">Fotogrametri · 1983 foto · 1825–1973 m</span></div>
         </a>
         <a class="plate w5" href="mezra/" data-slug="mezra">
-          <figure class="plate-fig"><img src="mezra-kapak-800.jpg" srcset="mezra-kapak-800.jpg 800w, mezra-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, (max-width:1040px) 50vw, 42vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">02</span><h3 class="plate-ttl" data-i18n="ak.mn.mezra">Mezra-Kemah (Erzincan)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.mezra">Fotogrametri · 2379 foto · 1147–1769 m</span></div>
+          <figure class="fig"><img src="mezra-kapak-800.jpg" srcset="mezra-kapak-800.jpg 800w, mezra-kapak.jpg 1600w" sizes="(max-width:40em) 130vw, (max-width:64em) 62vw, 56vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">02</span><h3 class="ad" data-i18n="v2.n.mezra">Mezra</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.mezra">Kemah · Erzincan</span><span class="meta" data-i18n="ak.meta.mezra">Fotogrametri · 2379 foto · 1146–1767 m</span></div>
         </a>
         <a class="plate" href="buzul/" data-slug="buzul">
-          <figure class="plate-fig"><img src="buzul-kapak-800.jpg" srcset="buzul-kapak-800.jpg 800w, buzul-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, (max-width:1040px) 50vw, 32vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">03</span><h3 class="plate-ttl" data-i18n="ak.mn.buzul">Katır Buzul Gölleri-Kemah (Erzincan)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.buzul">Fotogrametri · 2710 foto · 2392–3038 m</span></div>
+          <figure class="fig"><img src="buzul-kapak-800.jpg" srcset="buzul-kapak-800.jpg 800w, buzul-kapak.jpg 1600w" sizes="(max-width:40em) 190vw, (max-width:64em) 90vw, 60vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">03</span><h3 class="ad" data-i18n="v2.n.buzul">Katır Buzul Gölleri</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.buzul">Kemah · Erzincan</span><span class="meta" data-i18n="ak.meta.buzul">Fotogrametri · 2710 foto · 2394–3036 m</span></div>
         </a>
         <a class="plate" href="kemah/" data-slug="kemah">
-          <figure class="plate-fig"><img src="kemah-kapak-800.jpg" srcset="kemah-kapak-800.jpg 800w, kemah-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, (max-width:1040px) 50vw, 32vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">04</span><h3 class="plate-ttl" data-i18n="ak.mn.kemah">Peribacaları-Kemah (Erzincan)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.kemah">Fotogrametri · 1449 foto · 982–1194 m</span></div>
+          <figure class="fig"><img src="kemah-kapak-800.jpg" srcset="kemah-kapak-800.jpg 800w, kemah-kapak.jpg 1600w" sizes="(max-width:40em) 130vw, (max-width:64em) 62vw, 42vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">04</span><h3 class="ad" data-i18n="v2.n.kemah">Peribacaları</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.kemah">Kemah · Erzincan</span><span class="meta" data-i18n="ak.meta.kemah">Fotogrametri · 1449 foto · 998–1194 m</span></div>
         </a>
         <a class="plate" href="polat/" data-slug="polat">
-          <figure class="plate-fig"><img src="polat-kapak-800.jpg" srcset="polat-kapak-800.jpg 800w, polat-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, (max-width:1040px) 50vw, 32vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">05</span><h3 class="plate-ttl" data-i18n="ak.mn.polat">Polat Gölü-İliç (Erzincan)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.polat">Fotogrametri · 2533 foto · 1394–1603 m</span></div>
+          <figure class="fig"><img src="polat-kapak-800.jpg" srcset="polat-kapak-800.jpg 800w, polat-kapak.jpg 1600w" sizes="(max-width:40em) 130vw, (max-width:64em) 62vw, 42vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">05</span><h3 class="ad" data-i18n="v2.n.polat">Polat Gölü</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.polat">İliç · Erzincan</span><span class="meta" data-i18n="ak.meta.polat">Fotogrametri · 2533 foto · 1392–1608 m</span></div>
         </a>
-        <a class="plate w7" href="surek/" data-slug="surek">
-          <figure class="plate-fig"><img src="surek-kapak-800.jpg" srcset="surek-kapak-800.jpg 800w, surek-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, (max-width:1040px) 50vw, 56vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">06</span><h3 class="plate-ttl" data-i18n="ak.mn.surek">Sürek Şelalesi-Kemah (Erzincan)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.surek">Fotogrametri · 629 foto · 1226–1446 m</span></div>
+        <a class="plate" href="surek/" data-slug="surek">
+          <figure class="fig"><img src="surek-kapak-800.jpg" srcset="surek-kapak-800.jpg 800w, surek-kapak.jpg 1600w" sizes="(max-width:40em) 130vw, (max-width:64em) 62vw, 42vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">06</span><h3 class="ad" data-i18n="v2.n.surek">Sürek Şelalesi</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.surek">Kemah · Erzincan</span><span class="meta" data-i18n="ak.meta.surek">Fotogrametri · 629 foto · 1223–1445 m</span></div>
         </a>
-        <a class="plate w5" href="stadyum/" data-slug="stadyum">
-          <figure class="plate-fig"><img src="stadyum-kapak.jpg" width="640" height="360" alt="" loading="lazy" decoding="async" style="object-fit:contain" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">07</span><h3 class="plate-ttl" data-i18n="ak.mn.stadyum">Erzincan Stadyumu</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.stadyum">Fotogrametri · 555 foto · dokulu 3B mesh</span></div>
+        <a class="plate" href="stadyum/" data-slug="stadyum">
+          <figure class="fig"><img src="stadyum-kapak.jpg" width="640" height="360" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">07</span><h3 class="ad" data-i18n="v2.n.stadyum">Erzincan Stadyumu</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.stadyum">Erzincan</span><span class="meta" data-i18n="ak.meta.stadyum">Fotogrametri · 555 foto · dokulu 3B mesh</span></div>
         </a>
         <a class="plate" href="tomara/" data-slug="tomara">
-          <figure class="plate-fig"><img src="tomara-kapak-800.jpg" srcset="tomara-kapak-800.jpg 800w, tomara-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, (max-width:1040px) 50vw, 32vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">08</span><h3 class="plate-ttl" data-i18n="ak.mn.tomara">Tomara Şelalesi-Şiran (Gümüşhane)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.tomara">Fotogrametri · 3370 foto · 1271–1629 m</span></div>
+          <figure class="fig"><img src="tomara-kapak-800.jpg" srcset="tomara-kapak-800.jpg 800w, tomara-kapak.jpg 1600w" sizes="(max-width:40em) 130vw, (max-width:64em) 62vw, 42vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">08</span><h3 class="ad" data-i18n="v2.n.tomara">Tomara Şelalesi</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.tomara">Şiran · Gümüşhane</span><span class="meta" data-i18n="ak.meta.tomara">Fotogrametri · 3370 foto · 1273–1625 m</span></div>
         </a>
         <a class="plate" href="konarli/" data-slug="konarli">
-          <figure class="plate-fig"><img src="konarli-kapak-800.jpg" srcset="konarli-kapak-800.jpg 800w, konarli-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, (max-width:1040px) 50vw, 32vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">09</span><h3 class="plate-ttl" data-i18n="ak.mn.konarli">Konarlı Şelalesi-Tercan (Erzincan)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.konarli">Fotogrametri · 3169 foto · 1975–2261 m</span></div>
+          <figure class="fig"><img src="konarli-kapak-800.jpg" srcset="konarli-kapak-800.jpg 800w, konarli-kapak.jpg 1600w" sizes="(max-width:40em) 130vw, (max-width:64em) 62vw, 42vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">09</span><h3 class="ad" data-i18n="v2.n.konarli">Konarlı Şelalesi</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.konarli">Tercan · Erzincan</span><span class="meta" data-i18n="ak.meta.konarli">Fotogrametri · 3169 foto · 1978–2257 m</span></div>
         </a>
         <a class="plate" href="agnene/" data-slug="agnene">
-          <figure class="plate-fig"><img src="agnene-kapak-800.jpg" srcset="agnene-kapak-800.jpg 800w, agnene-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, (max-width:1040px) 50vw, 32vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">10</span><h3 class="plate-ttl" data-i18n="ak.mn.agnene">Ağnene Traverten Alanı-Otlukbeli (Erzincan)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.agnene">Fotogrametri · 3731 foto · 1929–2045 m</span></div>
+          <figure class="fig"><img src="agnene-kapak-800.jpg" srcset="agnene-kapak-800.jpg 800w, agnene-kapak.jpg 1600w" sizes="(max-width:40em) 130vw, (max-width:64em) 62vw, 42vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">10</span><h3 class="ad" data-i18n="v2.n.agnene">Ağnene Traverten Alanı</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.agnene">Otlukbeli · Erzincan</span><span class="meta" data-i18n="ak.meta.agnene">Fotogrametri · 3731 foto · 1931–2047 m</span></div>
         </a>
-        <a class="plate w12" href="okul/" data-slug="okul">
-          <figure class="plate-fig"><img src="okul-kapak-800.jpg" srcset="okul-kapak-800.jpg 800w, okul-kapak.jpg 1600w" sizes="(max-width:640px) 100vw, 94vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-          <div class="plate-cap"><span class="plate-no mono">11</span><h3 class="plate-ttl" data-i18n="ak.mn.okul">Fen-Edebiyat Fakültesi – EBYÜ (Erzincan)</h3><svg class="i plate-go" aria-hidden="true"><use href="#i-ne"/></svg><span class="plate-meta mono" data-i18n="ak.meta.okul">Fotogrametri · 639 foto · 1316–1350 m</span></div>
+        <a class="plate" href="okul/" data-slug="okul">
+          <figure class="fig"><img src="okul-kapak-800.jpg" srcset="okul-kapak-800.jpg 800w, okul-kapak.jpg 1600w" sizes="(max-width:40em) 130vw, (max-width:64em) 62vw, 42vw" width="1600" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          <div class="plate-cap"><span class="no">11</span><h3 class="ad" data-i18n="v2.n.okul">Fen-Edebiyat Fakültesi</h3><svg class="i git" aria-hidden="true"><use href="#i-arr"/></svg><span class="yer" data-i18n="v2.y.okul">EBYÜ · Erzincan</span><span class="meta" data-i18n="ak.meta.okul">Fotogrametri · 639 foto · 1316–1350 m</span></div>
         </a>
+      </div>
+      </div>
+      <div class="gor liste" id="g-liste" role="tabpanel" aria-labelledby="s-liste" hidden>
+        <div class="liste-s" id="liste"></div>
+        <div class="liste-k" aria-hidden="true"><div class="katman" id="liste-k"></div></div>
+      </div>
+      <div class="gor" id="harita" role="tabpanel" aria-labelledby="s-harita" hidden>
+        <p class="gor-ac" data-i18n="v2.harita.p">Çerçeve, modelin kapladığı alandır. Yakın işaretler uzak bakışta tek sayıda toplanır. Altlığı sağ üstten değiştirebilirsin.</p>
+        <div id="map" role="region" aria-label="Model konum haritası" data-i18n-aria="ak.map.aria"></div>
+      </div>
+      <div class="gor" id="g-cetvel" role="tabpanel" aria-labelledby="s-cetvel" hidden>
+        <p class="gor-ac" data-i18n="v2.cetvel.p">Her modelin kapladığı yükselti aralığı, ortak eksende (m). Her dolu ya da boş bölme 100 metredir.</p>
+        <div class="cet" id="cet"></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 04 HARİTA ============ -->
-  <section class="sec" id="harita" data-theme="night">
-    <div class="wrap">
-      <hr class="rule" data-reveal="rule" />
-      <div class="sec-head g12">
-        <div class="sec-idx"><span class="mono">04</span><span class="lbl" data-i18n="ak.map.eyebrow">Mekânsal</span></div>
-        <div class="sec-ttl">
-          <h2 data-reveal="mask"><span data-i18n="ak.map.h2">Model Konumları</span></h2>
-          <p class="sec-sub" data-reveal="up" data-i18n="ak.map.sub">Her modelin kapsadığı alan (çerçeve) ve konumu (Erzincan ve Gümüşhane). Sağ üstten uydu (etiketli) / yol / sokak altlığını seçebilirsin; çerçeveye veya pin’e tıkla → 3B modele git.</p>
-        </div>
-      </div>
-      <div class="mapbox" data-reveal="up"><div id="map" role="region" aria-label="Model konum haritası" data-i18n-aria="ak.map.aria"></div></div>
-    </div>
-  </section>
-
-  <!-- ============ 05 YAYINLAR ============ -->
-  <section class="sec" id="yayinlar" data-theme="paper">
-    <div class="wrap">
-      <hr class="rule" data-reveal="rule" />
-      <div class="sec-head g12">
-        <div class="sec-idx"><span class="mono">05</span><span class="lbl" data-i18n="ak.pub.eyebrow">Bilimsel Üretim</span></div>
-        <div class="sec-ttl">
-          <h2 data-reveal="mask"><span data-i18n="ak.pub.h2">Yayınlar</span></h2>
-          <p class="sec-sub" data-reveal="up" data-i18n="ak.pub.sub">Seçili makaleler. Başlığa tıklayınca makale DOI bağlantısıyla açılır.</p>
-        </div>
-      </div>
-
-      <div class="pubs">
-      <article class="pub" data-reveal="up"><div class="yr">2026</div><div class="det">
-        <div class="pt"><a href="https://doi.org/10.25288/tjb.1800081" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t1">Otlukbeli (Erzincan) Travertenlerinin Jeolojik-Kültürel Miras Açısından Önemi (Doğu Anadolu)</span></a></div>
-        <div class="pa">Çelik Y., Tagliasacchi E., Taş M. A., Polat P. · <span data-i18n="ak.j.tjb">Türkiye Jeoloji Bülteni</span>, 69(4), 159–190 · ESCI, TR&nbsp;Dizin · <span class="doi">DOI: 10.25288/tjb.1800081</span></div>
-      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
-
-      <article class="pub same" data-reveal="up"><div class="yr">2026</div><div class="det">
-        <div class="pt"><a href="https://doi.org/10.48123/rsgis.1745197" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t2">LandTrendr Algoritması ve Makine Öğrenme Kullanılarak Orman Tahribatı ve İyileşme Süreçlerinin Sınıflandırılması: Milas-Bodrum Örneği</span></a></div>
-        <div class="pa">Taş M. A. · Turkish Journal of Remote Sensing and GIS, 7(1), 109–124 · <span class="doi">DOI: 10.48123/rsgis.1745197</span></div>
-      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
-
-      <article class="pub" data-reveal="up"><div class="yr">2025</div><div class="det">
-        <div class="pt"><a href="https://doi.org/10.51800/ecd.1761885" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t3">Comparison of Analytical Hierarchy Process (AHP) and Frequency Ratio (FR) Methods in Landslide Susceptibility Assessment: A Case Study in Kemah-Kömür Stream Basin, Erzincan</span></a></div>
-        <div class="pa">Taş M. A. · <span data-i18n="ak.j.ege">Ege Coğrafya Dergisi</span>, 34(2), 337–356 · TR&nbsp;Dizin · <span class="doi">DOI: 10.51800/ecd.1761885</span></div>
-      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
-
-      <article class="pub" data-reveal="up"><div class="yr">2024</div><div class="det">
-        <div class="pt"><a href="https://doi.org/10.58626/menba.1541329" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t4">Assessment of Potential Flood Magnitude in the Endek Stream Basin (Horasan-Erzurum) Using Unit Hydrographs</span></a></div>
-        <div class="pa">Taş M. A. · <span data-i18n="ak.j.menba">Menba Kastamonu Üniversitesi Su Ürünleri Fakültesi Dergisi</span>, 10(3), 129–147 · TR&nbsp;Dizin · <span class="doi">DOI: 10.58626/menba.1541329</span></div>
-      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
-
-      <article class="pub same" data-reveal="up"><div class="yr">2024</div><div class="det">
-        <div class="pt"><a href="https://doi.org/10.35341/afet.1361149" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t5">Analitik Hiyerarşi Süreci (AHS) Metodu İle Of İlçesi'nde (Trabzon) Heyelan Risk Duyarlılığı Analizi</span></a></div>
-        <div class="pa">Taş M. A., Şenol C., Yanık M. E. · <span data-i18n="ak.j.afet">Afet ve Risk Dergisi</span>, 7(1), 279–302 · Scopus, TR&nbsp;Dizin · <span class="doi">DOI: 10.35341/afet.1361149</span></div>
-      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
-
-      <article class="pub" data-reveal="up"><div class="yr">2023</div><div class="det">
-        <div class="pt"><a href="https://doi.org/10.51753/flsrt.1250948" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t6">Trends of changing land use dynamics in the Terkos Lake basin between 1980 and 2023 and their impact on natural ecosystems</span></a></div>
-        <div class="pa">Şenol C., Taş M. A. · Frontiers in Life Sciences and Related Technologies, 4(1), 20–31 · TR&nbsp;Dizin · <span class="doi">DOI: 10.51753/flsrt.1250948</span></div>
-      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
-
-      <article class="pub" data-reveal="up"><div class="yr">2022</div><div class="det">
-        <div class="pt"><a href="https://doi.org/10.46790/erzisosbil.1221464" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t7">Analitik Hiyerarşi Süreci (AHS) Metodu İle Behzat Deresi (Tokat) Havzası Taşkın Risk Analizi</span></a></div>
-        <div class="pa">Taş M. A., Yanık M. E. · <span data-i18n="ak.j.erz">Erzincan Üniversitesi Sosyal Bilimler Enstitüsü Dergisi</span>, 15(2), 185–199 · <span class="doi">DOI: 10.46790/erzisosbil.1221464</span></div>
-      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
-
-      <article class="pub" data-reveal="up"><div class="yr">2021</div><div class="det">
-        <div class="pt"><a href="https://doi.org/10.17295/ataunidcd.984268" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t8">Burdur Havzası'ndaki Göllerde Yaşanan Seviye Değişikliklerinin Coğrafi Bilgi Sistemleri (CBS) ve Uzaktan Algılama (UA) ile Tespiti</span></a></div>
-        <div class="pa">Taş M. A., Akpınar E. · <span data-i18n="ak.j.dogu">Doğu Coğrafya Dergisi</span>, 26(46), 37–54 · <span class="doi">DOI: 10.17295/ataunidcd.984268</span></div>
-      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
-      </div>
-
-      <div class="pub-all" data-reveal="up" style="display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px">
+  <!-- ============ SEÇİLİ YAYINLAR ============ -->
+  <section class="sec kagit yayin" id="yayinlar" data-theme="paper">
+    <div class="wrap iki-k">
+      <div class="yan" data-reveal>
+        <h2 data-i18n="v2.yayin.h2">Seçili yayınlar</h2>
+        <p data-i18n="v2.yayin.p">Başlık, makalenin DOI kaydını açar.</p>
         <a class="btn" href="yayinlar.html"><span data-i18n="ak.pub.all">Tüm yayınlar (29)</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a>
-        <span style="font-size:.9rem; color:var(--fg2)" data-i18n="ak.pub.alld">Özet, DOI, bildiriler ve kitap bölümleriyle</span>
+        <p class="kucuk" data-i18n="ak.pub.alld">Özet, DOI, bildiriler ve kitap bölümleriyle</p>
+      </div>
+      <div class="pubs">
+      <article class="pub"><div class="yr">2026</div><div class="det">
+        <div class="pt"><a href="https://doi.org/10.25288/tjb.1800081" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t1">Otlukbeli (Erzincan) Travertenlerinin Jeolojik-Kültürel Miras Açısından Önemi (Doğu Anadolu)</span></a></div>
+        <div class="pa">Çelik Y., Tagliasacchi E., Taş M. A., Polat P. · <span data-i18n="ak.j.tjb">Türkiye Jeoloji Bülteni</span>, 69(4), 159–190 · ESCI, TR&nbsp;Dizin<span class="doi">DOI: 10.25288/tjb.1800081</span></div>
+      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
+
+      <article class="pub same"><div class="yr">2026</div><div class="det">
+        <div class="pt"><a href="https://doi.org/10.48123/rsgis.1745197" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t2">LandTrendr Algoritması ve Makine Öğrenme Kullanılarak Orman Tahribatı ve İyileşme Süreçlerinin Sınıflandırılması: Milas-Bodrum Örneği</span></a></div>
+        <div class="pa">Taş M. A. · Turkish Journal of Remote Sensing and GIS, 7(1), 109–124<span class="doi">DOI: 10.48123/rsgis.1745197</span></div>
+      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
+
+      <article class="pub"><div class="yr">2025</div><div class="det">
+        <div class="pt"><a href="https://doi.org/10.51800/ecd.1761885" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t3">Comparison of Analytical Hierarchy Process (AHP) and Frequency Ratio (FR) Methods in Landslide Susceptibility Assessment: A Case Study in Kemah-Kömür Stream Basin, Erzincan</span></a></div>
+        <div class="pa">Taş M. A. · <span data-i18n="ak.j.ege">Ege Coğrafya Dergisi</span>, 34(2), 337–356 · TR&nbsp;Dizin<span class="doi">DOI: 10.51800/ecd.1761885</span></div>
+      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
+
+      <article class="pub"><div class="yr">2024</div><div class="det">
+        <div class="pt"><a href="https://doi.org/10.58626/menba.1541329" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t4">Assessment of Potential Flood Magnitude in the Endek Stream Basin (Horasan-Erzurum) Using Unit Hydrographs</span></a></div>
+        <div class="pa">Taş M. A. · <span data-i18n="ak.j.menba">Menba Kastamonu Üniversitesi Su Ürünleri Fakültesi Dergisi</span>, 10(3), 129–147 · TR&nbsp;Dizin<span class="doi">DOI: 10.58626/menba.1541329</span></div>
+      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
+
+      <article class="pub same"><div class="yr">2024</div><div class="det">
+        <div class="pt"><a href="https://doi.org/10.35341/afet.1361149" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t5">Analitik Hiyerarşi Süreci (AHS) Metodu İle Of İlçesi'nde (Trabzon) Heyelan Risk Duyarlılığı Analizi</span></a></div>
+        <div class="pa">Taş M. A., Şenol C., Yanık M. E. · <span data-i18n="ak.j.afet">Afet ve Risk Dergisi</span>, 7(1), 279–302 · Scopus, TR&nbsp;Dizin<span class="doi">DOI: 10.35341/afet.1361149</span></div>
+      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
+
+      <article class="pub"><div class="yr">2023</div><div class="det">
+        <div class="pt"><a href="https://doi.org/10.51753/flsrt.1250948" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t6">Trends of changing land use dynamics in the Terkos Lake basin between 1980 and 2023 and their impact on natural ecosystems</span></a></div>
+        <div class="pa">Şenol C., Taş M. A. · Frontiers in Life Sciences and Related Technologies, 4(1), 20–31 · TR&nbsp;Dizin<span class="doi">DOI: 10.51753/flsrt.1250948</span></div>
+      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
+
+      <article class="pub"><div class="yr">2022</div><div class="det">
+        <div class="pt"><a href="https://doi.org/10.46790/erzisosbil.1221464" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t7">Analitik Hiyerarşi Süreci (AHS) Metodu İle Behzat Deresi (Tokat) Havzası Taşkın Risk Analizi</span></a></div>
+        <div class="pa">Taş M. A., Yanık M. E. · <span data-i18n="ak.j.erz">Erzincan Üniversitesi Sosyal Bilimler Enstitüsü Dergisi</span>, 15(2), 185–199<span class="doi">DOI: 10.46790/erzisosbil.1221464</span></div>
+      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
+
+      <article class="pub"><div class="yr">2021</div><div class="det">
+        <div class="pt"><a href="https://doi.org/10.17295/ataunidcd.984268" target="_blank" rel="noopener" title="Makaleyi aç (DOI)" data-i18n-title="ak.pub.open"><span data-i18n="ak.pub.t8">Burdur Havzası'ndaki Göllerde Yaşanan Seviye Değişikliklerinin Coğrafi Bilgi Sistemleri (CBS) ve Uzaktan Algılama (UA) ile Tespiti</span></a></div>
+        <div class="pa">Taş M. A., Akpınar E. · <span data-i18n="ak.j.dogu">Doğu Coğrafya Dergisi</span>, 26(46), 37–54<span class="doi">DOI: 10.17295/ataunidcd.984268</span></div>
+      </div><svg class="i go" aria-hidden="true"><use href="#i-ne"/></svg></article>
       </div>
     </div>
   </section>
 
-  <!-- ============ 06 ATIF ============ -->
-  <section class="sec" id="atif" data-theme="paper">
-    <div class="wrap">
-      <hr class="rule" data-reveal="rule" />
-      <div class="sec-head g12">
-        <div class="sec-idx"><span class="mono">06</span><span class="lbl" data-i18n="ak.cite.eyebrow">Akademik Etki</span></div>
-        <div class="sec-ttl">
-          <h2 data-reveal="mask"><span data-i18n="ak.cite.h2">Atıf Metrikleri</span></h2>
-          <p class="sec-sub" data-reveal="up" data-i18n="ak.cite.sub">AVESİS ve Google Scholar atıf metrikleri (elle güncellenir); OpenAlex verisi canlı olarak çekilir.</p>
+  <!-- ============ ATIF GÖSTERGELERİ ============ -->
+  <section class="sec kagit atif" id="atif" data-theme="paper">
+    <div class="wrap iki-k">
+      <div class="yan" data-reveal>
+        <h2 class="h2-k" data-i18n="ak.cite.h2">Atıf metrikleri</h2>
+        <p data-i18n="ak.cite.sub">AVESİS ve Google Scholar atıf metrikleri (elle güncellenir); OpenAlex verisi canlı olarak çekilir.</p>
+        <div class="cidx-b">
+          <p class="note"><span data-i18n="ak.cite.src">Kaynak: AVESİS ve Google Scholar (son güncelleme: 11.11.2026). Toplam atıf, AVESİS'in bildirdiği sayıdır.</span> Google Scholar <span data-i18n="v2.i10">i10-indeksi</span>: <b data-m="gs_i10">2</b>.</p>
+          <p class="note"><a href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener">AVESİS</a> · <a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ" target="_blank" rel="noopener">Google Scholar</a><span id="oa-line" hidden> · <span data-i18n="ak.cite.oa">OpenAlex (canlı)</span>: <b id="oa-cit">–</b> <span data-i18n="ak.cite.oacit">atıf</span> · <span data-i18n="v2.h.ad">h-indeksi</span> <b id="oa-h">–</b></span></p>
         </div>
       </div>
-      <div class="cites" data-reveal="up">
-        <a class="cite" href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener"><b id="ct-cit" data-m="avesis_total" data-count="119">119</b><span class="lbl" data-i18n="ak.cite.total">Toplam Atıf · AVESİS</span></a>
-        <a class="cite" href="https://scholar.google.com/citations?user=zmL04OYAAAAJ" target="_blank" rel="noopener"><b data-m="gs_cit" data-count="62">62</b><span class="lbl" data-i18n="ak.cite.gs">Atıf · Google Scholar</span></a>
-        <div class="cite"><b id="ct-h" data-m="gs_h" data-count="4">4</b><span class="lbl raw">h-index</span></div>
-        <div class="cite"><b data-m="pubs" data-count="29">29</b><span class="lbl" data-i18n="ak.cite.works">Yayın</span></div>
+      <div>
+        <div class="cites">
+        <a class="cite" href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener"><b id="ct-cit" data-m="avesis_total" data-count="119">119</b><span class="etk" data-i18n="ak.cite.total">Toplam atıf · AVESİS</span></a>
+        <a class="cite" href="https://scholar.google.com/citations?user=zmL04OYAAAAJ" target="_blank" rel="noopener"><b data-m="gs_cit" data-count="62">62</b><span class="etk" data-i18n="ak.cite.gs">Atıf · Google Scholar</span></a>
+        <div class="cite"><b id="ct-h" data-m="gs_h" data-count="4">4</b><span class="etk" data-i18n="v2.h">h-indeksi · Google Scholar</span></div>
+        <div class="cite"><b data-m="pubs" data-count="29">29</b><span class="etk" data-i18n="ak.cite.works">Yayın</span></div>
       </div>
-      <div class="g12 cidx" data-reveal="up">
-        <div class="cidx-a">
-          <table class="cidx-t">
-            <caption class="lbl" data-i18n="ak.cite.by">Dizinlere göre atıf</caption>
-            <thead><tr><th scope="col" data-i18n="ak.cite.c1">Kaynak</th><th scope="col" data-i18n="ak.cite.c2">Atıf</th><th scope="col" class="raw">h-index</th></tr></thead>
+        <table class="cidx-t">
+            <caption class="etk" data-i18n="ak.cite.by">Dizinlere göre atıf</caption>
+            <thead><tr><th scope="col" data-i18n="ak.cite.c1">Kaynak</th><th scope="col" data-i18n="ak.cite.c2">Atıf</th><th scope="col" data-i18n="v2.h.ad">h-indeksi</th></tr></thead>
             <tbody>
               <tr><th scope="row">Web of Science</th><td data-m="wos_cit">16</td><td data-m="wos_h">1</td></tr>
               <tr><th scope="row">Scopus</th><td data-m="scopus_cit">2</td><td data-m="scopus_h">1</td></tr>
@@ -513,255 +474,178 @@ html.pl-seen #preloader { display:none !important; }
               <tr><th scope="row">Google Scholar</th><td data-m="gs_cit">62</td><td data-m="gs_h">4</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="cidx-b">
-          <p class="note"><span data-i18n="ak.cite.src">Kaynak: AVESİS ve Google Scholar (son güncelleme: 11.11.2026). Toplam atıf, AVESİS'in bildirdiği sayıdır.</span> Google Scholar i10-index: <b data-m="gs_i10">2</b>.</p>
-          <p class="note"><a href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener">AVESİS</a> · <a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ" target="_blank" rel="noopener">Google Scholar</a><span id="oa-line" hidden> · <span data-i18n="ak.cite.oa">OpenAlex (canlı)</span>: <b id="oa-cit">–</b> <span data-i18n="ak.cite.oacit">atıf</span> · h-index <b id="oa-h">–</b></span></p>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 07 PROJELER ============ -->
-  <section class="sec" id="projeler" data-theme="paper">
+  <!-- ============ HAKKIMDA ============ -->
+  <section class="sec kagit profil" id="profil" data-theme="paper">
     <div class="wrap">
-      <hr class="rule" data-reveal="rule" />
-      <div class="sec-head g12">
-        <div class="sec-idx"><span class="mono">07</span><span class="lbl" data-i18n="ak.proj.eyebrow">Araştırma</span></div>
-        <div class="sec-ttl">
-          <h2 data-reveal="mask"><span data-i18n="ak.proj.h2">Projeler</span></h2>
-          <p class="sec-sub" data-reveal="up" data-i18n="ak.proj.sub">Katkı sunduğum bilimsel araştırma projeleri (kaynak: AVESİS).</p>
+      <div class="profil-u" data-reveal>
+        <div class="portre"><img src="akif-avatar.jpg" alt="Mehmet Akif Taş" width="316" height="316" loading="lazy" decoding="async" /></div>
+        <div>
+          <h2 class="h2-k" data-i18n="v2.profil.h2">Hakkımda</h2>
+          <p class="lead" data-i18n="ak.hero.tag">Saha verilerini İHA fotogrametrisiyle yüksek çözünürlüklü, ölçülebilir 3B arazi modellerine dönüştürüyorum.</p>
+          <p data-i18n="ak.hero.bio">Coğrafi Bilgi Sistemleri (CBS) ve uzaktan algılama tabanlı fiziki ve beşeri coğrafya araştırmaları yürütüyorum. Başlıca çalışma konularım: doğal afet duyarlılık analizleri (heyelan ve taşkın; AHP / Frekans Oranı yöntemleri), arazi kullanımı ve ekosistem değişimi, göl seviyesi ile orman örtüsü değişimlerinin uydu görüntüleriyle (Landsat, Sentinel) izlenmesi, jeomorfoloji ve jeolojik–kültürel miras (travertenler). Modellerin yanında ortofoto ve sayısal yükseklik modeli (DEM) de üretiyorum; işlemeyi Agisoft Metashape ile yapıyorum.</p>
+          <p class="kucuk" data-i18n="ak.hero.src">Bilgiler ve fotoğraf AVESİS profilinden alındı.</p>
         </div>
       </div>
+      <div class="profil-a">
+        <div><h3 class="etk" data-i18n="ak.b.edu">Eğitim ve kurum</h3><div class="fact-edu"><b data-i18n="ak.edu.l1">Doktora:</b><span data-i18n="ak.edu.v1">Marmara Üniversitesi, Coğrafya (2021)</span><b data-i18n="ak.edu.l3">Yüksek lisans:</b><span data-i18n="ak.edu.v3">Marmara Üniversitesi, Coğrafya (2015)</span><b data-i18n="ak.edu.l4">Lisans:</b><span data-i18n="ak.edu.v4">Marmara Üniversitesi, Coğrafya (2012)</span><b data-i18n="ak.edu.l2">Kurum:</b><span data-i18n="ak.edu.v2">EBYÜ, Coğrafya Bölümü — CBS Anabilim Dalı</span><b data-i18n="ak.edu.l5">Görev:</b><span data-i18n="ak.edu.v5">Bölüm Başkan Yardımcısı (2023–), Anabilim Dalı Başkanı (2021–)</span></div></div>
+        <div><h3 class="etk" data-i18n="ak.b.research">Araştırma alanları</h3><p class="areas"><span data-i18n="ak.tag.gis">CBS</span><span data-i18n="ak.tag.rs">Uzaktan Algılama</span><span data-i18n="ak.tag.haz">Doğal Afetler</span><span data-i18n="ak.tag.land">Heyelan</span><span data-i18n="ak.tag.flood">Taşkın</span><span data-i18n="ak.tag.geom">Jeomorfoloji</span><span data-i18n="ak.tag.photo">Fotogrametri</span><span data-i18n="ak.tag.tr">Türkiye Coğrafyası</span></p></div>
+        <div><h3 class="etk" data-i18n="ak.b.links">Bağlantılar</h3><div class="linklist">
+                  <a href="cv.html" target="_blank" rel="noopener"><span data-i18n="ak.cv2">Özgeçmiş (CV)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+                  <a href="mailto:akif.tas@erzincan.edu.tr"><span data-i18n="ak.c.email">E-posta</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+                  <a href="https://orcid.org/0000-0003-3543-037X" target="_blank" rel="noopener"><span>ORCID</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+                  <a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ" target="_blank" rel="noopener"><span>Google Scholar</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+                  <a href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener"><span>AVESİS</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+                </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJELER · ÇALIŞTAY · DERSLER ============ -->
+  <section class="sec kagit sik" id="projeler" data-theme="paper">
+    <div class="wrap iki-k">
+      <div class="yan" data-reveal><h2 class="h2-k" data-i18n="ak.proj.h2">Projeler</h2>
+        <p data-i18n="ak.proj.sub">Katkı sunduğum bilimsel araştırma projeleri (kaynak: AVESİS).</p></div>
       <div class="rows">
-        <article class="prow" data-reveal="up">
-          <div class="when mono">2025–2026</div>
-          <div class="what"><h3 data-i18n="ak.proj.t1">Marmara Denizinin Güneyinde Bulunan Göl ve Sulak Alanlarda Mekansal Değişimin Coğrafi Bilgi Sistemleriyle Haritalandırılması ve Göllerdeki Ağır Metal Birikim Düzeylerinin Su ve Sediment Örneklerinde İncelenmesi</h3></div>
-          <div class="who"><span class="lbl" data-i18n="ak.role.res">Araştırmacı</span><span data-i18n="ak.proj.m1">BAP Araştırma Projesi · Yürütücü: Şenol C.</span></div>
-        </article>
-        <article class="prow" data-reveal="up">
-          <div class="when mono">2025</div>
-          <div class="what"><h3 data-i18n="ak.proj.t2">Konya-Beyşehir Yol Güzergahı Miryokefalon Savaş Yerinin Tespiti</h3></div>
-          <div class="who"><span class="lbl" data-i18n="ak.role.res">Araştırmacı</span><span data-i18n="ak.proj.m2">CB Strateji ve Bütçe Başkanlığı · Yürütücü: Çaycı A.</span></div>
-        </article>
-        <article class="prow" data-reveal="up">
-          <div class="when mono">2024–2025</div>
-          <div class="what"><h3 data-i18n="ak.proj.t3">Erzincan Coğrafya Atlası</h3></div>
-          <div class="who"><span class="lbl" data-i18n="ak.role.res">Araştırmacı</span><span data-i18n="ak.proj.m3">BAP Araştırma Projesi · Yürütücü: Akpınar E.</span></div>
-        </article>
+        <article class="prow"><div class="prow-a"><span class="rol" data-i18n="ak.role.res">Araştırmacı</span><span class="yil">2025–2026</span></div><div class="prow-b"><h3 data-i18n="ak.proj.t1">Marmara Denizinin Güneyinde Bulunan Göl ve Sulak Alanlarda Mekansal Değişimin Coğrafi Bilgi Sistemleriyle Haritalandırılması ve Göllerdeki Ağır Metal Birikim Düzeylerinin Su ve Sediment Örneklerinde İncelenmesi</h3><p><span data-i18n="ak.proj.m1">BAP Araştırma Projesi · Yürütücü: Şenol C.</span></p></div></article>
+        <article class="prow"><div class="prow-a"><span class="rol" data-i18n="ak.role.res">Araştırmacı</span><span class="yil">2025</span></div><div class="prow-b"><h3 data-i18n="ak.proj.t2">Konya-Beyşehir Yol Güzergahı Miryokefalon Savaş Yerinin Tespiti</h3><p><span data-i18n="ak.proj.m2">CB Strateji ve Bütçe Başkanlığı · Yürütücü: Çaycı A.</span></p></div></article>
+        <article class="prow"><div class="prow-a"><span class="rol" data-i18n="ak.role.res">Araştırmacı</span><span class="yil">2024–2025</span></div><div class="prow-b"><h3 data-i18n="ak.proj.t3">Erzincan Coğrafya Atlası</h3><p><span data-i18n="ak.proj.m3">BAP Araştırma Projesi · Yürütücü: Akpınar E.</span></p></div></article>
       </div>
     </div>
   </section>
 
-  <!-- ============ 08 DERSLER ============ -->
-  <section class="sec" id="dersler" data-theme="paper">
-    <div class="wrap">
-      <hr class="rule" data-reveal="rule" />
-      <div class="sec-head g12">
-        <div class="sec-idx"><span class="mono">08</span><span class="lbl" data-i18n="ak.teach.eyebrow">Eğitim</span></div>
-        <div class="sec-ttl"><h2 data-reveal="mask"><span data-i18n="ak.teach.h2">Dersler &amp; Danışmanlık</span></h2></div>
+  <section class="sec kagit sik" id="etkinlik" data-theme="paper">
+    <div class="wrap iki-k">
+      <div class="yan" data-reveal><h2 class="h2-k">ERJEOKUM 2026</h2>
+        <p data-i18n="ak.ev.badge">18–20 Haziran 2026 · Erzincan</p></div>
+      <div class="cal">
+        <h3 data-i18n="ak.ev.h3">ERJEOKUM 2026 — Erzincan'ın Jeolojik ve Kültürel Mirası Çalıştayı</h3>
+        <p class="it" data-i18n="ak.ev.meta">Erzincan Binali Yıldırım Üniversitesi · "Milyonlarca yıllık jeolojik mirası keşfet"</p>
+        <p data-i18n="ak.ev.body">Erzincan bölgesinin jeolojik ve kültürel mirası: travertenler, volkanik yapılar, jeomorfoloji, tarihi mimari ve kültürel koruma. EBYÜ ev sahipliğinde; MTA, UNESCO Türkiye Millî Komisyonu ve jeoloji/coğrafya derneklerinin desteğiyle, dört oturum ve teknik arazi gezileriyle uluslararası katılımlı çalıştay.</p>
+        <div class="cal-a"><p><span class="etk" data-i18n="ak.ev.rolel">Görev</span> <b data-i18n="ak.ev.rolev">Ulusal Sekreterya</b> <span data-i18n="ak.ev.rolep">(Düzenleme Kurulu) · Davetli Konuşmacı</span></p>
+          <a class="btn" href="https://erjeokum2026.org/" target="_blank" rel="noopener"><span data-i18n="ak.ev.btn">Çalıştay sitesi</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a></div>
       </div>
-      <div class="g12" data-reveal="up">
-        <div class="teach-a">
-          <h3 class="lbl" data-i18n="ak.teach.courses">Verdiği Dersler</h3>
-          <ul class="courses">
-            <li><span data-i18n="ak.crs.1">Afet Yönetiminde Coğrafi Bilgi Sistemleri ve Uzaktan Algılama</span> <em class="lv lv-y mono" data-i18n="ak.lv.phd">Doktora</em></li>
-            <li><span data-i18n="ak.crs.2">Uzaktan Algılama ve Coğrafi Bilgi Sistemleri</span> <em class="lv lv-y mono" data-i18n="ak.lv.ms">Yüksek Lisans</em></li>
-            <li><span data-i18n="ak.crs.3">Havza Bazında Arazi Modellemesi ve Analizler</span> <em class="lv lv-y mono" data-i18n="ak.lv.ms">Yüksek Lisans</em></li>
-            <li><span data-i18n="ak.crs.4">Coğrafi Bilgi Sistemleri II</span> <em class="lv lv-y mono" data-i18n="ak.lv.ms">Yüksek Lisans</em></li>
-            <li><span data-i18n="ak.crs.5">Bilimsel Araştırma Yöntemleri ve Yayın Etiği</span> <em class="lv lv-y mono" data-i18n="ak.lv.ms">Yüksek Lisans</em></li>
-            <li><span data-i18n="ak.crs.6">Coğrafi Bilgi Sistemleri 1</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.7">Coğrafi Bilgi Sistemleri 2</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.8">Coğrafi Bilgi Sisteminde Analizler</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.9">Coğrafi Bilgi Sisteminde İleri Seviye Analiz</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.10">Mekansal İstatistik</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.11">Kartografik Tasarım ve Görselleştirme</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.12">Hidrografya</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.13">Toprak Coğrafyası</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.14">Bitki Coğrafyası</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.15">Türkiye Bitki Coğrafyası</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.16">Yapısal Jeomorfoloji</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.17">Karst Jeomorfolojisi</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.18">Kayaçlar Bilgisi</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.19">Arazi Uygulamaları</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.20">Bilimsel Araştırma Yöntemleri</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.21">Mesleki Fotoğrafçılık</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.22">Fotoğrafçılığa Giriş ve Fotoğrafçılık Uygulamaları</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.23">Mesleki Bilgisayar</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-            <li><span data-i18n="ak.crs.24">Mesleki Yabancı Dil</span> <em class="lv mono" data-i18n="ak.lv.bs">Lisans</em></li>
-          </ul>
+    </div>
+  </section>
+
+  <section class="sec kagit sik" id="dersler" data-theme="paper">
+    <div class="wrap iki-k">
+      <div class="yan" data-reveal><h2 class="h2-k" data-i18n="ak.teach.h2">Dersler ve danışmanlık</h2></div>
+      <div>
+        <h3 class="etk" data-i18n="ak.teach.courses">Verdiğim dersler</h3>
+        <div class="dersler">
+          <div class="ders ders-hd"><h4 data-i18n="ak.lv.phd">Doktora</h4><ul>
+            <li><span data-i18n="ak.crs.1">Afet Yönetiminde Coğrafi Bilgi Sistemleri ve Uzaktan Algılama</span></li>
+          </ul></div>
+          <div class="ders ders-ms"><h4 data-i18n="ak.lv.ms">Yüksek lisans</h4><ul>
+            <li><span data-i18n="ak.crs.2">Uzaktan Algılama ve Coğrafi Bilgi Sistemleri</span></li>
+            <li><span data-i18n="ak.crs.3">Havza Bazında Arazi Modellemesi ve Analizler</span></li>
+            <li><span data-i18n="ak.crs.4">Coğrafi Bilgi Sistemleri II</span></li>
+            <li><span data-i18n="ak.crs.5">Bilimsel Araştırma Yöntemleri ve Yayın Etiği</span></li>
+          </ul></div>
+          <div class="ders ders-bs"><h4 data-i18n="ak.lv.bs">Lisans</h4><ul>
+            <li><span data-i18n="ak.crs.6">Coğrafi Bilgi Sistemleri 1</span></li>
+            <li><span data-i18n="ak.crs.7">Coğrafi Bilgi Sistemleri 2</span></li>
+            <li><span data-i18n="ak.crs.8">Coğrafi Bilgi Sisteminde Analizler</span></li>
+            <li><span data-i18n="ak.crs.9">Coğrafi Bilgi Sisteminde İleri Seviye Analiz</span></li>
+            <li><span data-i18n="ak.crs.10">Mekansal İstatistik</span></li>
+            <li><span data-i18n="ak.crs.11">Kartografik Tasarım ve Görselleştirme</span></li>
+            <li><span data-i18n="ak.crs.12">Hidrografya</span></li>
+            <li><span data-i18n="ak.crs.13">Toprak Coğrafyası</span></li>
+            <li><span data-i18n="ak.crs.14">Bitki Coğrafyası</span></li>
+            <li><span data-i18n="ak.crs.15">Türkiye Bitki Coğrafyası</span></li>
+            <li><span data-i18n="ak.crs.16">Yapısal Jeomorfoloji</span></li>
+            <li><span data-i18n="ak.crs.17">Karst Jeomorfolojisi</span></li>
+            <li><span data-i18n="ak.crs.18">Kayaçlar Bilgisi</span></li>
+            <li><span data-i18n="ak.crs.19">Arazi Uygulamaları</span></li>
+            <li><span data-i18n="ak.crs.20">Bilimsel Araştırma Yöntemleri</span></li>
+            <li><span data-i18n="ak.crs.21">Mesleki Fotoğrafçılık</span></li>
+            <li><span data-i18n="ak.crs.22">Fotoğrafçılığa Giriş ve Fotoğrafçılık Uygulamaları</span></li>
+            <li><span data-i18n="ak.crs.23">Mesleki Bilgisayar</span></li>
+            <li><span data-i18n="ak.crs.24">Mesleki Yabancı Dil</span></li>
+          </ul></div>
         </div>
-        <div class="teach-b">
-          <h3 class="lbl" data-i18n="ak.teach.theses">Tez Danışmanlıkları</h3>
-          <ul class="theses">
+        <h3 class="etk" data-i18n="ak.teach.theses">Tez danışmanlıkları</h3>
+        <ul class="theses">
             <li>
               <b data-i18n="ak.th.t1">Analitik Hiyerarşi Süreci (AHS) Metodu ile Terme Havzası (Samsun) Taşkın Risk Analizi</b>
-              <span class="mono" data-i18n="ak.th.m1">Y. Ayvaz · 2025 · Yüksek Lisans</span>
+              <span class="mono" data-i18n="ak.th.m1">Y. Ayvaz · 2025 · Yüksek lisans</span>
             </li>
           </ul>
-          <p class="note" data-i18n="ak.teach.note">Yeni danışmanlıklar tamamlandıkça eklenecek.</p>
-        </div>
+        <p class="kucuk" data-i18n="ak.teach.note">Yeni danışmanlıklar tamamlandıkça eklenecek.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ 09 İLETİŞİM ============ -->
-  <section class="sec" id="iletisim" data-theme="night">
+  <!-- ============ İLETİŞİM ============ -->
+  <section class="sec gece ilet" id="iletisim" data-theme="night">
     <div class="wrap">
-      <hr class="rule" data-reveal="rule" />
-      <div class="sec-idx" style="margin-bottom:clamp(26px,4vw,56px)"><span class="mono">09</span><h2 class="lbl" data-i18n="ak.con.h2" style="letter-spacing:.17em">İletişim</h2></div>
-      <div data-reveal="mask"><a class="mail" href="mailto:akif.tas@erzincan.edu.tr">akif.tas@erzincan.edu.tr</a></div>
-      <div class="cgrid" data-reveal="up">
-        <div>
-          <span class="lbl" data-i18n="ak.con.office">Ofis</span>
-          <div class="v" data-i18n="ak.con.officev">Erzincan Binali Yıldırım Üniversitesi · Fen-Edebiyat Fakültesi · Coğrafya Bölümü — CBS Anabilim Dalı · Erzincan, Türkiye</div>
-        </div>
-        <div>
-          <span class="lbl" data-i18n="ak.con.phone">Telefon</span>
-          <div class="v"><a href="tel:+904462243032">+90 446 224 3032</a> <span class="mut">· <span data-i18n="ak.con.ext">Dahili</span> 40281</span></div>
-        </div>
-        <div>
-          <span class="lbl" data-i18n="ak.con.email">E-posta</span>
-          <div class="v"><a href="mailto:akif.tas@erzincan.edu.tr">akif.tas@erzincan.edu.tr</a></div>
-        </div>
+      <h2 class="h2-k" data-i18n="ak.con.h2">İletişim</h2>
+      <a class="mail" href="mailto:akif.tas@erzincan.edu.tr">akif.tas@erzincan.edu.tr</a>
+      <div class="ilet-g">
+        <div><h3 class="etk" data-i18n="ak.con.office">Ofis</h3>
+          <p data-i18n="ak.con.officev">Erzincan Binali Yıldırım Üniversitesi · Fen-Edebiyat Fakültesi · Coğrafya Bölümü — CBS Anabilim Dalı · Erzincan, Türkiye</p></div>
+        <div><h3 class="etk" data-i18n="ak.con.phone">Telefon</h3>
+          <p><a href="tel:+904462243032">+90 446 224 3032</a> · <span data-i18n="ak.con.ext">Dahili</span> 40281</p></div>
+        <div class="qr"><img id="qr" alt="Site karekodu" data-i18n-alt="ak.qr.alt" width="84" height="84" />
+          <p><b data-i18n="ak.qr.t">Telefonla aç</b><span data-i18n="ak.qr.d">Bu adresi telefonda açar.</span></p></div>
       </div>
     </div>
   </section>
   </main>
 
-  <footer class="foot" data-theme="night"><div class="wrap">
+  <footer class="foot gece" data-theme="night"><div class="wrap">
     <div>© <span id="yr">2026</span> · <b>Mehmet Akif Taş</b> · <span data-i18n="ak.footer.tag">Akademik Portföy · Fotogrametri &amp; 3B Modelleme</span>
       <div id="visitor-counter" class="vcount" hidden><span data-i18n="vc.total">Toplam ziyaret</span>: <b id="vc-total">–</b> <span class="vc-sep">·</span> <span data-i18n="vc.today">Bugün</span>: <b id="vc-today">–</b></div>
     </div>
-    <a class="up lbl" href="#hakkinda"><span data-i18n="ak.up">Başa dön</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a>
+    <a class="up" href="#hakkinda"><svg class="nir" aria-hidden="true"><use href="#i-nir"/></svg><span data-i18n="ak.up">Başa dön</span></a>
     <div class="legal" data-i18n="ak.footer.legal">Tüm modeller ve görüntüler 5846 sayılı FSEK kapsamında korunur; indirme, ekran görüntüsü ve video kaydı yasaktır.</div>
     <div class="legal" id="gizlilik" data-i18n="ak.footer.privacy">Gizlilik: Bu site çerez koymaz ve kişisel veri toplamaz; dil tercihi yalnız tarayıcınızda saklanır. Yazı tipleri ve kitaplıklar sitenin kendisinden sunulur. Üçüncü taraflara yalnız şu istekler gider: anonim ziyaret sayacı (Cloudflare), atıf sayısı (OpenAlex), harita açılınca harita karoları (Esri, OpenStreetMap, CARTO) ve model sayfalarında bot denetimi ile model anahtarı (Cloudflare Turnstile ve Worker; anahtar kısa süreli ve IP adresine bağlıdır, saklanmaz). Model sayfalarındaki Konum düğmesi, yalnız tıklandığında Google Haritalar sayfasını yeni sekmede açar. Bu hizmetlerde kendi gizlilik koşulları geçerlidir.</div>
   </div></footer>
 
-  <!-- ===== Ön izleme sayfası: kart buraya açılır (künye + 3B modele geçiş) ===== -->
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Model ön izlemesi" data-i18n-aria="ak.sh.aria" inert>
+  <!-- ===== Pafta: karttaki görselin kenarları açılır, bilgi kâğıdı yanına gelir ===== -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-ttl" inert>
     <div class="sheet-bg" id="sheet-bg"></div>
-    <figure class="sheet-media" id="sheet-media"><img id="sh-img" alt="" /><i class="tk a"></i><i class="tk b"></i><i class="tk c"></i><i class="tk d"></i></figure>
-    <div class="sheet-body">
-      <div class="sheet-top"><span class="mono" id="sh-no" style="color:var(--fg2)">01 / 11</span><button class="sheet-x" id="sh-x" type="button"><span data-i18n="common.close.t">Kapat</span><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-      <h3 class="sheet-ttl sb" id="sh-ttl" style="--i:0"></h3>
-      <p class="sheet-desc sb" id="sh-desc" style="--i:1"></p>
-      <dl class="sheet-dl mono sb" id="sh-dl" style="--i:2"></dl>
-      <div class="sheet-elev sb" id="sh-elev" style="--i:3">
-        <span class="lbl" data-i18n="ak.sh.scale">Ortak yükselti ekseni</span>
-        <div class="track"><div class="band" id="sh-band"></div></div>
-        <div class="sc mono"><span>800 m</span><span>3100 m</span></div>
+    <div class="sheet-ic">
+      <figure class="sheet-media" id="sheet-media"><img id="sh-img" alt="" /><p id="sh-yok" hidden data-i18n="v2.sh.yok">Görsel yüklenemedi. Saha bilgileri ve 3B model kullanılabilir.</p></figure>
+      <div class="sheet-nav kagit">
+        <button type="button" id="sh-prev"><svg class="i geri" aria-hidden="true"><use href="#i-arr"/></svg><span data-i18n="ak.sh.prev">Önceki</span></button>
+        <button type="button" id="sh-next"><span data-i18n="ak.sh.next">Sonraki</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></button>
+        <button type="button" class="sheet-x" id="sh-x"><span data-i18n="common.close.t">Kapat</span><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
-      <div class="sheet-acts sb" style="--i:4">
-        <a class="btn btn--solid" id="sh-go" href="#"><span data-i18n="ak.sh.open">3B modeli aç</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a>
-        <a class="lnk" id="sh-paper" href="#" target="_blank" rel="noopener" hidden><span data-i18n="ak.card.paper">İlgili yayın</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
-      </div>
-      <div class="sheet-nav sb" style="--i:5">
-        <button type="button" class="pv" id="sh-prev"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg><span data-i18n="ak.sh.prev">Önceki</span></button>
-        <button type="button" class="nx" id="sh-next"><span data-i18n="ak.sh.next">Sonraki</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></button>
-      </div>
+      <div class="sheet-body kagit" id="sh-body"><div class="sheet-yz">
+        <p class="sh-ust"><span class="no" id="sh-no"></span><span id="sh-yer"></span></p>
+        <h2 id="sh-ttl"></h2>
+        <p class="sh-cumle" id="sh-desc"></p>
+        <div class="sh-eylem">
+          <a class="btn btn--dolu" id="sh-go" href="#"><span data-i18n="ak.sh.open">3B modeli aç</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a>
+          <a class="cizgili" id="sh-paper" href="#" target="_blank" rel="noopener" hidden><span data-i18n="ak.card.paper">İlgili yayın</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+          <a class="cizgili" id="sh-veri" href="#" target="_blank" rel="noopener" hidden><span data-i18n="v2.sh.veri">Veri seti</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        </div>
+        <details class="sh-kunye" id="sh-kunye"><summary data-i18n="v2.sh.kunye">Teknik künye</summary><dl id="sh-dl"></dl><p class="kucuk" id="sh-uzun"></p></details>
+      </div></div>
     </div>
   </div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span data-i18n="ak.cur">Ön izle</span></div>
 
-  <script>/* Model künyeleri (kaynak: kunye.json — görüntüleyicideki Künye paneliyle aynı değerler). */
+  <script>/* Model künyeleri (kaynak: kunye.json — görüntüleyicideki Künye paneliyle aynı değerler; tarih: gen_viewers.js çekim tarihi). */
   window.PAFTA = {
-    otlukbeli: { photos:1983, w:897,  h:714,  zmin:1810, zmax:1974, gsd:3.8,  cam:'DJI FC3582', img:'otlukbeli-kapak.jpg', paper:'https://doi.org/10.25288/tjb.1800081' },
-    mezra:     { photos:2379, w:3154, h:2177, zmin:1147, zmax:1769, gsd:30.2, cam:'DJI FC3582', img:'mezra-kapak.jpg' },
-    buzul:     { photos:2710, w:3823, h:3164, zmin:2392, zmax:3038, gsd:15.4, cam:'DJI FC3582', img:'buzul-kapak.jpg' },
-    kemah:     { photos:1449, w:998,  h:963,  zmin:982,  zmax:1194, gsd:4.6,  cam:'DJI FC3582', img:'kemah-kapak.jpg' },
-    polat:     { photos:2533, w:1480, h:1455, zmin:1394, zmax:1603, gsd:9.6,  cam:'DJI FC3582', img:'polat-kapak.jpg' },
-    surek:     { photos:629,  w:838,  h:814,  zmin:1226, zmax:1446, gsd:5.2,  cam:'DJI FC3582', img:'surek-kapak.jpg' },
-    stadyum:   { photos:555,  cam:'DJI FC3582', img:'stadyum-kapak.jpg', fit:'contain' },
-    tomara:    { photos:3370, w:1216, h:1003, zmin:1271, zmax:1629, gsd:6.7,  cam:'DJI FC3582', img:'tomara-kapak.jpg' },
-    konarli:   { photos:3169, w:1457, h:1459, zmin:1975, zmax:2261, gsd:10.7, cam:'DJI FC3582', img:'konarli-kapak.jpg' },
-    agnene:    { photos:3731, w:791,  h:868,  zmin:1929, zmax:2045, gsd:6.9,  cam:'DJI FC3582', img:'agnene-kapak.jpg' },
-    okul:      { photos:639,  w:372,  h:282,  zmin:1316, zmax:1350, gsd:6.3,  cam:'DJI FC9313', img:'okul-kapak.jpg' }
+    otlukbeli: { photos:1983, w:897,  h:714,  zmin:1825, zmax:1973, gsd:3.8,  cam:'DJI FC3582', img:'otlukbeli-kapak.jpg', paper:'https://doi.org/10.25288/tjb.1800081', tarih:'2025-06-07' },
+    mezra:     { photos:2379, w:3154, h:2177, zmin:1146, zmax:1767, gsd:30.2, cam:'DJI FC3582', img:'mezra-kapak.jpg', tarih:'2025-07-28' },
+    buzul:     { photos:2710, w:3823, h:3164, zmin:2394, zmax:3036, gsd:15.4, cam:'DJI FC3582', img:'buzul-kapak.jpg', tarih:'2025-07-31' },
+    kemah:     { photos:1449, w:998,  h:963,  zmin:998,  zmax:1194, gsd:4.6,  cam:'DJI FC3582', img:'kemah-kapak.jpg', tarih:'2025-10-01' },
+    polat:     { photos:2533, w:1480, h:1455, zmin:1392, zmax:1608, gsd:9.6,  cam:'DJI FC3582', img:'polat-kapak.jpg', tarih:'2025-10-11', veri:'https://doi.org/10.17632/g3th763mrj' },
+    surek:     { photos:629,  w:838,  h:814,  zmin:1223, zmax:1445, gsd:5.2,  cam:'DJI FC3582', img:'surek-kapak.jpg', tarih:'2026-05-28' },
+    stadyum:   { photos:555,  cam:'DJI FC3582', img:'stadyum-kapak.jpg', tarih:'2026-05-31' },
+    tomara:    { photos:3370, w:1216, h:1003, zmin:1273, zmax:1625, gsd:6.7,  cam:'DJI FC3582', img:'tomara-kapak.jpg', tarih:'2026-06-02' },
+    konarli:   { photos:3169, w:1457, h:1459, zmin:1978, zmax:2257, gsd:10.7, cam:'DJI FC3582', img:'konarli-kapak.jpg', tarih:'2026-06-09' },
+    agnene:    { photos:3731, w:791,  h:868,  zmin:1931, zmax:2047, gsd:6.9,  cam:'DJI FC3582', img:'agnene-kapak.jpg', tarih:'2026-06-15' },
+    okul:      { photos:639,  w:372,  h:282,  zmin:1316, zmax:1350, gsd:6.3,  cam:'DJI FC9313', img:'okul-kapak.jpg', tarih:'2026-07-05' }
   };
   </script>
-  <script src="site.js?v=20261206"></script>
-  <script>
-    document.getElementById('yr').textContent = '2026';
-    var SITE_URL = 'https://mehmetakiftas.com/';
-    // Karekod ve harita kitaplıkları açılışta değil, ilgili bölüm ekrana yaklaşınca yüklenir (Leaflet artık <head>'de değil).
-    function nearView(el, fn) {
-      if (!el) return;
-      if (!('IntersectionObserver' in window)) { fn(); return; }
-      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); } }, { rootMargin: '800px 0px' });
-      io.observe(el);
-    }
-    function loadJs(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error(src)); }; document.head.appendChild(s); }); }
-    function loadCss(href) { return new Promise(function (res, rej) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = res; l.onerror = function () { rej(new Error(href)); }; document.head.appendChild(l); }); }
-    nearView(document.getElementById('qr'), function () {
-      loadJs('qrcode.js').then(function () { var qr = qrcode(0, 'M'); qr.addData(SITE_URL); qr.make(); document.getElementById('qr').src = qr.createDataURL(4, 8); })
-        .catch(function (e) { console.error('QR oluşturulamadı', e); });
-    });
-    // Konum haritası — model alanı çerçevesi (footprint) + etiketli uydu/yol/sokak (TR/EN)
-    function initMap(){
-      if (typeof L === 'undefined' || !document.getElementById('map')) return;
-      var T = window.T || function(k){ return k; };
-      // lbl: kalıcı etiket yönü (Sürek/Mezra çakışmasın diye).
-      var M = [
-        {s:'otlukbeli', url:'otlukbeli/', lat:40.017674, lon:39.975767, w:897,  h:714,  lbl:'bottom'},
-        {s:'mezra',     url:'mezra/',     lat:39.662630, lon:39.325029, w:3154, h:2177, lbl:'top'},
-        {s:'buzul',     url:'buzul/',     lat:39.490681, lon:39.394027, w:3823, h:3164},
-        {s:'kemah',     url:'kemah/',     lat:39.576895, lon:38.949948, w:998,  h:963},
-        {s:'polat',     url:'polat/',     lat:39.530576, lon:38.626022, w:1480, h:1455},
-        {s:'surek',     url:'surek/',     lat:39.659003, lon:39.323105, w:838,  h:814,  lbl:'right'},
-        {s:'stadyum',   url:'stadyum/',   lat:39.749521, lon:39.494942},
-        {s:'tomara',    url:'tomara/',    lat:40.080245, lon:39.050229, w:1216, h:1003},
-        {s:'konarli',   url:'konarli/',   lat:39.540452, lon:40.474600, w:1457, h:1459},
-        {s:'agnene',    url:'agnene/',    lat:40.026931, lon:39.965006, w:791,  h:868,  lbl:'top'},
-        {s:'okul',      url:'okul/',      lat:39.806276, lon:39.380373, w:372,  h:282}
-      ];
-      var map = L.map('map', {scrollWheelZoom:false});
-      var imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Tiles © Esri'});
-      var refLbl  = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19});
-      var uydu  = L.layerGroup([imagery, refLbl]);
-      var yol   = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'});
-      var sokak = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {maxZoom:20, attribution:'© OpenStreetMap, © CARTO'});
-      uydu.addTo(map);
-      var ctrl = null;
-      function buildCtrl(){
-        if(ctrl) ctrl.remove();
-        var base = {}; base[T('ak.map.sat')] = uydu; base[T('ak.map.road')] = yol; base[T('ak.map.street')] = sokak;
-        ctrl = L.control.layers(base, null, {collapsed:false}).addTo(map);
-      }
-      function nameOf(m){ return T('ak.mn.' + m.s); }
-      function popOf(m){ return '<b>' + nameOf(m) + '</b><a href="' + m.url + '">' + T('ak.card.view') + '</a>'; }
-      // İşaret: nirengi üçgeni (harita işareti) — varsayılan mavi pin yerine
-      var pin = L.divIcon({ className:'pin', iconSize:[26,26], iconAnchor:[13,16], popupAnchor:[0,-14],
-        html:'<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3.2 23.4 21.6H2.6Z" fill="#E8491D" stroke="#121413" stroke-width="1.3" stroke-linejoin="round"/><circle cx="13" cy="15.4" r="2.1" fill="#121413"/></svg>' });
-      var OFF = { top:[0,-6], bottom:[0,6], right:[6,0], left:[-6,0], center:[0,0] };
-      var WIDE = innerWidth >= 760;
-      var grp = L.featureGroup();
-      M.forEach(function(m){
-        if(m.w){
-          var dLat = (m.h/2)/111320, dLon = (m.w/2)/(111320*Math.cos(m.lat*Math.PI/180));
-          m.rect = L.rectangle([[m.lat-dLat, m.lon-dLon],[m.lat+dLat, m.lon+dLon]], {color:'#E8491D', weight:1.6, dashArray:'5 4', fillColor:'#E8491D', fillOpacity:0.16});
-          var dir = m.lbl || 'center';
-          // dar ekranda kalıcı etiketler üst üste biner: yalnız geniş ekranda kalıcı, telefonda dokununca açılır
-          m.rect.bindPopup(popOf(m)); m.rect.bindTooltip(nameOf(m), {permanent:WIDE, direction:dir, offset:OFF[dir], className:'fp-label'});
-          m.rect.addTo(grp);
-        }
-        m.mk = L.marker([m.lat, m.lon], {icon: pin, title: nameOf(m), alt: nameOf(m)}).bindPopup(popOf(m)).addTo(grp);
-      });
-      grp.addTo(map);
-      buildCtrl();
-      map.fitBounds(grp.getBounds().pad(0.2));
-      window.addEventListener('langchange', function(){
-        M.forEach(function(m){
-          if(m.rect){ m.rect.setPopupContent(popOf(m)); m.rect.setTooltipContent(nameOf(m)); }
-          if(m.mk){ m.mk.setPopupContent(popOf(m)); var el = m.mk.getElement && m.mk.getElement(); if(el){ el.title = nameOf(m); el.setAttribute('aria-label', nameOf(m)); } }
-        });
-        buildCtrl();
-      });
-    }
-    nearView(document.getElementById('map'), function () {
-      Promise.all([loadCss('/vendor/leaflet@1.9.4/dist/leaflet.css'), loadJs('/vendor/leaflet@1.9.4/dist/leaflet.js')]).then(initMap)
-        .catch(function (e) { console.error('Harita yüklenemedi', e); });
-    });
-  </script>
+  <script src="site.js?v=20261214"></script>
 <script>
 /* Atıf metrikleri: kartlardaki değerleri scripts/atif_guncelle.py AVESİS ve Google Scholar'dan yazar.
    OpenAlex değerleri ayrı satırda, canlı gösterilir (taban/Math.max karışımı yok). */
@@ -785,75 +669,6 @@ html.pl-seen #preloader { display:none !important; }
   } catch(e){}
   window.addEventListener('langchange', paint);
 })();
-</script>
-<!-- Canlı 3B açılış: Otlukbeli ya da Stadyum (şifreli medium.enc, sayfada çözülür) döner; kapak önce -> 3B belirir; mobil/hareket-azalt'ta kapak kalır -->
-<script type="importmap">
-{ "imports": {
-  "three": "/vendor/three@0.169.0/build/three.module.min.js",
-  "three/addons/": "/vendor/three@0.169.0/examples/jsm/"
-}}
-</script>
-<script type="module">
-  (function(){
-    var ok = !!window.__heroGL, pick = window.__heroPick;
-    var wrap = document.getElementById('hero-canvas-wrap');
-    window.__heroWillRender = !!(ok && wrap && pick);   // açılış perdesi: WebGL açılışı done()'u sürecek mi?
-    if(!window.__heroWillRender){
-      // 3B çalışmayacak (mobil/hareket-azalt/dar ekran): sayfa yüklenince perdeyi kapat.
-      var fin = function(){ setTimeout(function(){ if(window.__heroLoader) window.__heroLoader.done(); }, 400); };
-      if(document.readyState==='complete') fin(); else window.addEventListener('load', fin);
-      return;
-    }
-    Promise.all([import('three'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/loaders/DRACOLoader.js')]).then(function(m){
-      var THREE=m[0], GLTFLoader=m[1].GLTFLoader, DRACOLoader=m[2].DRACOLoader;
-      var canvas=document.getElementById('hero-canvas');
-      var renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
-      renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputColorSpace=THREE.SRGBColorSpace;
-      renderer.toneMapping=THREE.NeutralToneMapping||THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
-      var scene=new THREE.Scene();
-      var camera=new THREE.PerspectiveCamera(40,1,0.1,8000);
-      scene.add(new THREE.HemisphereLight(0xffffff,0x3a3f4a,1.2));
-      scene.add(new THREE.AmbientLight(0xffffff,0.42));
-      var sun=new THREE.DirectionalLight(0xffffff,1.25); sun.position.set(0.7,1.5,0.9); scene.add(sun);
-      var draco=new DRACOLoader(); draco.setDecoderPath('/vendor/three@0.169.0/examples/jsm/libs/draco/');
-      var loader=new GLTFLoader(); loader.setDRACOLoader(draco);
-      var pivot=new THREE.Group(); scene.add(pivot);
-      function resize(){ var w=wrap.clientWidth,h=wrap.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
-      var poster=document.getElementById('hero-poster'), pb=document.getElementById('hero-pause');
-      // Arka plan için medium (~6-7 MB) yeterli; high (16-19 MB) her ziyarette gereksiz yük olurdu.
-      // Dosya R2'de şifreli; anahtarı Worker verir (view-guard.js VG).
-      var VG=window.__vgTake ? window.__vgTake() : null;
-      (VG ? VG.open(pick.s,'medium') : Promise.reject(new Error('VG yok'))).then(function(plain){
-        return new Promise(function(res,rej){ loader.parse(plain,'',res,rej); });
-      }).then(function(g){
-        var mo=g.scene, box=new THREE.Box3().setFromObject(mo), s=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3());
-        mo.position.sub(c); var d=Math.max(s.x,s.y,s.z)||100;
-        var tilt=new THREE.Group(); tilt.add(mo); tilt.rotation.x=0.2; pivot.add(tilt);
-        camera.position.set(0, d*0.78, d*1.02); camera.lookAt(0,0,0);
-        resize();
-        if(poster) poster.classList.add('hide');
-        if(pb) pb.hidden=false;                                   // dönen model görünüyor: durdur düğmesi
-        // şerit etiketi: artık canlı model görünüyor
-        var kind=document.getElementById('hc-kind'), cm=document.getElementById('hc-model');
-        if(kind) kind.setAttribute('data-i18n','ak.hero.live2');
-        if(cm) cm.setAttribute('data-i18n', pick.k);
-        if(kind && window.applyI18n) window.applyI18n(kind.parentNode.parentNode);
-        if(window.__heroLoader) window.__heroLoader.done();        // model hazır -> perdeyi kapat
-      }).catch(function(){
-        if(window.__heroLoader) window.__heroLoader.done();        // model yüklenemedi: ortofoto kapağı ve etiketi kalır
-      });
-      var running=false, heroVis=false, userPaused=false;
-      function loop(){ if(!running) return; requestAnimationFrame(loop); pivot.rotation.y+=0.0016; renderer.render(scene,camera); }
-      function sync(){ var want=heroVis && !userPaused; if(want && !running){ running=true; loop(); } else if(!want){ running=false; } }
-      addEventListener('resize', resize); resize();
-      var hero=document.querySelector('.hero');
-      // Sürekli dönen model için durdur/oynat (WCAG 2.2.2); seçim oturum boyunca hatırlanır.
-      try { userPaused = sessionStorage.getItem('hero_paused') === '1'; } catch(e){}
-      function label(){ if(!pb) return; var k=userPaused?'ak.hero.play':'ak.hero.pause'; pb.setAttribute('data-i18n',k); pb.textContent=window.T?window.T(k):pb.textContent; hero.classList.toggle('is-paused', userPaused); }
-      if(pb){ label(); pb.addEventListener('click', function(){ userPaused=!userPaused; try { sessionStorage.setItem('hero_paused', userPaused?'1':'0'); } catch(e){} label(); sync(); if(userPaused) renderer.render(scene,camera); }); }
-      new IntersectionObserver(function(es){ heroVis=es[0].isIntersecting; sync(); }, {threshold:0}).observe(hero);
-    }).catch(function(){ if(window.__heroLoader) window.__heroLoader.done(); });  // three.js içe aktarma hatası -> kapat
-  })();
 </script>
 </body>
 </html>

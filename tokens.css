@@ -1,5 +1,5 @@
 /* ==========================================================================================
-   PAFTA — ortak tasarım değişkenleri: TEK KAYNAK (2026-11-12, Modern Web Guidance denetimi G7).
+   PAFTA — ortak tasarım değişkenleri: TEK KAYNAK (2026-11-12, Modern Web Guidance denetimi G7; hareket ve boşluk 2026-12-13).
    Ana sayfa (site.css), belge sayfaları (doc.css), özgeçmiş (cv.html), görüntüleyici şablonu ve foto-gerçekçi
    görünüm (splat.html) renk ve yazı tiplerini buradan alır; kendi :root'larında yalnız bu değişkenlere
    başvururlar. Renk ya da yazı tipi değişecekse YALNIZ bu dosya düzenlenir (gerekirse ?v= artırılır).
@@ -8,6 +8,8 @@
    değişkenleri yedek değerle (var(--night,#0C0E0D)) kullanır.
    ========================================================================================== */
 :root {
+  /* Filigran deseni: ana sayfadaki açılış haritası ve yükselti cetveli (model sayfalarında view-guard.js üretir) */
+  --filigran:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='190'%3E%3Ctext transform='translate(170 95) rotate(-24)' text-anchor='middle' font-family='Segoe UI,system-ui,sans-serif' font-weight='700' font-size='13' fill='%23808078' fill-opacity='.30'%3E© Mehmet Akif Taş · mehmetakiftas.com%3C/text%3E%3C/svg%3E");
   /* Zemin ve mürekkep */
   --paper:#F1EFE9; --ink:#121413; --night:#0C0E0D; --bone:#ECE9E1;
   /* Tek işaret rengi: ölçme turuncusu. Grafik, büyük yazı ve düğme zemini --accent; küçük metinde
@@ -22,8 +24,18 @@
   --serif:'Newsreader','Newsreader Yedek','Iowan Old Style','Palatino Linotype',Georgia,serif;
   --sans:'Archivo','Archivo Yedek','Helvetica Neue',Arial,sans-serif;
   --mono:'IBM Plex Mono','Plex Mono Yedek',ui-monospace,'Cascadia Mono',Consolas,monospace;
-  /* Hareket ve boşluk */
+  /* Hareket: ortak süre ve eğriler. Kamera eğrisi s = t²(3−2t), sahne.js içindedir. */
   --ease:cubic-bezier(.16,1,.3,1);
   --ease-io:cubic-bezier(.65,0,.35,1);
-  --gut:clamp(20px,4.2vw,64px);
+  --ease-ui:cubic-bezier(.2,.7,.2,1);        /* kısa arayüz hareketi */
+  --ease-odak:cubic-bezier(.22,1,.36,1);     /* odak ve kart geçişi */
+  --t-bas:100ms; --t-cizgi:200ms; --t-odak:220ms; --t-menu:320ms; --t-gecis:280ms; --t-bolum:380ms; --t-ad:480ms; --t-ac:440ms; --t-kapa:340ms;
+  /* Üst çubuk: ana sayfa (.top) ve belge sayfaları (.dtop) aynı ölçüyü buradan alır; sayfa değişince kimlik yerinden oynamaz. */
+  --ust-w:1520px; --ust-h:84px; --ust-ad:1.375rem; --ust-im:20px; --ust-ara:12px;
+  /* Dış kenar ve dikey ritim */
+  --gut:clamp(20px,5vw,72px);
+  --b1:4px; --b2:8px; --b3:12px; --b4:16px; --b5:24px; --b6:32px; --b7:48px; --b8:72px; --b9:96px;
 }
+@media (max-width:40em) { :root { --ust-h:64px; --ust-ad:1.25rem; --ust-im:18px; --ust-ara:9px; } }
+@media (orientation:landscape) and (max-height:50em) { :root { --ust-h:72px; } }
+@media (max-width:22em) { :root { --ust-ad:1.0625rem; --ust-im:16px; --ust-ara:6px; } }

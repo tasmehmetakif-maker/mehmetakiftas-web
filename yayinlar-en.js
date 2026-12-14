@@ -177,7 +177,6 @@ window.PUBS_EN_JRNL = {
 
 (function () {
   var TITLE_EN = 'Publications — Asst. Prof. Dr. Mehmet Akif Taş';
-  var GS_TIP = ['Makaleyi aç / ara (Google Scholar)', 'Open / search the article (Google Scholar)'];
 
   function swapText(el, map, en) {
     if (el.dataset.tr == null) el.dataset.tr = el.textContent.trim();
@@ -199,12 +198,7 @@ window.PUBS_EN_JRNL = {
         var a = pt.querySelector('a');
         var holder = a || pt;
         if (holder.dataset.tr == null) holder.dataset.tr = holder.textContent;
-        var title = (en && rec.t) ? rec.t : holder.dataset.tr;
-        holder.textContent = title;
-        if (a && a.dataset.gs === '1') {
-          a.href = 'https://scholar.google.com/scholar?q=' + encodeURIComponent(title);
-          a.title = GS_TIP[en ? 1 : 0];
-        }
+        holder.textContent = (en && rec.t) ? rec.t : holder.dataset.tr;
       }
       if (ab) {
         if (ab.dataset.tr == null) ab.dataset.tr = ab.textContent;

@@ -8,16 +8,19 @@
 //    karartma, sayfa içinden kanvas/ekran yakalama API'leri kapalı, geliştirici araçları açılınca modeller bellekten silinir.
 // 3) Filigran: tüm görüntüyü (ortası dahil) kaplayan, yavaşça kayan, tarih-saat damgalı belirgin döşeme. İşletim sisteminin
 //    ekran alıcısı ve telefon kamerası tarayıcıdan durdurulamaz; filigran her kayıtta kaynağı gösterir.
+//    Yığılma (2026-12-14): #vg-wm hep z 9'dadır. Görüntü (3B tuval, ortofoto, DEM, karşılaştırma, 2B harita) 9'un ALTINDA,
+//    yazılı panel ve düğmeler 10 ve ÜSTÜNDEDİR; yarı saydam panelin arkasında da filigranlı görüntü vardır.
 // 4) Yasal uyarı: her model girişinde kabul penceresi + altta sürekli yasal şerit.
 // Kullanım: <script src="../view-guard.js"></script> | data-mode="lite": yalnız güvenli yükleyici + görsellerde sağ tık
-// engeli (ana sayfa) | data-legal="off": yasal pencere/şerit yok | iframe içinde: filigran/pencere üst sayfada.
+// engeli (ana sayfa) | data-legal="off": yasal pencere/şerit yok | kendi iframe'imizde (foto-gerçekçi sahne): filigran
+// çerçevenin içinde, sahne ile düğmelerin arasında; yasal pencere, şerit ve odak karartması üst sayfada.
 (function () {
   'use strict';
   var WORKER = 'https://surek-ultra.tas-mehmet-akif.workers.dev';
   var me = document.currentScript;
   var lite = !!(me && me.dataset.mode === 'lite');
-  var legalOn = !lite && !(me && me.dataset.legal === 'off');
   var inFrame = window.top !== window;
+  var legalOn = !lite && !inFrame && !(me && me.dataset.legal === 'off');
   // Yabancı çerçeve koruması: sayfa başka bir sitenin içine (iframe) gömülmüşse içerik HİÇ açılmaz. GitHub Pages
   // X-Frame-Options / frame-ancestors başlığı veremediği için denetim burada yapılır: üstteki HER pencere bizim
   // kökenimizde olmalı (foto-gerçekçi sayfanın kendi model sayfamızın içinde açılması serbest). Kökeni okunamayan
@@ -193,6 +196,9 @@
       + '#vg-wm{--vgw:340px;--vgh:190px;position:fixed;inset:0;z-index:9;pointer-events:none;background-repeat:repeat;background-size:var(--vgw) var(--vgh);animation:vgdrift 90s linear infinite}'
       // Haritalarda (ortofoto, DEM, karşılaştırma; sayfa body[data-view]'i yazar) filigran daha küçük ve saydam
       + 'body[data-view="ortho"] #vg-wm,body[data-view="dem2d"] #vg-wm,body[data-view="compare"] #vg-wm{--vgw:255px;--vgh:143px;opacity:.55}'
+      // Çerçeve kendi filigranını kurup üst sayfaya bildirdiyse (data-vg-wm, aşağıda start) üstteki kopya çekilir: aynı yoğunluk,
+      // çift baskı yok. Bildirim gelmezse ya da :has yoksa üstteki filigran görünür kalır.
+      + 'body[data-view="splat"]:has(#view-splat iframe[data-vg-wm]) #vg-wm{visibility:hidden}'
       + '@keyframes vgdrift{from{background-position:0 0}to{background-position:var(--vgw,340px) var(--vgh,190px)}}'
       + '@media (prefers-reduced-motion:reduce){#vg-wm{animation:none}}'
       + '#vg-legal{position:fixed;left:0;right:0;bottom:0;height:var(--vg-ftr);z-index:31;display:flex;align-items:center;gap:6px;padding:0 10px env(safe-area-inset-bottom,0px);'
@@ -269,15 +275,19 @@
   }, true);
   document.addEventListener('keyup', function (e) { if ((e.key || '').toLowerCase() === 'printscreen') { wipeClipboard(); raise(1500); } }, true);
   window.addEventListener('beforeprint', function () { raise(0); });
-  if (inFrame) return;                                    // filigran, yasal pencere ve şerit üst sayfada
+  if (foreignFrame) return;                               // yabancı çerçevede içerik zaten kapalı (blockFrame)
 
-  // Odak sayfadan (iframe'ler dahil) çıkınca karart; ekran alıcıların çoğu önce odağı alır.
-  window.addEventListener('blur', function () { setTimeout(function () { if (!document.hasFocus()) show(0); }, 0); });
-  window.addEventListener('focus', hide);
-  document.addEventListener('visibilitychange', function () { if (document.hidden) show(0); else hide(); });
+  // Odak sayfadan (iframe'ler dahil) çıkınca karart; ekran alıcıların çoğu önce odağı alır. Kendi çerçevemizde üst sayfa yapar.
+  if (!inFrame) {
+    window.addEventListener('blur', function () { setTimeout(function () { if (!document.hasFocus()) show(0); }, 0); });
+    window.addEventListener('focus', hide);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) show(0); else hide(); });
+  }
 
   // ===================== 3) Filigran =====================
   var code = (function () { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(5)), s = ''; for (var i = 0; i < 5; i++) s += a[r[i] % a.length]; return s; })();
+  if (inFrame) code = (topWin() || window).__vgCode || code;   // çerçevede üst sayfayla aynı oturum kodu
+  else window.__vgCode = code;
   var wm = document.createElement('div'); wm.id = 'vg-wm'; wm.setAttribute('aria-hidden', 'true');
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function paintWM() {
@@ -285,13 +295,17 @@
     var when = p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
     var l1 = '© Mehmet Akif Taş · mehmetakiftas.com', l2 = L('İzinsiz kopyalanamaz', 'No copying without permission') + ' · ' + when + ' · #' + code;
     var W = 340, H = 190;
-    var txt = function (y, s, sz) {
+    var txt = function (y, s, sz, dolgu) {
       return '<text x="0" y="' + y + '" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="' + sz + '" text-anchor="middle" '
-        + 'fill="#fff" fill-opacity=".30" stroke="#000" stroke-opacity=".34" stroke-width=".7" paint-order="stroke">' + esc(s) + '</text>';
+        + (dolgu || 'fill="#fff" fill-opacity=".30" stroke="#000" stroke-opacity=".34" stroke-width=".7" paint-order="stroke"') + '>' + esc(s) + '</text>';
     };
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><g transform="translate(' + W / 2 + ' ' + H / 2 + ') rotate(-24)">'
-      + txt(-3, l1, 13) + txt(14, l2, 10) + '</g></svg>';
-    wm.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+    var desen = function (dolgu) {
+      return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><g transform="translate(' + W / 2 + ' ' + H / 2 + ') rotate(-24)">'
+        + txt(-3, l1, 13, dolgu) + txt(14, l2, 10, dolgu) + '</g></svg>') + '")';
+    };
+    wm.style.backgroundImage = desen();
+    // Analiz panelleri, kesit grafiği, sonuç kartı ve lejantlar: aynı filigran, yazının ARKASINDA panel zemini olarak (--vg-iz; sayılar okunur kalır).
+    document.documentElement.style.setProperty('--vg-iz', desen('fill="#fff" fill-opacity=".14"'));
   }
 
   // ===================== 4) Yasal uyarı penceresi + 5) alt şerit =====================
@@ -309,11 +323,11 @@
     pf: ['Devam ederek bu koşulları okuduğunuzu ve kabul ettiğinizi beyan edersiniz.', 'By continuing you confirm that you have read and accept these terms.'],
     ok: ['Okudum, kabul ediyorum', 'I have read and accept'],
     no: ['Kabul etmiyorum', 'I do not accept'],
-    fl: ['© {y} Mehmet Akif Taş · Tüm hakları saklıdır (5846 sayılı FSEK) · İndirme, ekran görüntüsü ve video kaydı yasaktır · Ölçümler bilgi amaçlıdır, sorumluluk kabul edilmez ·',
-      '© {y} Mehmet Akif Taş · All rights reserved (Turkish Law No. 5846) · Downloading, screenshots and screen recording are prohibited · Measurements are for information only; no liability accepted ·'],
-    fm: ['© {y} Mehmet Akif Taş · Tüm hakları saklıdır · İndirme, ekran görüntüsü ve video kaydı yasaktır ·',
-      '© {y} Mehmet Akif Taş · All rights reserved · Downloading, screenshots and recording prohibited ·'],
-    fs: ['© M. A. Taş · İzinsiz kopyalama ve kayıt yasaktır ·', '© M. A. Taş · Copying and recording prohibited ·'],
+    fl: ['© {y} Mehmet Akif Taş · Tüm hakları saklıdır (5846 sayılı FSEK) · İndirme, ekran görüntüsü ve video kaydı yasaktır · Ölçümler bilgi amaçlıdır, sorumluluk kabul edilmez',
+      '© {y} Mehmet Akif Taş · All rights reserved (Turkish Law No. 5846) · Downloading, screenshots and screen recording are prohibited · Measurements are for information only; no liability accepted'],
+    fm: ['© {y} Mehmet Akif Taş · Tüm hakları saklıdır · İndirme, ekran görüntüsü ve video kaydı yasaktır',
+      '© {y} Mehmet Akif Taş · All rights reserved · Downloading, screenshots and recording prohibited'],
+    fs: ['© M. A. Taş · İzinsiz kopyalama ve kayıt yasaktır', '© M. A. Taş · Copying and recording prohibited'],
     fb: ['Yasal uyarı', 'Legal notice'],
   };
   var t = function (k) { return T[k][isEN() ? 1 : 0].split('{y}').join(String(new Date().getFullYear())); };
@@ -367,6 +381,7 @@
   }
   function start() {
     paintWM(); document.body.appendChild(wm); setInterval(paintWM, 30000);
+    if (inFrame) { try { window.frameElement.setAttribute('data-vg-wm', ''); } catch (e) {} }
     if (legalOn) {
       document.documentElement.style.setProperty('--vg-ftr', 'calc(1.625rem + env(safe-area-inset-bottom, 0px))');
       buildBar(); openTerms();

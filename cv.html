@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" id="ust">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" data-csp="strict" content="default-src 'self'; script-src 'self' 'sha256-T6DOxe9CQpsh92Qphg2bo8BwZue625soPyVQRgP3Nco=' 'sha256-vgrCxAjhbfv/0PEoS5BWOd3CBEyaTit3K73XYrljUvI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://surek-counter.tas-mehmet-akif.workers.dev https://api.openalex.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" data-csp="strict" content="default-src 'self'; script-src 'self' 'sha256-JQNA0n8eat9M2OEHd8u7r25eKUGHUqL+mdHAhG3ZNeg=' 'sha256-1wnYfFypcyHRY5gtQEIyw62VjHLIomdQtRSVhdksBBU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://surek-counter.tas-mehmet-akif.workers.dev https://api.openalex.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="text-scale" content="scale" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,218 +21,218 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Özgeçmiş (CV) — Dr. Öğr. Üyesi Mehmet Akif Taş" />
 <meta name="twitter:image" content="https://mehmetakiftas.com/akif-avatar.jpg" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="theme-color" content="#F1EFE9" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0C0E0D" media="(prefers-color-scheme: dark)" />
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261112" />
-<link rel="stylesheet" href="/tokens.css?v=20261112" />
+<link rel="stylesheet" href="/tokens.css?v=20261214" />
+<link rel="stylesheet" href="/doc.css?v=20261214" />
 <style>
-  /* ===== Özgeçmiş — kâğıt üzerinde tek sayfa düzeni (Pafta). Renkler site.css / doc.css ile aynı. ===== */
-  /* renk ve yazı tipleri tokens.css'ten (tek kaynak); --sheet: kâğıt sayfanın kendisi */
-  :root { --txt:var(--ink); --mut:var(--fg2-paper); --fnt:var(--fg3-paper); --acc:var(--acct-paper); --line:var(--rule-paper); --bg:var(--paper); --sheet:#FBFAF6; --body:#2D312F; color-scheme:light; }
-  /* ekranda sistem koyu tercihine uyar; yazdırma her zaman kâğıt */
-  @media screen and (prefers-color-scheme:dark) {
-    :root { --txt:var(--bone); --mut:var(--fg2-night); --fnt:var(--fg3-night); --acc:var(--acct-night); --line:var(--rule-night); --bg:var(--night); --sheet:#121413; --body:#D9D6CE; color-scheme:dark; }
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-  body { background:var(--bg); color:var(--txt); font:400 .9375rem/1.55 var(--sans); font-synthesis:none; -webkit-font-smoothing:antialiased; padding:84px 16px 64px; }
-  ::selection { background:var(--accent); color:#121413; }
-  [hidden] { display:none !important; }
-  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-  .sheet { display:block; max-width:860px; margin:0 auto; background:var(--sheet); border:1px solid var(--line); padding:56px 60px 44px; }
-  .top { display:flex; gap:28px; align-items:center; border-bottom:1px solid var(--txt); padding-bottom:26px; margin-bottom:4px; }
-  .top img { width:108px; height:108px; object-fit:cover; object-position:50% 26%; flex:0 0 auto; filter:grayscale(1) contrast(1.04); }
-  h1 { font:300 clamp(1.85rem,4.6vw,2.75rem)/1.05 var(--serif); letter-spacing:-.026em; }
-  .role { color:var(--mut); font-size:.86rem; line-height:1.45; margin:9px 0 11px; }
-  .meta { font:400 .72rem/1.8 var(--mono); color:var(--mut); overflow-wrap:anywhere; }
-  .meta a { color:var(--txt); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--fnt); }
-  .meta a:hover { color:var(--acc); }
-  .meta b { color:var(--txt); font-weight:500; }
-  h2 { font:500 .7rem/1.3 var(--sans); font-stretch:94%; text-transform:uppercase; letter-spacing:.17em; color:var(--acc); margin:32px 0 12px; padding-bottom:9px; border-bottom:1px solid var(--line); }
-  .h2n { font-weight:400; text-transform:none; letter-spacing:0; color:var(--mut); font-size:.72rem; }
-  .p { font-size:.9rem; line-height:1.6; color:var(--body); }
-  .p a { color:var(--acc); text-decoration:underline; text-underline-offset:3px; }
-  .stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--txt); }
-  .stats div { display:flex; flex-direction:column; gap:7px; padding:13px 8px 13px 0; border-bottom:1px solid var(--line); font-size:.72rem; letter-spacing:.05em; color:var(--mut); }
-  .stats div + div { border-left:1px solid var(--line); padding-left:13px; }
-  .stats b { font:300 2.15rem/.9 var(--serif); letter-spacing:-.03em; color:var(--txt); font-variant-numeric:lining-nums tabular-nums; }
-  .tags { font:italic 400 1.04rem/1.6 var(--serif); }
-  .tags span:not(:last-child)::after { content:' / '; font-style:normal; color:var(--fnt); }
-  .item { padding:10px 0; border-bottom:1px solid var(--line); }
-  .item:last-child { border-bottom:0; }
-  .item .t { font:400 1.03rem/1.35 var(--serif); letter-spacing:-.006em; }
-  .item .d { font-size:.8rem; color:var(--mut); margin-top:3px; }
-  .yr { display:inline-block; min-width:92px; font:400 .74rem/1.2 var(--mono); color:var(--acc); }
-  .ind { margin-left:96px; }
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 30px; }
-  .crow { display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.84rem; }
-  .crow em { font:400 .66rem/1.2 var(--mono); font-style:normal; color:var(--mut); white-space:nowrap; }
-  .pubs .item .t { font-size:.98rem; }
-  .fn, .oa { font-size:.72rem; color:var(--mut); margin-top:8px; }
-  .nw { white-space:nowrap; }
-  .foot { margin-top:30px; padding-top:14px; border-top:1px solid var(--line); font-size:.7rem; color:var(--mut); text-align:center; }
-  .bar { position:fixed; top:16px; right:16px; display:flex; gap:8px; z-index:5; }
-  .bar a, .bar button { font:500 .66rem/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; border:1px solid var(--txt); background:var(--bg); color:var(--txt); padding:11px 14px 10px; cursor:pointer; text-decoration:none; transition:background-color .3s ease, border-color .3s ease, color .3s ease; }
-  .bar button:last-child { background:var(--txt); color:var(--bg); }
-  .bar a:hover, .bar button:hover, .bar button:last-child:hover { background:var(--accent); border-color:var(--accent); color:#121413; }
-  @media (max-width:680px) {
-    body { padding:16px 12px 48px; }
-    .sheet { padding:30px 22px 28px; } .two { grid-template-columns:1fr; } .top { flex-direction:column; text-align:center; }
-    .bar { position:static; justify-content:flex-end; flex-wrap:wrap; margin:0 0 12px; }
-    .stats { grid-template-columns:repeat(3,minmax(0,1fr)); } .stats div:nth-child(4) { border-left:0; padding-left:0; }
-    .yr { min-width:0; margin-right:10px; } .ind { margin-left:0; }
+  /* ===== Özgeçmiş — tek kolon, yazdırılabilir (bilimsel monografi) ===== */
+  .cv { width:min(100% - 2 * var(--gut), 54rem); margin-inline:auto; padding-top:clamp(36px,5vw,72px); }
+  .top { display:flex; align-items:flex-start; justify-content:space-between; gap:24px 40px; }
+  .top > div { flex:1 1 auto; min-width:0; }
+  .top img { display:block; flex:0 0 auto; width:112px; height:112px; object-fit:cover; object-position:50% 26%; filter:grayscale(1) contrast(1.04); }
+  h1 { font:300 clamp(2.25rem,1.7rem + 2.4vw,3.75rem)/1.04 var(--serif); font-size:min(clamp(2.25rem,1.7rem + 2.4vw,3.75rem),13vw); letter-spacing:-.026em; text-wrap:balance; }
+  .role { margin-top:16px; max-width:56ch; font-size:1rem; line-height:1.5; color:var(--fg2); }
+  .ile { margin:28px 0 0; border-top:1px solid var(--fg); display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr)); column-gap:32px; }
+  .ile > div { display:flex; flex-wrap:wrap; gap:0 12px; align-items:center; min-height:44px; border-bottom:1px solid var(--rule); font-size:.9375rem; line-height:1.4; }
+  .ile dt { flex:0 0 5.25rem; font-size:.8125rem; color:var(--fg2); }
+  .ile dd { flex:1 1 11rem; min-width:0; overflow-wrap:anywhere; }
+  .ile a, .p a { text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--fg3); transition:color .2s ease; }
+  .ile a { display:inline-flex; align-items:center; min-height:43px; }
+  .ile a:hover, .p a:hover { color:var(--acct); text-decoration-color:currentColor; }
+  .eylem { margin-top:24px; }
+  .eylem .dbtn { max-width:100%; }
+
+  .bl { margin-top:clamp(40px,5vw,60px); }
+  h2 { font:400 clamp(1.5rem,1.35rem + .6vw,1.875rem)/1.2 var(--serif); letter-spacing:-.014em; padding-bottom:10px; border-bottom:1px solid var(--fg); }
+  .h2n { display:inline-block; font:400 .875rem/1.4 var(--sans); letter-spacing:0; color:var(--fg2); overflow-wrap:anywhere; }
+  .p { overflow-wrap:break-word; margin-top:16px; max-width:70ch; font-size:1rem; line-height:1.65; text-wrap:pretty; }
+  .item { display:grid; grid-template-columns:7rem minmax(0,1fr); gap:0 20px; padding:14px 0; border-bottom:1px solid var(--rule); }
+  .item.tek { display:block; }
+  .item > div { min-width:0; }
+  .yr { font:400 .875rem/1.55 var(--mono); color:var(--fg2); font-variant-numeric:tabular-nums; }
+  h3.yr { font-family:var(--sans); font-weight:500; color:var(--fg); }
+  .t { font:400 1.1875rem/1.32 var(--serif); letter-spacing:-.006em; overflow-wrap:break-word; text-wrap:pretty; }
+  .d { margin-top:3px; font-size:.9375rem; line-height:1.5; color:var(--fg2); overflow-wrap:break-word; }
+  .d + .t { margin-top:3px; }
+  .d:first-child { margin-top:0; }
+  .tags { margin-top:16px; font:italic 400 1.1875rem/1.6 var(--serif); }
+  .tags span:not(:last-child)::after { content:','; font-style:normal; }
+  .ders { list-style:none; font-size:1rem; line-height:1.45; }
+  .ders li { padding:4px 0; overflow-wrap:break-word; }
+  .ders li:first-child { padding-top:0; }
+
+  .gost { width:100%; border-collapse:collapse; font-size:.9375rem; line-height:1.4; }
+  .gost th { overflow-wrap:anywhere; }
+  .gost th, .gost td { padding:10px 0 10px 14px; border-bottom:1px solid var(--rule); text-align:right; vertical-align:baseline; font-weight:400; }
+  .gost th:first-child { padding-left:0; text-align:left; }
+  .gost thead th { font-size:.8125rem; color:var(--fg2); }
+  .gost td { font:400 .9375rem/1.4 var(--mono); font-variant-numeric:tabular-nums; }
+  .gost .yok { color:var(--fg2); }
+  .fn { margin-top:12px; max-width:74ch; font-size:.875rem; line-height:1.55; color:var(--fg2); }
+  .fn b { font-weight:500; color:var(--fg); }
+  .foot { margin-top:40px; font-size:.8125rem; line-height:1.5; color:var(--fg2); overflow-wrap:anywhere; }
+
+  @media (max-width:36em) {
+    .top { flex-direction:column-reverse; gap:18px; }
+    .top img { width:84px; height:84px; }
+    .item { grid-template-columns:minmax(0,1fr); gap:3px 0; }
+    .ders li:first-child { padding-top:4px; }
+    .gost th, .gost td { padding-left:8px; }
   }
   @media print {
-    body { background:#fff; padding:0; font-size:11.5px; }
-    .sheet { border:0; max-width:none; padding:0; background:#fff; }
-    .bar { display:none; }
-    .item, .crow { break-inside:avoid; }
-    a { color:var(--txt); }
-    @page { margin:14mm 15mm; }
+    @page { size:A4; margin:15mm 17mm 16mm; }
+    html { font-size:9.6pt; }
+    body { font-size:9.6pt; line-height:1.45; }
+    .cv { width:auto; padding-top:0; }
+    .eylem, .dfoot { display:none; }
+    .top { flex-direction:row; align-items:flex-start; } .top img { width:24mm; height:24mm; }
+    /* Sayfa başına denk gelen büyük harflerin noktaları (Ö, Ü, İ) üst kenarda kırpılmasın: satır yüksekliği bol. */
+    h1 { font-size:24pt; line-height:1.35; } .role { margin-top:1mm; }
+    .ile { margin-top:5mm; grid-template-columns:1fr 1fr; } .ile > div { min-height:0; padding:1.2mm 0; } .ile a { min-height:0; }
+    .bl { margin-top:6.5mm; } h2 { font-size:14pt; line-height:1.4; padding-bottom:1mm; break-after:avoid; }
+    .item { grid-template-columns:22mm minmax(0,1fr); gap:0 4mm; padding:1.9mm 0; break-inside:avoid; }
+    .t { font-size:10.8pt; } .d, .p, .ders { font-size:9.4pt; line-height:1.45; } .ders li { display:inline; padding:0; } .ders li:not(:last-child)::after { content:'\00A0\00B7\0020'; color:var(--fg2); }
+    .p, .fn { max-width:none; } .p, .tags { margin-top:2.6mm; }
+    .gost { break-inside:avoid; } .gost th, .gost td { padding-top:1.1mm; padding-bottom:1.1mm; } .fn { margin-top:2mm; } .foot { margin-top:7mm; }
   }
 </style>
 </head>
 <body>
-  <div class="bar">
-    <a href="/" data-en="Back to site">Siteye dön</a>
-    <button id="cvlang" type="button">EN</button>
-    <button type="button" id="cvprint" data-en="Download as PDF">PDF olarak indir</button>
-  </div>
-  <main class="sheet" id="main">
+  <a class="skip" href="#main" data-i18n="ak.skip">İçeriğe geç</a>
+  <header class="dtop"><div class="dwrap">
+    <a class="dbrand" href="/" aria-label="Mehmet Akif Taş, ana sayfa" data-i18n-aria="doc2.nav.home">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 16.3 15.2H1.7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.8" r="1.7" fill="currentColor"/></svg>
+      Mehmet Akif Taş
+    </a>
+    <nav class="dnav" aria-label="Ana gezinme" data-i18n-aria="doc2.nav.aria">
+      <a href="/#modeller" data-i18n="doc2.nav.atlas">Atlas</a>
+      <a href="/yayinlar.html" data-i18n="doc2.nav.pubs">Yayınlar</a>
+      <a href="/#projeler" data-i18n="doc2.nav.res">Araştırmalar</a>
+    </nav>
+    <span id="lang-switch"></span>
+  </div></header>
+  <main class="cv" id="main">
     <div class="top">
-      <img src="akif-avatar.jpg" alt="Mehmet Akif Taş" />
       <div>
         <h1 data-en="Asst. Prof. Dr. Mehmet Akif Taş">Dr. Öğr. Üyesi Mehmet Akif Taş</h1>
-        <div class="role" data-en="Erzincan Binali Yıldırım University · Faculty of Arts and Sciences · Department of Geography — Division of GIS">Erzincan Binali Yıldırım Üniversitesi · Fen-Edebiyat Fakültesi · Coğrafya Bölümü — CBS Anabilim Dalı</div>
-        <div class="meta" data-en='<b>Email:</b> <a href="mailto:akif.tas@erzincan.edu.tr">akif.tas@erzincan.edu.tr</a> &nbsp;·&nbsp; <b>Phone:</b> +90 446 224 3032 (ext. 40281) &nbsp;·&nbsp; <b>Location:</b> Erzincan, Türkiye<br>
-          <a href="https://orcid.org/0000-0003-3543-037X">ORCID: 0000-0003-3543-037X</a> &nbsp;·&nbsp; <a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ">Google Scholar</a> &nbsp;·&nbsp; <a href="https://avesis.ebyu.edu.tr/akif.tas">AVESİS</a> &nbsp;·&nbsp; <a href="https://mehmetakiftas.com/">mehmetakiftas.com</a>'>
-          <b>E-posta:</b> <a href="mailto:akif.tas@erzincan.edu.tr">akif.tas@erzincan.edu.tr</a> &nbsp;·&nbsp; <b>Telefon:</b> +90 446 224 3032 (Dahili 40281) &nbsp;·&nbsp; <b>Konum:</b> Erzincan, Türkiye<br>
-          <a href="https://orcid.org/0000-0003-3543-037X">ORCID: 0000-0003-3543-037X</a> &nbsp;·&nbsp; <a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ">Google Scholar</a> &nbsp;·&nbsp; <a href="https://avesis.ebyu.edu.tr/akif.tas">AVESİS</a> &nbsp;·&nbsp; <a href="https://mehmetakiftas.com/">mehmetakiftas.com</a>
-        </div>
+        <p class="role" data-en="Erzincan Binali Yıldırım University · Faculty of Arts and Sciences · Department of Geography — Division of GIS">Erzincan Binali Yıldırım Üniversitesi · Fen-Edebiyat Fakültesi · Coğrafya Bölümü — CBS Anabilim Dalı</p>
       </div>
+      <img src="/akif-avatar.jpg" alt="Mehmet Akif Taş" width="112" height="112" />
     </div>
+        <dl class="ile">
+          <div><dt data-en="Email">E-posta</dt><dd><a href="mailto:akif.tas@erzincan.edu.tr">akif.tas@erzincan.edu.tr</a></dd></div>
+          <div><dt data-en="Phone">Telefon</dt><dd data-en="+90 446 224 3032 (ext. 40281)">+90 446 224 3032 (Dahili 40281)</dd></div>
+          <div><dt data-en="Location">Konum</dt><dd>Erzincan, Türkiye</dd></div>
+          <div><dt>ORCID</dt><dd><a href="https://orcid.org/0000-0003-3543-037X">0000-0003-3543-037X</a></dd></div>
+          <div><dt data-en="Profiles">Profiller</dt><dd><a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ">Google Scholar</a>, <a href="https://avesis.ebyu.edu.tr/akif.tas">AVESİS</a></dd></div>
+          <div><dt data-en="Website">Web</dt><dd><a href="https://mehmetakiftas.com/">mehmetakiftas.com</a></dd></div>
+        </dl>
+    <div class="eylem"><button class="dbtn" type="button" id="cvprint" data-en="Print / Save as PDF">Yazdır / PDF olarak kaydet</button></div>
 
-    <h2 data-en="Profile">Profil</h2>
-    <p class="p" data-en="I conduct physical and human geography research based on Geographic Information Systems (GIS) and remote sensing. Main topics: natural-hazard susceptibility analyses (landslide, flood; AHP / Frequency Ratio), land-use and ecosystem change, monitoring of lake-level and forest-cover change with satellite imagery (Landsat, Sentinel), geomorphology and geological–cultural heritage (travertines). I turn field data into high-resolution 3D models, orthophotos and DEMs through UAV photogrammetry (Agisoft Metashape).">Coğrafi Bilgi Sistemleri (CBS) ve uzaktan algılama tabanlı fiziki ve beşeri coğrafya araştırmaları yürütüyorum. Başlıca konular: doğal afet duyarlılık analizleri (heyelan, taşkın; AHP / Frekans Oranı), arazi kullanımı ve ekosistem değişimi, göl seviyesi ve orman örtüsü değişimlerinin uydu görüntüleriyle (Landsat, Sentinel) izlenmesi, jeomorfoloji ve jeolojik–kültürel miras (travertenler). Saha verilerini İHA fotogrametrisiyle (Agisoft Metashape) yüksek çözünürlüklü 3B model, ortofoto ve DEM'e dönüştürüyorum.</p>
+    <section class="bl">
+      <h2 data-en="Profile">Profil</h2>
+      <p class="p" data-en="I conduct physical and human geography research based on Geographic Information Systems (GIS) and remote sensing. Main topics: natural-hazard susceptibility analyses (landslide, flood; AHP / Frequency Ratio), land-use and ecosystem change, monitoring of lake-level and forest-cover change with satellite imagery (Landsat, Sentinel), geomorphology and geological–cultural heritage (travertines). I turn field data into high-resolution 3D models, orthophotos and DEMs through UAV photogrammetry (Agisoft Metashape).">Coğrafi Bilgi Sistemleri (CBS) ve uzaktan algılama tabanlı fiziki ve beşeri coğrafya araştırmaları yürütüyorum. Başlıca konular: doğal afet duyarlılık analizleri (heyelan, taşkın; AHP / Frekans Oranı), arazi kullanımı ve ekosistem değişimi, göl seviyesi ve orman örtüsü değişimlerinin uydu görüntüleriyle (Landsat, Sentinel) izlenmesi, jeomorfoloji ve jeolojik–kültürel miras (travertenler). Saha verilerini İHA fotogrametrisiyle (Agisoft Metashape) yüksek çözünürlüklü 3B model, ortofoto ve DEM'e dönüştürüyorum.</p>
+    </section>
 
-    <h2 data-en="Education">Eğitim</h2>
-    <div class="item"><span class="yr">2016–2021</span> <span class="t" style="display:inline" data-en="PhD — Geography">Doktora — Coğrafya</span><div class="d ind" data-en="Marmara University, Institute of Social Sciences · Dissertation: Geographical Planning of the Melen Stream Basin and Integrated Basin Management">Marmara Üniversitesi, Sosyal Bilimler Enstitüsü · Tez: Melen Çayı Havzası'nın Coğrafi Planlanması ve Entegre Havza Yönetimi</div></div>
-    <div class="item"><span class="yr">2012–2015</span> <span class="t" style="display:inline" data-en="MSc — Geography">Yüksek Lisans — Coğrafya</span><div class="d ind" data-en="Marmara University, Institute of Social Sciences · Thesis: Effects of the Structure and Relief of the Kumköy–İğneada Coastal Strip and Its Surroundings on Planning Criteria">Marmara Üniversitesi, Sosyal Bilimler Enstitüsü · Tez: Kumköy-İğneada Arası Sahil Şeridi ve Yakın Çevresi Strüktür ve Rölyefinin Planlama Kriterlerine Etkileri</div></div>
-    <div class="item"><span class="yr">2008–2012</span> <span class="t" style="display:inline" data-en="BSc — Geography">Lisans — Coğrafya</span><div class="d ind" data-en="Marmara University, Faculty of Arts and Sciences">Marmara Üniversitesi, Fen-Edebiyat Fakültesi</div></div>
+    <section class="bl">
+      <h2 data-en="Education">Eğitim</h2>
+      <div class="item"><span class="yr">2016–2021</span><div><h3 class="t" data-en="PhD — Geography">Doktora — Coğrafya</h3><p class="d" data-en="Marmara University, Institute of Social Sciences · Dissertation: Geographical Planning of the Melen Stream Basin and Integrated Basin Management">Marmara Üniversitesi, Sosyal Bilimler Enstitüsü · Tez: Melen Çayı Havzası'nın Coğrafi Planlanması ve Entegre Havza Yönetimi</p></div></div>
+      <div class="item"><span class="yr">2012–2015</span><div><h3 class="t" data-en="MSc — Geography">Yüksek lisans — Coğrafya</h3><p class="d" data-en="Marmara University, Institute of Social Sciences · Thesis: Effects of the Structure and Relief of the Kumköy–İğneada Coastal Strip and Its Surroundings on Planning Criteria">Marmara Üniversitesi, Sosyal Bilimler Enstitüsü · Tez: Kumköy-İğneada Arası Sahil Şeridi ve Yakın Çevresi Strüktür ve Rölyefinin Planlama Kriterlerine Etkileri</p></div></div>
+      <div class="item"><span class="yr">2008–2012</span><div><h3 class="t" data-en="BSc — Geography">Lisans — Coğrafya</h3><p class="d" data-en="Marmara University, Faculty of Arts and Sciences">Marmara Üniversitesi, Fen-Edebiyat Fakültesi</p></div></div>
+    </section>
 
-    <h2 data-en="Academic Appointments">Akademik Görevler</h2>
-    <div class="item"><span class="yr">2021–</span> <span class="t" style="display:inline" data-en="Assistant Professor">Dr. Öğr. Üyesi</span><div class="d ind" data-en="Erzincan Binali Yıldırım University, Faculty of Arts and Sciences, Department of Geography">Erzincan Binali Yıldırım Üniversitesi, Fen-Edebiyat Fakültesi, Coğrafya Bölümü</div></div>
-    <div class="item"><span class="yr">2019–2021</span> <span class="t" style="display:inline" data-en="Research Assistant">Araştırma Görevlisi</span><div class="d ind" data-en="Erzincan Binali Yıldırım University, Faculty of Arts and Sciences, Department of Geography">Erzincan Binali Yıldırım Üniversitesi, Fen-Edebiyat Fakültesi, Coğrafya Bölümü</div></div>
-    <div class="item"><span class="yr">2023–</span> <span class="t" style="display:inline" data-en="Vice Chair of the Department">Bölüm Başkan Yardımcısı</span><div class="d ind" data-en="Department of Geography">Coğrafya Bölümü</div></div>
-    <div class="item"><span class="yr">2021–</span> <span class="t" style="display:inline" data-en="Head of Division">Anabilim Dalı Başkanı</span><div class="d ind" data-en="Department of Geography">Coğrafya Bölümü</div></div>
-    <div class="item"><span class="yr">2024–</span> <span class="t" style="display:inline" data-en="Departmental committee and coordination duties">Bölüm komisyon ve koordinatörlük görevleri</span><div class="d ind" data-en="Vice Chair of the Advisory Board; Chair of the Students with Disabilities, Occupational Health and Safety, and Student Representative Election committees; member of eight committees and coordination units">Danışma Kurulu Başkan Yardımcılığı; Engelli Öğrenciler, İş Sağlığı ve Güvenliği ve Öğrenci Temsilcilik Seçim komisyonları başkanlığı; sekiz komisyon ve koordinatörlük üyeliği</div></div>
+    <section class="bl">
+      <h2 data-en="Academic appointments">Akademik görevler</h2>
+      <div class="item"><span class="yr">2021–</span><div><h3 class="t" data-en="Assistant Professor">Dr. Öğr. Üyesi</h3><p class="d" data-en="Erzincan Binali Yıldırım University, Faculty of Arts and Sciences, Department of Geography">Erzincan Binali Yıldırım Üniversitesi, Fen-Edebiyat Fakültesi, Coğrafya Bölümü</p></div></div>
+      <div class="item"><span class="yr">2019–2021</span><div><h3 class="t" data-en="Research Assistant">Araştırma Görevlisi</h3><p class="d" data-en="Erzincan Binali Yıldırım University, Faculty of Arts and Sciences, Department of Geography">Erzincan Binali Yıldırım Üniversitesi, Fen-Edebiyat Fakültesi, Coğrafya Bölümü</p></div></div>
+      <div class="item"><span class="yr">2023–</span><div><h3 class="t" data-en="Vice Chair of the Department">Bölüm Başkan Yardımcısı</h3><p class="d" data-en="Department of Geography">Coğrafya Bölümü</p></div></div>
+      <div class="item"><span class="yr">2021–</span><div><h3 class="t" data-en="Head of Division">Anabilim Dalı Başkanı</h3><p class="d" data-en="Department of Geography">Coğrafya Bölümü</p></div></div>
+      <div class="item"><span class="yr">2024–</span><div><h3 class="t" data-en="Departmental committee and coordination duties">Bölüm komisyon ve koordinatörlük görevleri</h3><p class="d" data-en="Vice Chair of the Advisory Board; Chair of the Students with Disabilities, Occupational Health and Safety, and Student Representative Election committees; member of eight committees and coordination units">Danışma Kurulu Başkan Yardımcılığı; Engelli Öğrenciler, İş Sağlığı ve Güvenliği ve Öğrenci Temsilcilik Seçim komisyonları başkanlığı; sekiz komisyon ve koordinatörlük üyeliği</p></div></div>
+    </section>
 
-    <h2 data-en="Academic Impact">Akademik Etki</h2>
-    <div class="stats">
-      <div><b id="ct-cit" data-m="avesis_total">119</b><span data-en="Total Citations (AVESİS)">Toplam Atıf (AVESİS)</span></div>
-      <div><b data-m="gs_cit">62</b><span data-en="Citations (Google Scholar)">Atıf (Google Scholar)</span></div>
-      <div><b id="ct-h" data-m="gs_h">4</b>h-index</div>
-      <div><b data-m="pubs">29</b><span data-en="Publications">Yayın</span></div>
-      <div><b>11</b><span data-en="3D Models">3B Model</span></div>
-    </div>
-    <div class="fn" data-en="Citation metrics: AVESİS and Google Scholar (updated manually; last update: 11 Nov 2026).">Atıf metrikleri: AVESİS ve Google Scholar (elle güncellenir; son güncelleme: 11.11.2026).</div>
-    <div class="fn">Web of Science <b data-m="wos_cit">16</b> · Scopus <b data-m="scopus_cit">2</b> · TR Dizin <b data-m="trdizin_cit">24</b> · Sobiad <b data-m="sobiad_cit">19</b> · <span class="nw">Google Scholar i10-index <b data-m="gs_i10">2</b></span></div>
-    <div class="oa" id="oa-line" hidden><span data-en="OpenAlex (live):">OpenAlex (canlı):</span> <b id="oa-cit">–</b> <span data-en="citations">atıf</span> · <span class="nw">h-index <b id="oa-h">–</b></span> · <span class="nw">i10-index <b id="oa-i10">–</b></span></div>
+    <section class="bl">
+      <h2 data-en="Citation metrics">Atıf metrikleri</h2>
+      <table class="gost">
+        <thead><tr><th scope="col" data-en="Source">Kaynak</th><th scope="col" data-en="Citations">Atıf</th><th scope="col" data-en="h-index">h-indeksi</th><th scope="col" data-en="i10-index">i10-indeksi</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Google Scholar</th><td data-m="gs_cit">62</td><td data-m="gs_h">4</td><td data-m="gs_i10">2</td></tr>
+          <tr><th scope="row" data-en="AVESİS total">AVESİS toplamı</th><td data-m="avesis_total">119</td><td class="yok">–</td><td class="yok">–</td></tr>
+          <tr><th scope="row">Web of Science</th><td data-m="wos_cit">16</td><td data-m="wos_h">1</td><td class="yok">–</td></tr>
+          <tr><th scope="row">Scopus</th><td data-m="scopus_cit">2</td><td data-m="scopus_h">1</td><td class="yok">–</td></tr>
+          <tr><th scope="row">TR Dizin</th><td data-m="trdizin_cit">24</td><td data-m="trdizin_h">4</td><td class="yok">–</td></tr>
+          <tr><th scope="row">Sobiad</th><td data-m="sobiad_cit">19</td><td data-m="sobiad_h">3</td><td class="yok">–</td></tr>
+          <tr id="oa-line" hidden><th scope="row" data-en="OpenAlex (live)">OpenAlex (canlı)</th><td id="oa-cit">–</td><td id="oa-h">–</td><td id="oa-i10">–</td></tr>
+        </tbody>
+      </table>
+      <p class="fn" data-en="Citation metrics: AVESİS and Google Scholar (updated manually; last update: 11 Nov 2026). Web of Science, Scopus, TR Dizin and Sobiad values are those shown on the AVESİS profile. The sources differ in coverage, so their figures are not added together; “–” means the profile gives no value.">Atıf metrikleri: AVESİS ve Google Scholar (elle güncellenir; son güncelleme: 11.11.2026). Web of Science, Scopus, TR Dizin ve Sobiad değerleri AVESİS profilindekilerdir. Kaynakların kapsamı farklıdır, sayılar birbirine eklenmez; “–” profilde değer verilmediğini gösterir.</p>
+      <p class="fn"><span data-en="Publications:">Yayın:</span> <b data-m="pubs">29</b> <span data-en="(11 journal articles, 12 conference papers, 1 book, 5 book chapters)">(11 makale, 12 bildiri, 1 kitap, 5 kitap bölümü)</span> · <span data-en="3D models:">3B model:</span> <b>11</b></p>
+    </section>
 
-    <h2 data-en="Research Areas">Araştırma Alanları</h2>
-    <div class="tags"><span data-en="Geographic Information Systems">Coğrafi Bilgi Sistemleri</span><span data-en="Remote Sensing">Uzaktan Algılama</span><span data-en="Natural Hazards">Doğal Afetler</span><span data-en="Landslide Susceptibility">Heyelan Duyarlılığı</span><span data-en="Flood Analysis">Taşkın Analizi</span><span data-en="Geomorphology">Jeomorfoloji</span><span data-en="Photogrammetry">Fotogrametri</span><span data-en="Geography of Türkiye">Türkiye Coğrafyası</span></div>
+    <section class="bl">
+      <h2 data-en="Research areas">Araştırma alanları</h2>
+      <p class="tags"><span data-en="Geographic Information Systems">Coğrafi Bilgi Sistemleri</span> <span data-en="Remote Sensing">Uzaktan Algılama</span> <span data-en="Natural Hazards">Doğal Afetler</span> <span data-en="Landslide Susceptibility">Heyelan Duyarlılığı</span> <span data-en="Flood Analysis">Taşkın Analizi</span> <span data-en="Geomorphology">Jeomorfoloji</span> <span data-en="Photogrammetry">Fotogrametri</span> <span data-en="Geography of Türkiye">Türkiye Coğrafyası</span></p>
+    </section>
 
-    <h2 data-en="Projects">Projeler</h2>
-    <div class="item"><span class="yr">2025–2026</span><span class="t" style="display:inline" data-en=" Mapping Spatial Change in the Lakes and Wetlands South of the Sea of Marmara with Geographic Information Systems and Examining Heavy-Metal Accumulation Levels in Water and Sediment Samples from the Lakes"> Marmara Denizinin Güneyinde Bulunan Göl ve Sulak Alanlarda Mekansal Değişimin Coğrafi Bilgi Sistemleriyle Haritalandırılması ve Göllerdeki Ağır Metal Birikim Düzeylerinin Su ve Sediment Örneklerinde İncelenmesi</span><div class="d ind" data-en="Researcher · BAP Research Project · PI: Şenol C.">Araştırmacı · BAP Araştırma Projesi · Yürütücü: Şenol C.</div></div>
-    <div class="item"><span class="yr">2025</span><span class="t" style="display:inline" data-en=" Determination of the Myriokephalon Battle Site on the Konya–Beyşehir Route"> Konya-Beyşehir Yol Güzergahı Miryokefalon Savaş Yerinin Tespiti</span><div class="d ind" data-en="Researcher · Presidency of Strategy and Budget · PI: Çaycı A.">Araştırmacı · CB Strateji ve Bütçe Başkanlığı · Yürütücü: Çaycı A.</div></div>
-    <div class="item"><span class="yr">2024–2025</span><span class="t" style="display:inline" data-en=" Erzincan Geography Atlas"> Erzincan Coğrafya Atlası</span><div class="d ind" data-en="Researcher · BAP Research Project · PI: Akpınar E.">Araştırmacı · BAP Araştırma Projesi · Yürütücü: Akpınar E.</div></div>
+    <section class="bl">
+      <h2 data-en="Projects">Projeler</h2>
+      <div class="item"><span class="yr">2025–2026</span><div><p class="d" data-en="Researcher · BAP Research Project · PI: Şenol C.">Araştırmacı · BAP Araştırma Projesi · Yürütücü: Şenol C.</p><h3 class="t" data-en="Mapping Spatial Change in the Lakes and Wetlands South of the Sea of Marmara with Geographic Information Systems and Examining Heavy-Metal Accumulation Levels in Water and Sediment Samples from the Lakes">Marmara Denizinin Güneyinde Bulunan Göl ve Sulak Alanlarda Mekansal Değişimin Coğrafi Bilgi Sistemleriyle Haritalandırılması ve Göllerdeki Ağır Metal Birikim Düzeylerinin Su ve Sediment Örneklerinde İncelenmesi</h3></div></div>
+      <div class="item"><span class="yr">2025</span><div><p class="d" data-en="Researcher · Presidency of Strategy and Budget · PI: Çaycı A.">Araştırmacı · CB Strateji ve Bütçe Başkanlığı · Yürütücü: Çaycı A.</p><h3 class="t" data-en="Determination of the Myriokephalon Battle Site on the Konya–Beyşehir Route">Konya-Beyşehir Yol Güzergahı Miryokefalon Savaş Yerinin Tespiti</h3></div></div>
+      <div class="item"><span class="yr">2024–2025</span><div><p class="d" data-en="Researcher · BAP Research Project · PI: Akpınar E.">Araştırmacı · BAP Araştırma Projesi · Yürütücü: Akpınar E.</p><h3 class="t" data-en="Erzincan Geography Atlas">Erzincan Coğrafya Atlası</h3></div></div>
+    </section>
 
-    <h2 data-en='Selected Publications <span class="h2n">(all 29 — mehmetakiftas.com/yayinlar.html)</span>'>Seçilmiş Yayınlar <span class="h2n">(tümü 29 — mehmetakiftas.com/yayinlar.html)</span></h2>
-    <div class="pubs">
-      <div class="item"><div class="t" data-en="The Importance of the Otlukbeli (Erzincan) Travertines in Terms of Geological and Cultural Heritage (Eastern Anatolia)">Otlukbeli (Erzincan) Travertenlerinin Jeolojik-Kültürel Miras Açısından Önemi (Doğu Anadolu)</div><div class="d" data-en="Çelik Y., Tagliasacchi E., Taş M. A., Polat P. · Geological Bulletin of Turkey, 69(4), 159–190 (2026) · ESCI, TR Dizin">Çelik Y., Tagliasacchi E., Taş M. A., Polat P. · Türkiye Jeoloji Bülteni, 69(4), 159–190 (2026) · ESCI, TR Dizin</div></div>
-      <div class="item"><div class="t" data-en="Classification of Forest Disturbance and Recovery Dynamics Using the LandTrendr Algorithm and Machine Learning: A Case Study of Milas-Bodrum">LandTrendr Algoritması ve Makine Öğrenme Kullanılarak Orman Tahribatı ve İyileşme Süreçlerinin Sınıflandırılması: Milas-Bodrum Örneği</div><div class="d" data-en="Taş M. A. · Turkish Journal of Remote Sensing and GIS, 7(1), 109–124 (2026)">Taş M. A. · Turkish Journal of Remote Sensing and GIS, 7(1), 109–124 (2026)</div></div>
-      <div class="item"><div class="t" data-en="Comparison of Analytical Hierarchy Process (AHP) and Frequency Ratio (FR) Methods in Landslide Susceptibility Assessment: A Case Study in Kemah-Kömür Stream Basin, Erzincan">Comparison of Analytical Hierarchy Process (AHP) and Frequency Ratio (FR) Methods in Landslide Susceptibility Assessment: A Case Study in Kemah-Kömür Stream Basin, Erzincan</div><div class="d" data-en="Taş M. A. · Aegean Geographical Journal, 34(2), 337–356 (2025) · TR Dizin">Taş M. A. · Ege Coğrafya Dergisi, 34(2), 337–356 (2025) · TR Dizin</div></div>
-      <div class="item"><div class="t" data-en="Assessment of Potential Flood Magnitude in the Endek Stream Basin (Horasan-Erzurum) Using Unit Hydrographs">Assessment of Potential Flood Magnitude in the Endek Stream Basin (Horasan-Erzurum) Using Unit Hydrographs</div><div class="d" data-en="Taş M. A. · Menba Kastamonu University Faculty of Fisheries Journal, 10(3), 129–147 (2024) · TR Dizin">Taş M. A. · Menba Kastamonu Ü. Su Ürünleri Fak. Dergisi, 10(3), 129–147 (2024) · TR Dizin</div></div>
-      <div class="item"><div class="t" data-en="Landslide Risk Susceptibility Analysis in Of District (Trabzon) by Analytical Hierarchy Process (AHS) Method">Analitik Hiyerarşi Süreci (AHS) Metodu İle Of İlçesi'nde (Trabzon) Heyelan Risk Duyarlılığı Analizi</div><div class="d" data-en="Taş M. A., Şenol C., Yanık M. E. · Journal of Disaster and Risk, 7(1), 279–302 (2024) · Scopus, TR Dizin">Taş M. A., Şenol C., Yanık M. E. · Afet ve Risk Dergisi, 7(1), 279–302 (2024) · Scopus, TR Dizin</div></div>
-      <div class="item"><div class="t" data-en="Melen Stream Basin: Geographical Planning and Integrated Basin Management">Melen Çayı Havzası: Coğrafi Planlama ve Entegre Havza Yönetimi</div><div class="d" data-en="Taş M. A. · İksad Yayınevi, Ankara (2026) · Book · ISBN 978-625-378-763-9">Taş M. A. · İksad Yayınevi, Ankara (2026) · Kitap · ISBN 978-625-378-763-9</div></div>
-    </div>
+    <section class="bl">
+      <h2 data-en='Selected publications <span class="h2n">(all 29 — mehmetakiftas.com/yayinlar.html)</span>'>Seçili yayınlar <span class="h2n">(tümü 29 — mehmetakiftas.com/yayinlar.html)</span></h2>
+      <div class="item tek"><h3 class="t" data-en="The Importance of the Otlukbeli (Erzincan) Travertines in Terms of Geological and Cultural Heritage (Eastern Anatolia)">Otlukbeli (Erzincan) Travertenlerinin Jeolojik-Kültürel Miras Açısından Önemi (Doğu Anadolu)</h3><p class="d" data-en="Çelik Y., Tagliasacchi E., Taş M. A., Polat P. · Geological Bulletin of Turkey, 69(4), 159–190 (2026) · ESCI, TR Dizin">Çelik Y., Tagliasacchi E., Taş M. A., Polat P. · Türkiye Jeoloji Bülteni, 69(4), 159–190 (2026) · ESCI, TR Dizin</p></div>
+      <div class="item tek"><h3 class="t" data-en="Classification of Forest Disturbance and Recovery Dynamics Using the LandTrendr Algorithm and Machine Learning: A Case Study of Milas-Bodrum">LandTrendr Algoritması ve Makine Öğrenme Kullanılarak Orman Tahribatı ve İyileşme Süreçlerinin Sınıflandırılması: Milas-Bodrum Örneği</h3><p class="d" data-en="Taş M. A. · Turkish Journal of Remote Sensing and GIS, 7(1), 109–124 (2026)">Taş M. A. · Turkish Journal of Remote Sensing and GIS, 7(1), 109–124 (2026)</p></div>
+      <div class="item tek"><h3 class="t" data-en="Comparison of Analytical Hierarchy Process (AHP) and Frequency Ratio (FR) Methods in Landslide Susceptibility Assessment: A Case Study in Kemah-Kömür Stream Basin, Erzincan">Comparison of Analytical Hierarchy Process (AHP) and Frequency Ratio (FR) Methods in Landslide Susceptibility Assessment: A Case Study in Kemah-Kömür Stream Basin, Erzincan</h3><p class="d" data-en="Taş M. A. · Aegean Geographical Journal, 34(2), 337–356 (2025) · TR Dizin">Taş M. A. · Ege Coğrafya Dergisi, 34(2), 337–356 (2025) · TR Dizin</p></div>
+      <div class="item tek"><h3 class="t" data-en="Assessment of Potential Flood Magnitude in the Endek Stream Basin (Horasan-Erzurum) Using Unit Hydrographs">Assessment of Potential Flood Magnitude in the Endek Stream Basin (Horasan-Erzurum) Using Unit Hydrographs</h3><p class="d" data-en="Taş M. A. · Menba Kastamonu University Faculty of Fisheries Journal, 10(3), 129–147 (2024) · TR Dizin">Taş M. A. · Menba Kastamonu Ü. Su Ürünleri Fak. Dergisi, 10(3), 129–147 (2024) · TR Dizin</p></div>
+      <div class="item tek"><h3 class="t" data-en="Landslide Risk Susceptibility Analysis in Of District (Trabzon) by Analytical Hierarchy Process (AHS) Method">Analitik Hiyerarşi Süreci (AHS) Metodu İle Of İlçesi'nde (Trabzon) Heyelan Risk Duyarlılığı Analizi</h3><p class="d" data-en="Taş M. A., Şenol C., Yanık M. E. · Journal of Disaster and Risk, 7(1), 279–302 (2024) · Scopus, TR Dizin">Taş M. A., Şenol C., Yanık M. E. · Afet ve Risk Dergisi, 7(1), 279–302 (2024) · Scopus, TR Dizin</p></div>
+      <div class="item tek"><h3 class="t" data-en="Melen Stream Basin: Geographical Planning and Integrated Basin Management">Melen Çayı Havzası: Coğrafi Planlama ve Entegre Havza Yönetimi</h3><p class="d" data-en="Taş M. A. · İksad Yayınevi, Ankara (2026) · Book · ISBN 978-625-378-763-9">Taş M. A. · İksad Yayınevi, Ankara (2026) · Kitap · ISBN 978-625-378-763-9</p></div>
+    </section>
 
-    <h2 data-en="Courses Taught">Verdiği Dersler</h2>
-    <div class="two">
-      <div class="crow" data-en='GIS and Remote Sensing in Disaster Management <em>PhD</em>'>Afet Yönetiminde Coğrafi Bilgi Sistemleri ve Uzaktan Algılama <em>Doktora</em></div>
-      <div class="crow" data-en='Remote Sensing and Geographic Information Systems <em>MSc</em>'>Uzaktan Algılama ve Coğrafi Bilgi Sistemleri <em>Yüksek Lisans</em></div>
-      <div class="crow" data-en='Basin-Scale Terrain Modeling and Analyses <em>MSc</em>'>Havza Bazında Arazi Modellemesi ve Analizler <em>Yüksek Lisans</em></div>
-      <div class="crow" data-en='Geographic Information Systems II <em>MSc</em>'>Coğrafi Bilgi Sistemleri II <em>Yüksek Lisans</em></div>
-      <div class="crow" data-en='Scientific Research Methods and Publication Ethics <em>MSc</em>'>Bilimsel Araştırma Yöntemleri ve Yayın Etiği <em>Yüksek Lisans</em></div>
-      <div class="crow" data-en='Geographic Information Systems 1 <em>BSc</em>'>Coğrafi Bilgi Sistemleri 1 <em>Lisans</em></div>
-      <div class="crow" data-en='Geographic Information Systems 2 <em>BSc</em>'>Coğrafi Bilgi Sistemleri 2 <em>Lisans</em></div>
-      <div class="crow" data-en='Analyses in Geographic Information Systems <em>BSc</em>'>Coğrafi Bilgi Sisteminde Analizler <em>Lisans</em></div>
-      <div class="crow" data-en='Advanced Analysis in Geographic Information Systems <em>BSc</em>'>Coğrafi Bilgi Sisteminde İleri Seviye Analiz <em>Lisans</em></div>
-      <div class="crow" data-en='Spatial Statistics <em>BSc</em>'>Mekansal İstatistik <em>Lisans</em></div>
-      <div class="crow" data-en='Cartographic Design and Visualization <em>BSc</em>'>Kartografik Tasarım ve Görselleştirme <em>Lisans</em></div>
-      <div class="crow" data-en='Hydrography <em>BSc</em>'>Hidrografya <em>Lisans</em></div>
-      <div class="crow" data-en='Soil Geography <em>BSc</em>'>Toprak Coğrafyası <em>Lisans</em></div>
-      <div class="crow" data-en='Plant Geography <em>BSc</em>'>Bitki Coğrafyası <em>Lisans</em></div>
-      <div class="crow" data-en='Plant Geography of Türkiye <em>BSc</em>'>Türkiye Bitki Coğrafyası <em>Lisans</em></div>
-      <div class="crow" data-en='Structural Geomorphology <em>BSc</em>'>Yapısal Jeomorfoloji <em>Lisans</em></div>
-      <div class="crow" data-en='Karst Geomorphology <em>BSc</em>'>Karst Jeomorfolojisi <em>Lisans</em></div>
-      <div class="crow" data-en='Petrography <em>BSc</em>'>Kayaçlar Bilgisi <em>Lisans</em></div>
-      <div class="crow" data-en='Field Applications <em>BSc</em>'>Arazi Uygulamaları <em>Lisans</em></div>
-      <div class="crow" data-en='Scientific Research Methods <em>BSc</em>'>Bilimsel Araştırma Yöntemleri <em>Lisans</em></div>
-      <div class="crow" data-en='Professional Photography <em>BSc</em>'>Mesleki Fotoğrafçılık <em>Lisans</em></div>
-      <div class="crow" data-en='Introduction to Photography and Photography Practice <em>BSc</em>'>Fotoğrafçılığa Giriş ve Fotoğrafçılık Uygulamaları <em>Lisans</em></div>
-      <div class="crow" data-en='Professional Computing <em>BSc</em>'>Mesleki Bilgisayar <em>Lisans</em></div>
-      <div class="crow" data-en='Professional Foreign Language <em>BSc</em>'>Mesleki Yabancı Dil <em>Lisans</em></div>
-    </div>
+    <section class="bl">
+      <h2 data-en="Courses I teach">Verdiğim dersler</h2>
+      <div class="item"><h3 class="yr" data-en="PhD">Doktora</h3><ul class="ders"><li data-en="GIS and Remote Sensing in Disaster Management">Afet Yönetiminde Coğrafi Bilgi Sistemleri ve Uzaktan Algılama</li></ul></div>
+      <div class="item"><h3 class="yr" data-en="MSc">Yüksek lisans</h3><ul class="ders"><li data-en="Remote Sensing and Geographic Information Systems">Uzaktan Algılama ve Coğrafi Bilgi Sistemleri</li><li data-en="Basin-Scale Terrain Modeling and Analyses">Havza Bazında Arazi Modellemesi ve Analizler</li><li data-en="Geographic Information Systems II">Coğrafi Bilgi Sistemleri II</li><li data-en="Scientific Research Methods and Publication Ethics">Bilimsel Araştırma Yöntemleri ve Yayın Etiği</li></ul></div>
+      <div class="item"><h3 class="yr" data-en="BSc">Lisans</h3><ul class="ders"><li data-en="Geographic Information Systems 1">Coğrafi Bilgi Sistemleri 1</li><li data-en="Geographic Information Systems 2">Coğrafi Bilgi Sistemleri 2</li><li data-en="Analyses in Geographic Information Systems">Coğrafi Bilgi Sisteminde Analizler</li><li data-en="Advanced Analysis in Geographic Information Systems">Coğrafi Bilgi Sisteminde İleri Seviye Analiz</li><li data-en="Spatial Statistics">Mekansal İstatistik</li><li data-en="Cartographic Design and Visualization">Kartografik Tasarım ve Görselleştirme</li><li data-en="Hydrography">Hidrografya</li><li data-en="Soil Geography">Toprak Coğrafyası</li><li data-en="Plant Geography">Bitki Coğrafyası</li><li data-en="Plant Geography of Türkiye">Türkiye Bitki Coğrafyası</li><li data-en="Structural Geomorphology">Yapısal Jeomorfoloji</li><li data-en="Karst Geomorphology">Karst Jeomorfolojisi</li><li data-en="Petrography">Kayaçlar Bilgisi</li><li data-en="Field Applications">Arazi Uygulamaları</li><li data-en="Scientific Research Methods">Bilimsel Araştırma Yöntemleri</li><li data-en="Professional Photography">Mesleki Fotoğrafçılık</li><li data-en="Introduction to Photography and Photography Practice">Fotoğrafçılığa Giriş ve Fotoğrafçılık Uygulamaları</li><li data-en="Professional Computing">Mesleki Bilgisayar</li><li data-en="Professional Foreign Language">Mesleki Yabancı Dil</li></ul></div>
+    </section>
 
-    <h2 data-en="Thesis Supervision">Tez Danışmanlıkları</h2>
-    <div class="item"><div class="t" data-en="Flood Risk Analysis of the Terme Basin (Samsun) with the AHP Method">Analitik Hiyerarşi Süreci (AHS) Metodu ile Terme Havzası (Samsun) Taşkın Risk Analizi</div><div class="d" data-en="Y. Ayvaz · 2025 · MSc">Y. Ayvaz · 2025 · Yüksek Lisans</div></div>
+    <section class="bl">
+      <h2 data-en="Thesis supervision">Tez danışmanlıkları</h2>
+      <div class="item tek"><h3 class="t" data-en="Flood Risk Analysis of the Terme Basin (Samsun) with the AHP Method">Analitik Hiyerarşi Süreci (AHS) Metodu ile Terme Havzası (Samsun) Taşkın Risk Analizi</h3><p class="d" data-en="Y. Ayvaz · 2025 · MSc">Y. Ayvaz · 2025 · Yüksek lisans</p></div>
+    </section>
 
-    <h2 data-en="Interactive 3D Models">İnteraktif 3B Modeller</h2>
-    <p class="p" data-en='11 high-resolution 3D models produced with UAV photogrammetry (Otlukbeli Lake, Mezra, Katır Glacial Lakes, Fairy Chimneys, Polat Lake, Sürek Waterfall, Erzincan Stadium, Tomara Waterfall, Konarlı Waterfall, Ağnene Travertine Area, EBYÜ Faculty of Arts and Sciences) — with measurement, orthophoto and DEM tools: <a href="https://mehmetakiftas.com/">mehmetakiftas.com</a>'>İHA fotogrametrisiyle üretilmiş 11 yüksek çözünürlüklü 3B model (Otlukbeli Gölü, Mezra, Katır Buzul Gölleri, Peribacaları, Polat Gölü, Sürek Şelalesi, Erzincan Stadyumu, Tomara Şelalesi, Konarlı Şelalesi, Ağnene Traverten Alanı, EBYÜ Fen-Edebiyat Fakültesi) — ölçüm, ortofoto ve DEM araçlarıyla: <a href="https://mehmetakiftas.com/">mehmetakiftas.com</a></p>
+    <section class="bl">
+      <h2 data-en="Interactive 3D models">Etkileşimli 3B modeller</h2>
+      <p class="p" data-en='11 high-resolution 3D models produced with UAV photogrammetry (Otlukbeli Lake, Mezra, Katır Glacial Lakes, Fairy Chimneys, Polat Lake, Sürek Waterfall, Erzincan Stadium, Tomara Waterfall, Konarlı Waterfall, Ağnene Travertine Area, EBYÜ Faculty of Arts and Sciences) — with measurement, orthophoto and DEM tools: <a href="https://mehmetakiftas.com/">mehmetakiftas.com</a>'>İHA fotogrametrisiyle üretilmiş 11 yüksek çözünürlüklü 3B model (Otlukbeli Gölü, Mezra, Katır Buzul Gölleri, Peribacaları, Polat Gölü, Sürek Şelalesi, Erzincan Stadyumu, Tomara Şelalesi, Konarlı Şelalesi, Ağnene Traverten Alanı, EBYÜ Fen-Edebiyat Fakültesi) — ölçüm, ortofoto ve DEM araçlarıyla: <a href="https://mehmetakiftas.com/">mehmetakiftas.com</a></p>
+    </section>
 
-    <div class="foot" data-en="This CV is automatically compiled from the AVESİS profile and academic sources · mehmetakiftas.com/cv.html">Bu özgeçmiş AVESİS profili ve akademik kaynaklardan otomatik derlenmiştir · mehmetakiftas.com/cv.html</div>
+    <p class="foot" data-en="Source: AVESİS profile · mehmetakiftas.com/cv.html">Kaynak: AVESİS profili · mehmetakiftas.com/cv.html</p>
   </main>
+  <footer class="dfoot"><div class="dwrap">
+    <span class="dsign"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 16.3 15.2H1.7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.8" r="1.7" fill="currentColor"/></svg><span>© 2026 · <b>Mehmet Akif Taş</b></span></span>
+    <a class="dback dup" href="#ust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.2M8.8 3.6 13.2 8l-4.4 4.4"/></svg><span data-i18n="doc2.up">Başa dön</span></a>
+  </div></footer>
+  <script src="/i18n.js?v=20261214"></script>
   <script>
-    (function(){
-      function curLang(){
-        try {
-          var p = new URLSearchParams(location.search).get('lang');
-          if (p==='en'||p==='tr') return p;
-          var s = localStorage.getItem('lang');
-          if (s==='en'||s==='tr') return s;
-        } catch(e){}
-        return 'tr';
+    /* Dil i18n.js'ten gelir. Bu sayfada çeviriler öğelerin data-en özniteliğindedir; iç içe data-en KULLANMA (innerHTML yazılır). */
+    (function () {
+      var de = document.documentElement, baslik = document.title;
+      function uygula() {
+        var en = window.getLang() === 'en';
+        document.querySelectorAll('[data-en]').forEach(function (n) { if (n.dataset.tr == null) n.dataset.tr = n.innerHTML; n.innerHTML = en ? n.dataset.en : n.dataset.tr; });
+        document.title = en ? 'Curriculum Vitae (CV) — Asst. Prof. Dr. Mehmet Akif Taş' : baslik;
       }
-      function apply(lang){
-        var en = (lang==='en');
-        var els = document.querySelectorAll('[data-en]');
-        for (var i=0;i<els.length;i++){
-          var el = els[i];
-          if (el.dataset.tr==null) el.dataset.tr = el.innerHTML;
-          el.innerHTML = en ? el.dataset.en : el.dataset.tr;
-        }
-        document.documentElement.lang = en ? 'en' : 'tr';
-        var de = document.documentElement;
-        if (de.dataset.titleTr==null) de.dataset.titleTr = document.title;
-        document.title = en ? 'Curriculum Vitae (CV) — Asst. Prof. Dr. Mehmet Akif Taş' : de.dataset.titleTr;
-        var btn = document.getElementById('cvlang');
-        if (btn) btn.textContent = en ? 'TR' : 'EN';
-      }
-      var lang = curLang();
-      apply(lang);
-      var pr = document.getElementById('cvprint'); if (pr) pr.addEventListener('click', function () { window.print(); });
-      var btn = document.getElementById('cvlang');
-      if (btn) btn.addEventListener('click', function(){
-        lang = (lang==='en') ? 'tr' : 'en';
-        try { localStorage.setItem('lang', lang); } catch(e){}
-        apply(lang);
-      });
+      uygula(); window.addEventListener('langchange', uygula);
+      document.getElementById('cvprint').addEventListener('click', function () { window.print(); });
     })();
   </script>
   <script>
-    /* Üstteki kutuları scripts/atif_guncelle.py AVESİS ve Google Scholar'dan yazar. OpenAlex değerleri
+    /* Gösterge tablosunu scripts/atif_guncelle.py AVESİS ve Google Scholar'dan yazar. OpenAlex değerleri
        onları ezmez; ayrı bir "OpenAlex (canlı)" satırında gösterilir. */
     try {
       fetch('https://api.openalex.org/authors/A5036448179?mailto=akif.tas@erzincan.edu.tr', { priority: 'low' })

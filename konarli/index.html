@@ -8,9 +8,9 @@
 <meta name="text-scale" content="scale" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Konarlı Şelalesi-Tercan (Erzincan) — 3B Model</title>
-<meta name="description" content="Konarlı Şelalesi (Tercan, Erzincan; 1975–2261 m) ve çevresinin yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı)." />
+<meta name="description" content="Konarlı Şelalesi (Tercan, Erzincan; 1978–2257 m) ve çevresinin yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı)." />
 <meta property="og:title" content="Konarlı Şelalesi (Tercan, Erzincan) — İnteraktif 3B Model" />
-<meta property="og:description" content="Konarlı Şelalesi (Tercan, Erzincan; 1975–2261 m) ve çevresinin yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı)." />
+<meta property="og:description" content="Konarlı Şelalesi (Tercan, Erzincan; 1978–2257 m) ve çevresinin yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı)." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://mehmetakiftas.com/konarli/" />
 <meta property="og:image" content="https://mehmetakiftas.com/konarli-onizleme.jpg" />
@@ -22,16 +22,16 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <meta name="theme-color" content="#0C0E0D" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Konarlı Şelalesi-Tercan (Erzincan) — İHA fotogrametrisi 3B modeli","description":"Konarlı Şelalesi (Tercan, Erzincan; 1975–2261 m) ve çevresinin yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı).","url":"https://mehmetakiftas.com/konarli/","image":"https://mehmetakiftas.com/konarli-onizleme.jpg","creator":{"@type":"Person","name":"Mehmet Akif Taş"},"measurementTechnique":"SfM–MVS fotogrametri (Agisoft Metashape)","keywords":["fotogrametri","3B model","SfM","DEM","ortofoto","Gaussian Splatting","jeomorfoloji"],"isAccessibleForFree":true,"dateCreated":"2026-06-09","spatialCoverage":{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":39.540452,"longitude":40.4746}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Konarlı Şelalesi-Tercan (Erzincan) — İHA fotogrametrisi 3B modeli","description":"Konarlı Şelalesi (Tercan, Erzincan; 1978–2257 m) ve çevresinin yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; ortofoto ve DEM (yükseklik/eğim/bakı).","url":"https://mehmetakiftas.com/konarli/","image":"https://mehmetakiftas.com/konarli-onizleme.jpg","creator":{"@type":"Person","name":"Mehmet Akif Taş"},"measurementTechnique":"SfM–MVS fotogrametri (Agisoft Metashape)","keywords":["fotogrametri","3B model","SfM","DEM","ortofoto","Gaussian Splatting","jeomorfoloji"],"isAccessibleForFree":true,"dateCreated":"2026-06-09","spatialCoverage":{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":39.540452,"longitude":40.4746}}}</script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261112" />
-<link rel="stylesheet" href="/tokens.css?v=20261112" />
+<link rel="stylesheet" href="/tokens.css?v=20261214" />
 <!-- model anahtarı (Worker) ve bot denetimi (Turnstile) için bağlantı erken kurulur -->
 <link rel="preconnect" href="https://surek-ultra.tas-mehmet-akif.workers.dev" crossorigin />
 <link rel="preconnect" href="https://challenges.cloudflare.com" />
 <!-- OpenSeadragon yalnız Ortofoto/DEM sekmesinde gerekir: ayrıştırmayı durdurmasın (defer; sıra korunur) -->
 <script defer src="/vendor/openseadragon@4.1.0/build/openseadragon/openseadragon.min.js"></script>
 <script defer src="../openseadragon-scalebar.js"></script>
-<script src="../i18n.js?v=20261213"></script>
+<script src="../i18n.js?v=20261214"></script>
 <script>/* Sekme başlığı dile göre: "<model adı> — 3B Model" / "<model name> — 3D Model" */
 (function () { function tt() { if (!window.T) return; var n = window.T('ak.mn.konarli'); if (n && n.indexOf('ak.mn.') !== 0) document.title = n + ' — ' + window.T('tab.model'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tt); else tt(); window.addEventListener('langchange', tt); })();</script>
@@ -52,37 +52,48 @@
   ::selection { background:var(--accent); color:var(--ink); }
   button, input { font-family:inherit; }
   :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  /* Üst çubuk: [başlık][sekmeler][TR/EN · Portföy]. Başlık önce kısalır (…); sekmeler gerekirse yatay kayar. */
-  #tabs { position:fixed; top:0; left:0; right:0; height:var(--hdr); display:flex; gap:6px; align-items:center; padding:0 12px; background:var(--night); border-bottom:1px solid var(--rule); z-index:20; }
-  #tabs h1 { font:400 1.0625rem/1.2 var(--serif); letter-spacing:-.01em; margin-right:10px; flex:0 1000 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* Üst çubuk: [nirengi → ana sayfa][ad, ilçe · il][sekmeler][TR/EN · Konum · Atlasa dön]. Yazı, sitenin gezinmesiyle aynı: Archivo 500, cümle düzeni.
+     Yer bilgisi dar alanda gizlenir (erişilebilir adda kalır); sekmeler gerekirse yatay kayar. */
+  #tabs { container:ust / inline-size; position:fixed; top:0; left:0; right:0; height:var(--hdr); display:flex; gap:6px; align-items:center; padding:0 12px 0 4px; background:var(--night); border-bottom:1px solid var(--rule); z-index:20; }
+  .nir { display:grid; place-items:center; width:2.75rem; height:2.75rem; flex:0 0 auto; color:var(--bone); } .nir:hover { color:var(--acct); } .nir svg { width:1.125rem; height:1.125rem; }
+  #tabs h1 { font:400 1.0625rem/1.2 var(--serif); letter-spacing:-.01em; margin-right:12px; flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; }
+  #tabs h1 small { margin-left:.5em; font:400 .8125rem/1.2 var(--sans); letter-spacing:0; color:var(--fg2); }
+  .tab:focus-visible { outline-color:var(--bone); outline-offset:-3px; } .tab.active:focus-visible { outline-color:var(--ink); }   /* taşma kutusu dıştaki çerçeveyi kırpar */
   .tabbar { display:flex; gap:2px; align-items:center; flex:0 1 auto; min-width:0; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; }   /* ince kaydırma çubuğu: viewer-premium.css */
-  .tab { flex:0 0 auto; white-space:nowrap; background:transparent; color:var(--fg2); border:0; padding:9px 13px 8px; border-radius:0; font:500 .6875rem/1 var(--sans); letter-spacing:.11em; text-transform:uppercase; cursor:pointer; transition:color .25s ease, background-color .25s ease; }
+  .tab { flex:0 0 auto; white-space:nowrap; background:transparent; color:var(--fg2); border:0; min-height:2.75rem; padding:0 13px; border-radius:0; font:500 .875rem/1 var(--sans); cursor:pointer; transition:color .25s ease, background-color .25s ease; }
   .tab:hover { color:var(--bone); background:rgba(236,233,225,.07); }
   .tab.active { color:var(--ink); background:var(--accent); }
   .hdr-right { margin-left:auto; display:flex; gap:8px; align-items:center; flex:0 0 auto; }
   #lang-switch { --ls-line:var(--rule); --ls-bg:transparent; --ls-fg:var(--fg2); --ls-on-bg:var(--bone); --ls-on-fg:var(--ink); --ls-radius:0; font-family:var(--mono); }
-  .homelink { color:var(--fg2); background:transparent; border:1px solid var(--rule); padding:8px 12px 7px; border-radius:0; font:500 .6562rem/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; text-decoration:none; white-space:nowrap; cursor:pointer; transition:color .25s ease, border-color .25s ease; }
+  .homelink { color:var(--fg2); background:transparent; border:1px solid var(--rule); display:inline-flex; align-items:center; min-height:2.125rem; padding:0 12px; border-radius:0; font:500 .8125rem/1 var(--sans); text-decoration:none; white-space:nowrap; cursor:pointer; transition:color .25s ease, border-color .25s ease; }
   .homelink:hover { color:var(--bone); border-color:var(--rule2); }
   /* Konum (Google Haritalar, uydu): iğne simgesi + etiket; dar ekranda yalnız simge (adı aria-label taşır). */
-  .maplink { display:inline-flex; align-items:center; gap:6px; }
+  .maplink { gap:6px; }
   .maplink .pin { width:.5625rem; height:.75rem; flex:0 0 auto; color:var(--accent); }
   .maplink:hover .pin { color:var(--bone); }
-  .view { position:fixed; top:var(--hdr); left:0; right:0; bottom:var(--vg-ftr, 0px); display:none; }
+  /* Görünümler bilerek yığın bağlamı KURMAZ (fixed değil absolute, z-index yok): içlerindeki z-index, view-guard.js filigranıyla
+     (body > #vg-wm, z 9) aynı düzlemde sıralanır. Görüntü 9'un altında, yazılı panel ve düğmeler 10 ve üstünde. */
+  .view { position:absolute; top:var(--hdr); left:0; right:0; bottom:var(--vg-ftr, 0px); display:none; }
   .view.active { display:block; }
-  /* Dar ekran (≤64rem = 16 px kökte 1024 px): iki satır — 1) başlık (…) + TR-EN/Konum/Portföy, 2) yatay kaydırılan
+  @media (max-width:80rem) { #tabs h1 small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } }
+  /* Dar ekran (≤64rem = 16 px kökte 1024 px): iki satır — 1) ad + TR-EN/Konum/Atlasa dön, 2) yatay kaydırılan
      sekmeler. Eşik rem: metin ölçeği büyük olan cihazda (ör. Windows %131 → 1rem 21 px) eşik de büyür; üst çubuk tek
      satıra sığmazken iki satıra geçer (eski 760 px eşikte 768–1024 px arasında başlık 0–228 px'e düşüyordu). */
   @media (max-width:30rem){ .maplink .maplbl { display:none; } }   /* telefonda Konum yalnız simge (adı aria-label'da) */
   @media (max-width:64rem){
-    :root { --hdr:5rem; }
-    #tabs { flex-wrap:wrap; align-content:center; row-gap:6px; column-gap:6px; padding:6px 10px; }
-    #tabs h1 { flex:1 1 0; font-size:.9375rem; margin-right:0; }
-    .tabbar { order:3; flex:1 0 100%; }
-    .tabbar { gap:2px; }
-    .tab { padding:8px 9px 7px; font-size:.625rem; letter-spacing:.08em; }
-    .homelink { padding:7px 9px 6px; font-size:.5938rem; }
+    :root { --hdr:5.5rem; }
+    #tabs { flex-wrap:wrap; align-content:center; row-gap:0; column-gap:6px; padding:0 10px 0 0; }
+    #tabs h1 { flex:1 1 0; font-size:1rem; margin-right:0; } .nir { margin-right:-6px; }
+    .tabbar { order:3; flex:1 0 100%; padding-left:4px; }
+    .tab { padding:0 10px; font-size:.8125rem; }
+    .homelink { padding:0 10px; font-size:.75rem; }
     .maplink .pin { width:.625rem; height:.8125rem; }
   }
+  /* Telefon: saha adı kesilmez, gerekirse iki–üç satıra iner; nirengi yer açmak için kalkar (Atlasa dön de ana sayfaya gider) */
+  @media (max-width:30rem) { .nir { display:none; } #tabs h1 { margin-left:12px; font-size:.9375rem; line-height:1.12; white-space:normal; } }
+  @media (max-width:22.5rem) { #tabs h1 { font-size:.8125rem; line-height:1.05; } .homelink { padding:0 8px; } }
+  /* Büyük metin (%200): ad iki satıra iner; nirengi ve Konum gizlenir (Atlasa dön aynı yere gider, konum künyededir) */
+  @container ust (max-width:17rem) { .nir, .homelink.maplink { display:none; } #tabs h1 { margin-left:10px; font-size:.75rem; line-height:1.05; white-space:normal; } }
   /* İki dilli satır içi metinler (künye değerleri, "Bu nedir?"): i18n.js <html lang>'ı değiştirir. */
   .l-en { display:none; }
   html[lang="en"] .l-en { display:inline; }
@@ -91,136 +102,65 @@
   .loadbadge { position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:15; display:none; max-width:92vw; text-align:center; font-size:.7812rem; color:var(--bone); background:var(--panel); border:1px solid var(--rule); padding:7px 12px; border-radius:0; }
   .loadbadge.on { display:block; }
   .loadbadge.err { color:#ffb3b3; border-color:rgba(255,120,120,.35); }
-  .loadbadge button { margin-left:8px; background:var(--accent); color:var(--ink); border:0; border-radius:0; padding:3px 10px; font:inherit; font-size:.75rem; cursor:pointer; }
-  #view-dem2d .loadbadge { top:54px; }
+  .loadbadge button { display:block; min-height:2.75rem; margin:8px auto 2px; background:var(--accent); color:var(--ink); border:0; border-radius:0; padding:0 16px; font:500 .8125rem/1 var(--sans); cursor:pointer; }
+  #view-dem2d .loadbadge { top:64px; }
   canvas { display:block; }
-  #quality { position:absolute; top:10px; right:14px; display:flex; gap:0; flex-wrap:wrap; justify-content:flex-end; max-width:60vw; z-index:10; }
-  #quality button { background:var(--btn); color:var(--soft); border:1px solid var(--rule); margin-left:-1px; padding:7px 12px; border-radius:0; font-size:.7812rem; cursor:pointer; transition:background-color .25s ease, color .25s ease; }
-  #quality button:hover { background:var(--btnh); color:#fff; }
-  #quality button.active { background:var(--accent); color:var(--ink); border-color:var(--accent); font-weight:600; position:relative; }
-  #quality button.ultra.active { background:var(--bone); border-color:var(--bone); color:var(--ink); }
-  #quality .qlabel { flex-basis:100%; text-align:right; font:500 .5938rem/1.3 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--fg2); margin-bottom:4px; text-shadow:0 1px 2px #000, 0 0 6px rgba(0,0,0,.85); }
-  .hud { position:absolute; top:10px; left:14px; font:400 .6875rem/1.4 var(--mono); opacity:.85; text-shadow:0 1px 4px rgba(0,0,0,.6); z-index:10; }
-  .status { position:absolute; left:14px; bottom:40px; font-size:.7812rem; background:rgba(16,18,17,.9); padding:7px 11px; border-radius:0; z-index:10; max-width:80vw; }
-  .osd { width:100%; height:100%; background:#000; }   /* siyah: JPEG'lerin kenarındaki nodata (siyah) dişleri zeminle birleşir */
-  #warn { position:fixed; left:0; right:0; bottom:var(--vg-ftr, 0px); text-align:center; color:#E9D9B4; font-size:.75rem; background:rgba(18,20,19,.95); border-top:1px solid rgba(233,217,180,.22); padding:6px 14px; z-index:30; }
-  .hint { position:absolute; right:14px; bottom:40px; font-size:.7188rem; color:var(--fg2); background:rgba(16,18,17,.74); padding:5px 11px; border-radius:0; z-index:10; }
-  /* Araç çubuğu: alttaki geniş çubuk yerine DİKEY yan raylar — Görünüm+Bilgi SOLDA, Ölçüm SAĞDA.
-     Alttaki yer açılır, model daha ferah görünür. Düğmeler lejant satırı gibi: ince çizgiyle ayrılır. */
-  #tools { position:absolute; inset:0; pointer-events:none; z-index:12; }
-  .trail { position:absolute; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:12px;
-           max-height:calc(100% - 92px); overflow-y:auto; overflow-x:hidden; pointer-events:none; padding:2px; scrollbar-width:none; }
-  .trail::-webkit-scrollbar { width:0; height:0; }
-  .trail-left { left:12px; align-items:flex-start; }
-  .trail-right { right:12px; align-items:flex-end; }
-  .tgroup { display:flex; flex-direction:column; gap:5px; align-items:stretch; pointer-events:auto; }
-  .tgroup { flex:0 0 auto; }   /* kısa ekranda gruplar ezilip üst üste binmesin: ray kayar */
-  .tglabel { font:500 .5938rem/1.3 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--fg2); padding:0 2px; text-shadow:0 1px 2px #000, 0 0 6px rgba(0,0,0,.85); }
-  .trail-right .tglabel { text-align:right; }
-  .tgbtns { display:flex; flex-direction:column; gap:0; width:130px; background:var(--panel); border:1px solid var(--rule); padding:0; border-radius:0; }
-  #tools button { background:transparent; color:var(--soft); border:0; border-bottom:1px solid var(--rule); padding:8px 11px; border-radius:0; font-size:.7812rem; cursor:pointer; white-space:nowrap; text-align:left; width:100%; transition:background-color .2s ease, color .2s ease; }
-  #tools .tgbtns button:last-child { border-bottom:0; }
-  #tools button:hover { background:rgba(236,233,225,.09); color:#fff; }
-  #tools button.on { background:var(--accent); color:var(--ink); font-weight:600; }
-  @media (max-width:760px){
-    /* Mobilde de DİKEY yan raylar (alt taraf boş kalsın); sadece daha dar/kompakt. */
-    .trail { gap:9px; max-height:calc(100% - 66px); }
-    .tgbtns { width:104px; }
-    #tools button { font-size:.7188rem; padding:7px 8px; }
-    .hint { display:none; }   /* "Sürükle: döndür" fare ipucu — dokunmatikte gereksiz, yer açar */
-  }
-  #tools button.thelp { color:var(--acct); }
-  #tools button.thelp:hover { background:rgba(232,73,29,.18); color:#fff; }
-  /* Ölçüm/okuma kutusu ÜST-ORTADA (tabs'ın altında) — alttaki çok-satırlı kategorili
-     toolbar ne kadar yüksek olursa olsun menü adlarıyla ASLA çakışmaz. */
-  #measure-readout { position:absolute; left:50%; top:56px; transform:translateX(-50%); display:none; max-width:94vw; text-align:center; background:var(--panel); border:1px solid var(--rule); padding:8px 13px; border-radius:0; font-size:.8125rem; z-index:16; white-space:normal; }
-  #measure-readout b { color:var(--acct); font-weight:600; }
-  #profile-panel { position:absolute; top:62px; right:14px; width:380px; max-width:46vw; display:none; background:var(--panel); border:1px solid var(--rule); border-radius:0; padding:11px 13px; z-index:14; }
-  #profile-panel h5 { font:500 .625rem/1.3 var(--sans); letter-spacing:.15em; text-transform:uppercase; color:var(--soft); margin-bottom:9px; display:flex; justify-content:space-between; align-items:center; }
-  #profile-panel .pclose { cursor:pointer; color:var(--fg2); font-size:1.125rem; line-height:1; background:none; border:0; padding:2px 6px; min-block-size:24px; min-inline-size:24px; }
-  #profile-panel .pclose:hover { color:#fff; }
-  #profile-panel canvas { width:100%; height:150px; display:block; background:rgba(0,0,0,.3); border-radius:0; }
-  #profile-panel .psum { margin-top:8px; font:400 .6875rem/1.5 var(--mono); color:var(--fg2); display:flex; gap:14px; flex-wrap:wrap; }
-  #profile-panel .psum b { color:var(--bone); font-weight:500; }
-  #sun-panel { position:absolute; top:62px; right:14px; width:300px; max-width:46vw; display:none; background:var(--panel); border:1px solid var(--rule); border-radius:0; padding:12px 14px; z-index:14; }
-  #sun-panel h5 { font:500 .625rem/1.3 var(--sans); letter-spacing:.15em; text-transform:uppercase; color:var(--soft); margin-bottom:11px; display:flex; justify-content:space-between; align-items:center; }
-  #sun-panel .pclose { cursor:pointer; color:var(--fg2); font-size:1.125rem; line-height:1; background:none; border:0; padding:2px 6px; min-block-size:24px; min-inline-size:24px; }
-  #sun-panel .pclose:hover { color:#fff; }
-  #sun-panel .sun-row { display:flex; align-items:center; gap:9px; margin-bottom:9px; font-size:.7812rem; color:var(--soft); }
-  #sun-panel .sun-row label { width:42px; color:var(--fg2); flex:0 0 auto; }
-  #sun-panel .sun-row input[type=range] { flex:1; accent-color:#ffb52e; }
-  #sun-panel .sun-row input[type=date] { flex:1; background:var(--btn); color:var(--bone); border:1px solid var(--rule); border-radius:0; padding:4px 7px; font-size:.7812rem; color-scheme:dark; }
-  #sun-panel .sun-row b { color:#ffcf66; min-width:46px; text-align:right; font:500 .7812rem/1 var(--mono); }
-  #sun-panel .sun-info { font-size:.75rem; color:#ffcf66; background:rgba(255,181,46,.08); border-left:2px solid rgba(255,181,46,.55); border-radius:0; padding:6px 9px; margin-top:2px; }
-  #sun-panel .sun-note { margin-top:8px; font-size:.6562rem; line-height:1.5; color:var(--fg3); }
-  #cmp-wrap { position:absolute; inset:0; overflow:hidden; background:#000; user-select:none; touch-action:none; }
+  .status { position:absolute; font-size:.7812rem; background:rgba(16,18,17,.9); padding:7px 11px; border-radius:0; max-width:80vw; }
+  .osd { width:100%; height:100%; background:#0E1116; isolation:isolate; }   /* görsellerin boş alan rengi (üretici betiklerde BG = 14,17,22): görselin kenarında dikiş görünmez */
+  .hint { position:absolute; font-size:.7188rem; color:var(--fg2); background:rgba(16,18,17,.92); padding:5px 11px; border-radius:0; }
+  #cmp-wrap { position:absolute; inset:0; overflow:hidden; background:#0E1116; user-select:none; touch-action:none; }
   #cmp-base, #cmp-top-img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
   #cmp-top { position:absolute; inset:0; overflow:hidden; will-change:clip-path; }
-  #cmp-divider { position:absolute; top:0; bottom:0; left:50%; width:2px; background:var(--bone); box-shadow:0 0 8px rgba(0,0,0,.6); cursor:ew-resize; z-index:5; }
-  #cmp-handle { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:42px; height:42px; border-radius:50%; background:var(--accent); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:1.1875rem; box-shadow:0 2px 12px rgba(0,0,0,.55); cursor:ew-resize; }
-  .cmp-lbl { position:absolute; top:14px; padding:6px 11px 5px; background:rgba(14,16,15,.9); border:1px solid var(--rule); border-radius:0; font:500 .625rem/1.3 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--bone); z-index:4; pointer-events:none; }
+  #cmp-divider { position:absolute; top:0; bottom:0; left:50%; width:2px; background:var(--bone); outline:1px solid rgba(0,0,0,.45); cursor:ew-resize; z-index:11; }
+  #cmp-handle { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:44px; height:44px; background:var(--accent); color:var(--ink); border:1px solid var(--night); display:flex; align-items:center; justify-content:center; font-size:1.1875rem; cursor:ew-resize; }
+  .cmp-lbl { position:absolute; top:14px; padding:6px 11px 5px; background:rgba(14,16,15,.9); border:1px solid var(--rule); border-radius:0; font:500 .8125rem/1.3 var(--sans); color:var(--bone); z-index:10; pointer-events:none; }
   .cmp-lbl-l { left:14px; } .cmp-lbl-r { right:14px; }
   .vh { position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
   #cmp-wrap:has(#cmp-range:focus-visible) #cmp-handle { outline:2px solid var(--bone); outline-offset:3px; }
-  #cmp-pick { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); display:flex; gap:0; z-index:6; flex-wrap:wrap; justify-content:center; max-width:90vw; }
+  #cmp-pick { display:flex; gap:0; flex-wrap:wrap; justify-content:center; }
   #cmp-pick .cdl { background:var(--btn); color:var(--soft); border:1px solid var(--rule); margin-left:-1px; padding:7px 12px; border-radius:0; font-size:.7812rem; cursor:pointer; transition:background-color .25s ease, color .25s ease; }
   #cmp-pick .cdl:hover { background:var(--btnh); color:#fff; }
   #cmp-pick .cdl.active { background:var(--accent); color:var(--ink); border-color:var(--accent); font-weight:600; position:relative; }
-  #cmp-hint { position:absolute; bottom:58px; left:50%; transform:translateX(-50%); font-size:.7188rem; color:var(--fg2); background:rgba(16,18,17,.74); padding:4px 10px; border-radius:0; z-index:4; pointer-events:none; }
   #help-panel { padding:0; border:0; background:transparent; color:inherit; width:min(580px,92vw); max-width:none; max-height:none; margin:auto; overflow:visible; }
   #help-panel::backdrop { background:rgba(6,7,7,.74); }
   #help-panel .hp-card { width:min(580px,92vw); max-height:82vh; overflow:auto; background:#121413; border:1px solid var(--rule); border-radius:0; padding:22px 24px; }
-  #help-panel h4 { display:flex; justify-content:space-between; align-items:center; font:400 1.4375rem/1.2 var(--serif); letter-spacing:-.016em; color:var(--bone); margin-bottom:8px; }
+  #help-panel h2 { display:flex; justify-content:space-between; align-items:center; font:400 1.4375rem/1.2 var(--serif); letter-spacing:-.016em; color:var(--bone); margin-bottom:8px; }
   #help-panel .pclose { cursor:pointer; color:var(--fg2); font:400 1.375rem/1 var(--sans); background:none; border:0; padding:2px 6px; min-block-size:24px; min-inline-size:24px; }
   #help-panel .pclose:hover { color:#fff; }
   #help-panel .hp-intro { font-size:.7812rem; color:var(--fg2); margin-bottom:8px; line-height:1.55; }
-  #help-panel .hp-grp { font:500 .5938rem/1.3 var(--sans); text-transform:uppercase; letter-spacing:.16em; color:var(--acct); margin:16px 0 5px; }
+  #help-panel .hp-grp { font:500 .75rem/1.3 var(--sans); color:var(--acct); margin:18px 0 6px; }
   #help-panel .hp-item { display:flex; gap:11px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--rule); }
   #help-panel .hp-name { flex:0 0 120px; font-size:.8125rem; color:var(--bone); font-weight:500; }
-  #help-panel .hp-desc { flex:1; font-size:.7812rem; color:#B5B8B0; line-height:1.5; }
-  #kunye { position:absolute; left:14px; top:40px; width:292px; display:none; background:rgba(14,16,15,.97); border:1px solid var(--rule); padding:14px 15px; border-radius:0; font-size:.7812rem; line-height:1.65; z-index:13; }
-  #kunye h4 { font:400 1.0312rem/1.25 var(--serif); letter-spacing:-.01em; margin-bottom:10px; color:var(--bone); padding-right:30px; }
-  #kunye-close { position:absolute; top:9px; right:9px; width:26px; height:26px; background:transparent; color:var(--fg2); border:1px solid var(--rule); border-radius:0; cursor:pointer; font-size:1.0625rem; line-height:1; }
-  #kunye-close:hover { color:#fff; border-color:var(--rule2); }
-  #kunye .row { display:flex; justify-content:space-between; gap:12px; padding:1px 0; border-top:1px solid rgba(236,233,225,.08); }
-  #kunye .row > span:first-child { color:var(--fg2); }
-  #kunye .row > span:last-child { color:var(--bone); text-align:right; }
-  #kunye .note { margin-top:8px; color:var(--fg3); font-size:.6875rem; }
-  #kunye .kpaper { margin-top:9px; padding:8px 10px; font-size:.6875rem; line-height:1.55; color:var(--soft); background:rgba(232,73,29,.08); border-left:2px solid var(--accent); border-radius:0; }
-  #kunye .kpaper-lbl { color:var(--acct); font-weight:500; font-size:.5938rem; text-transform:uppercase; letter-spacing:.14em; margin-bottom:3px; }
-  #kunye .kpaper-cite i { color:var(--soft); }
-  #kunye .kpaper-cite a { color:var(--acct); text-decoration:none; font-weight:600; margin-left:3px; }
-  #kunye .edu-blurb { margin:0 0 10px; padding:8px 10px; font-size:.7188rem; line-height:1.55; color:var(--soft); background:rgba(236,233,225,.06); border-left:2px solid var(--rule2); border-radius:0; }
-  #kunye .edu-blurb b { color:var(--bone); font-weight:600; }
-  #kunye .cite { margin-top:10px; display:flex; gap:6px; }
-  #kunye .cite button { flex:1; background:transparent; color:var(--soft); border:1px solid var(--rule); padding:6px 8px; border-radius:0; font-size:.6875rem; cursor:pointer; transition:background-color .25s ease, color .25s ease, border-color .25s ease; }
-  #kunye .cite button:hover { background:var(--accent); border-color:var(--accent); color:var(--ink); }
-  #dem-layers { position:absolute; top:10px; left:50%; transform:translateX(-50%); display:flex; gap:0; z-index:11; }
+  #help-panel .hp-desc { flex:1; font-size:.8125rem; color:#B5B8B0; line-height:1.55; }
+  #dem-ust { position:absolute; top:10px; left:10px; right:10px; z-index:11; display:flex; flex-direction:column; align-items:center; gap:10px; pointer-events:none; } #dem-ust > * { pointer-events:auto; }
+  #dem-layers { display:flex; flex-wrap:wrap; justify-content:center; gap:0; row-gap:1px; padding-left:1px; }
   #dem-layers .dl { background:var(--btn); color:var(--soft); border:1px solid var(--rule); margin-left:-1px; padding:7px 12px; border-radius:0; font-size:.7812rem; cursor:pointer; white-space:nowrap; transition:background-color .25s ease, color .25s ease; }
   #dem-layers .dl:hover { background:var(--btnh); color:#fff; }
   #dem-layers .dl.active { background:var(--accent); color:var(--ink); border-color:var(--accent); font-weight:600; position:relative; }
   /* Harita lejantı: hem DEM 2B view'inde (#dem-legend, sol) hem Karşılaştır'da (#cmp-legend, sağ) paylaşılır. */
   .maplegend { position:absolute; background:rgba(14,16,15,.93); border:1px solid var(--rule); padding:9px 11px; border-radius:0; z-index:10; }
   #dem-legend { left:14px; bottom:22px; }
-  #cmp-legend { right:14px; bottom:14px; }
+  #cmp-legend { position:static; margin-left:auto; }
   .maplegend .lt { color:var(--soft); margin-bottom:6px; font-size:.7188rem; }
   .maplegend .lbar { display:flex; gap:6px; height:124px; }
   .maplegend .lg { width:16px; border-radius:0; }
   .maplegend .lg-dem { background:linear-gradient(to top, rgb(60,120,60), rgb(180,170,90) 40%, rgb(140,100,60) 75%, rgb(235,235,235)); }
+  .maplegend .lnot { max-width:9.5rem; margin-top:7px; color:var(--soft); font-size:.6562rem; line-height:1.35; }
   .maplegend .slopecls { display:flex; flex-direction:column; gap:2px; }
   .maplegend .slopecls div { display:flex; align-items:center; gap:6px; color:var(--soft); font-size:.6562rem; }
   .maplegend .slopecls i { width:15px; height:11px; border-radius:0; flex:0 0 auto; }
   .maplegend .ll { display:flex; flex-direction:column; justify-content:space-between; color:var(--fg2); font:400 .6562rem/1.2 var(--mono); }
   .maplegend .abar { width:154px; height:16px; border-radius:0; background:linear-gradient(to right, rgb(255,97,97), rgb(176,255,97) 25%, rgb(97,255,255) 50%, rgb(176,97,255) 75%, rgb(255,97,97)); }
   .maplegend .al { display:flex; justify-content:space-between; width:154px; color:var(--fg2); font:400 .6562rem/1.2 var(--mono); margin-top:3px; }
-  @media (max-width:760px){ #cmp-legend { transform:scale(.86); transform-origin:bottom right; } #cmp-hint { bottom:104px; max-width:70vw; text-align:center; } }
 </style>
-<link rel="stylesheet" href="../viewer-premium.css?v=20261112" />
-<script src="../view-guard.js?v=a4019b69cb"></script>
+<link rel="stylesheet" href="../viewer-premium.css?v=20261214" />
+<link rel="stylesheet" href="../inceleme.css?v=5ecb9e25b5" />
+<script src="../view-guard.js?v=ef99b8cabc"></script>
 </head>
 <body>
   <header id="tabs">
-    <h1 title="Konarlı Şelalesi-Tercan (Erzincan)" data-i18n="ak.mn.konarli" data-i18n-title="ak.mn.konarli">Konarlı Şelalesi-Tercan (Erzincan)</h1>
+    <a class="nir" href="/" aria-label="Mehmet Akif Taş, ana sayfa" data-i18n-aria="inc.anasayfa" data-i18n-title="inc.anasayfa"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 16.3 15.2H1.7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.8" r="1.7" fill="currentColor"/></svg></a>
+    <h1 title="Konarlı Şelalesi-Tercan (Erzincan)" data-i18n-title="ak.mn.konarli"><span data-i18n="v2.n.konarli">Konarlı Şelalesi</span> <small data-i18n="v2.y.konarli">Tercan · Erzincan</small></h1>
     <div class="tabbar" role="tablist" aria-label="Görünümler" data-i18n-aria="tabs.aria">
       <button class="tab active" type="button" role="tab" id="tab-model" aria-controls="view-model" aria-selected="true" tabindex="0" data-view="model" data-i18n="tab.model">3B Model</button>
       <button class="tab" type="button" role="tab" id="tab-ortho" aria-controls="view-ortho" aria-selected="false" tabindex="-1" data-view="ortho" data-i18n="tab.ortho">Ortofoto</button>
@@ -231,97 +171,232 @@
     <div class="hdr-right">
       <span id="lang-switch"></span>
       <a href="https://www.google.com/maps/place/39.540452,40.4746/@39.540452,40.4746,2600m/data=!3m1!1e3" class="homelink maplink" target="_blank" rel="noopener" data-i18n-aria="nav.map.t" data-i18n-title="nav.map.t" title="Konumu Google Haritalar'da uydu görüntüsü üzerinde göster (yeni sekmede açılır)" aria-label="Konumu Google Haritalar'da uydu görüntüsü üzerinde göster (yeni sekmede açılır)"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 .75A5.25 5.25 0 0 0 .75 6c0 3.9 5.25 9.25 5.25 9.25S11.25 9.9 11.25 6A5.25 5.25 0 0 0 6 .75Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6" r="1.9" fill="currentColor"/></svg><span class="maplbl" data-i18n="nav.map">Konum</span></a>
-      <a href="/" class="homelink" data-i18n="nav.portfolio" data-i18n-title="nav.portfolio.t" title="Akademik portföy / tüm modeller">Portföy</a>
+      <a href="/#modeller" class="homelink" data-i18n="nav.portfolio" data-i18n-title="nav.portfolio.t" title="Ana sayfadaki arazi atlasına dön">Atlasa dön</a>
     </div>
   </header>
 
   <main id="main">
   <!-- 3B MODEL -->
   <div class="view active" id="view-model" role="tabpanel" aria-labelledby="tab-model">
-    <div class="hud" id="model-stats"></div>
-    <div id="quality" role="group" aria-labelledby="q-label">
-      <span class="qlabel" id="q-label" data-i18n="q.label">Model kalitesi</span>
-      <button class="q" type="button" aria-pressed="false" data-url="low.glb" data-i18n="q.low" data-i18n-title="q.low.t" title="Düşük detay — en hızlı">Düşük</button>
-      <button class="q active" type="button" aria-pressed="true" data-url="medium.glb" data-i18n="q.medium" data-i18n-title="q.medium.t" title="Dengeli (önerilen)">Orta</button>
-      <button class="q" type="button" aria-pressed="false" data-url="high.glb" data-i18n="q.high" data-i18n-title="q.high.t" title="Yüksek detay">Yüksek</button>
-      <button class="q ultra" type="button" aria-pressed="false" data-url="ultra.glb" data-mb="92" data-i18n="q.ultra" data-i18n-title="q.ultra.t" title="Tam detay">En Yüksek</button>
-    </div>
-    <div class="status" id="model-status">Durum: başlatılıyor…</div>
+    <!-- İnceleme arayüzü: davranış inceleme.js, görünüm inceleme.css. Sayfanın yetenekleri gen_viewers.js'teki YETENEK tablosundan. -->
+    <div class="status" id="model-status" aria-hidden="true">Başlatılıyor…</div>
     <div class="hint" data-i18n="hint.controls">Sürükle: döndür · Sağ tık: kaydır · Tekerlek: yakınlaş</div>
-    <div id="tools">
-      <!-- SOL ray: Görünüm + Paylaşım & Bilgi (dikey) -->
-      <div class="trail trail-left">
-        <div class="tgroup" role="group" aria-labelledby="grp-view">
-          <span class="tglabel" id="grp-view" data-i18n="grp.view">Görünüm</span>
-          <div class="tgbtns">
-            <button type="button" id="t-wire" aria-pressed="false" data-i18n="tool.wire" data-i18n-title="tool.wire.t" title="Modeli üçgen ağ (wireframe) göster">Üçgenler</button>
-            <button type="button" id="t-rotate" aria-pressed="false" data-i18n="tool.rotate" data-i18n-title="tool.rotate.t" title="Otomatik döndür">Döndür</button>
-            <button type="button" id="t-tour" aria-pressed="false" data-i18n="tool.tour" data-i18n-title="tool.tour.t" title="Sinematik tur: rota noktası yoksa 360° döner, varsa rotayı izler">Tur</button>
-            <button type="button" id="t-waypoint" data-i18n="tool.wp" data-i18n-title="tool.wp.t" title="Şu anki kamera açısını tur rotasına ekle">Rota +</button>
-            <button type="button" id="t-sun" aria-pressed="false" data-i18n="tool.sun" data-i18n-title="tool.sun.t" title="Güneş/gölge: tarih-saate göre gerçek güneş ve gölgeler">Güneş</button>
-          </div>
-        </div>
-        <div class="tgroup" role="group" aria-labelledby="grp-share">
-          <span class="tglabel" id="grp-share" data-i18n="grp.share">Paylaşım & Bilgi</span>
-          <div class="tgbtns">
-            <button type="button" id="t-share" data-i18n="tool.share" data-i18n-title="tool.share.t" title="Bu kamera görünümünün bağlantısını kopyala">Bağlantı</button>
-            <button type="button" id="t-kunye" aria-expanded="false" aria-controls="kunye" data-i18n="tool.info" data-i18n-title="tool.info.t" title="Künye / teknik bilgi">Künye</button>
-            <button type="button" id="t-help" aria-haspopup="dialog" aria-controls="help-panel" class="thelp" data-i18n="tool.help" data-i18n-title="tool.help.t" title="Araçların ne işe yaradığı ve nasıl kullanılacağı">Yardım</button>
-          </div>
-        </div>
+    <canvas id="inc-etiket" aria-hidden="true"></canvas>
+    <div id="inc-nisan" hidden aria-hidden="true"></div>
+    <div id="inc-imler"></div>
+    <div id="inc">
+      <div id="inc-mod" role="group" aria-label="Çalışma biçimi" data-i18n-aria="inc.mod">
+        <button type="button" data-mod="kesfet" aria-controls="inc-panel" aria-expanded="true" data-i18n="inc.kesfet">Keşfet</button>
+        <button type="button" data-mod="olc" aria-controls="inc-panel" aria-expanded="false" data-i18n="inc.olc">Ölç</button>
+        <button type="button" data-mod="katman" aria-controls="inc-panel" aria-expanded="false" data-i18n="inc.katman">Katmanlar</button>
+        <button type="button" data-mod="yontem" aria-controls="inc-panel" aria-expanded="false" data-i18n="inc.yontem">Yöntem</button>
       </div>
-      <!-- SAĞ ray: Ölçüm (dikey) -->
-      <div class="trail trail-right">
-        <div class="tgroup" role="group" aria-labelledby="grp-measure">
-          <span class="tglabel" id="grp-measure" data-i18n="grp.measure">Ölçüm</span>
-          <div class="tgbtns">
-            <button type="button" id="t-measure" aria-pressed="false" data-i18n="tool.measure" data-i18n-title="tool.measure.t" title="İki noktaya tıkla: mesafe ve yükseklik farkı">Mesafe</button>
-            <button type="button" id="t-vol" aria-pressed="false" data-i18n="tool.vol" data-i18n-title="tool.vol.t" title="Alanı çevrele: taban üstü hacim (m³)">Hacim</button>
-            <button type="button" id="t-area" aria-pressed="false" data-i18n="tool.area" data-i18n-title="tool.area.t" title="Alanı çevrele: düzlemsel + gerçek 3B yüzey alanı (m²)">Alan</button>
-            <button type="button" id="t-elev" aria-pressed="false" data-i18n="tool.elev" data-i18n-title="tool.elev.t" title="Bir noktaya tıkla: o noktanın rakımı (m)">Rakım</button>
-            <button type="button" id="t-profile" aria-pressed="false" data-i18n="tool.profile" data-i18n-title="tool.profile.t" title="İki nokta seç: aradaki yükseklik profili">Profil</button>
-            <button type="button" id="t-clear" data-i18n="tool.clear" data-i18n-title="tool.clear.t" title="Tüm ölçüm/işaretleri temizle">Temizle</button>
+      <div id="inc-panel">
+        <!-- KEŞFET -->
+        <div class="inc-p" data-p="kesfet">
+          <section class="inc-grup" aria-labelledby="g-bakis"><h3 id="g-bakis" data-i18n="inc.bakis">Bakışlar</h3><div class="inc-dz" id="inc-bakis"></div></section>
+          <section class="inc-grup" aria-labelledby="g-gorunum"><h3 id="g-gorunum" data-i18n="grp.view">Görünüm</h3>
+            <div class="inc-dz">
+              <button type="button" id="t-sun" aria-pressed="false" aria-expanded="false" aria-controls="sun-panel" data-i18n="tool.sun" data-i18n-title="tool.sun.t" title="Güneş/gölge: tarih-saate göre gerçek güneş ve gölgeler">Güneş</button>
+              <button type="button" id="t-izo" aria-pressed="false" data-i18n="inc.i" data-i18n-title="inc.i.t" title="İzohipsler">İzohipsler</button>
+              <button type="button" id="t-wire" aria-pressed="false" data-i18n="tool.wire" data-i18n-title="tool.wire.t" title="Modeli üçgen ağ (wireframe) göster">Üçgenler</button>
+              <button type="button" id="t-rotate" aria-pressed="false" data-i18n="tool.rotate" data-i18n-title="tool.rotate.t" title="Otomatik döndür">Döndür</button>
+              <button type="button" id="t-tour" aria-pressed="false" data-i18n="tool.tour" data-i18n-title="tool.tour.t" title="Sinematik tur: rota noktası yoksa 360° döner, varsa rotayı izler">Tur</button>
+              <button type="button" id="t-waypoint" data-i18n="tool.wp" data-i18n-title="tool.wp.t" title="Şu anki kamera açısını tur rotasına ekle">Rota +</button>
+              <button type="button" id="t-share" data-i18n="tool.share" data-i18n-title="tool.share.t" title="Bu kamera görünümünün bağlantısını kopyala">Bağlantı</button>
+            </div>
+            <p class="inc-not" id="inc-rota" hidden><span></span> <button type="button" class="inc-kucuk" data-i18n="wp.clear">Temizle</button></p>
+            <div id="sun-panel" role="region" aria-labelledby="sun-h" hidden>
+              <h3 class="inc-ad" id="sun-h" data-i18n="sun.title">Güneş / Gölge</h3>
+              <div class="inc-dz gun">
+                <button type="button" data-gun="cekim" data-i18n="inc.gun.cekim">Çekim tarihi</button>
+                <button type="button" data-gun="3" data-i18n="inc.gun.mart">Mart ekinoksu</button>
+                <button type="button" data-gun="6" data-i18n="inc.gun.haziran">Haziran gündönümü</button>
+                <button type="button" data-gun="9" data-i18n="inc.gun.eylul">Eylül ekinoksu</button>
+                <button type="button" data-gun="12" data-i18n="inc.gun.aralik">Aralık gündönümü</button>
+              </div>
+              <label class="inc-alan"><span data-i18n="sun.date">Tarih</span><input type="date" id="sun-date"></label>
+              <div class="gun-saat"><label for="sun-time" data-i18n="inc.gun.saat">Saha saati</label><b id="sun-time-val">13:00</b></div>
+              <div class="gun-satir">
+                <button type="button" id="sun-geri" aria-label="Yarım saat geri" data-i18n-aria="inc.gun.geri" data-i18n-title="inc.gun.geri">−</button>
+                <input type="range" id="sun-time" min="240" max="1320" step="5" value="780">
+                <button type="button" id="sun-ileri" aria-label="Yarım saat ileri" data-i18n-aria="inc.gun.ileri" data-i18n-title="inc.gun.ileri">+</button>
+              </div>
+              <dl class="inc-sat" id="sun-info"></dl>
+              <p class="inc-not" data-i18n="inc.gun.not">Konum ve saatten hesaplanan geometrik güneş konumu; atmosfer kırılması yoktur. Model alanının dışındaki yükseltilerin gölgesi eksik olabilir.</p>
+            </div>
+          </section>
+          <section class="inc-grup" aria-labelledby="q-label"><h3 id="q-label" data-i18n="q.label">Model kalitesi</h3>
+            <div class="inc-dz" id="quality" role="group" aria-labelledby="q-label">
+              <button class="q" type="button" aria-pressed="false" data-url="low.glb" data-i18n="q.low" data-i18n-title="q.low.t" title="Düşük detay — en hızlı">Düşük</button>
+              <button class="q active" type="button" aria-pressed="true" data-url="medium.glb" data-i18n="q.medium" data-i18n-title="q.medium.t" title="Dengeli (önerilen)">Orta</button>
+              <button class="q" type="button" aria-pressed="false" data-url="high.glb" data-i18n="q.high" data-i18n-title="q.high.t" title="Yüksek detay">Yüksek</button>
+      <button class="q ultra" type="button" aria-pressed="false" data-url="ultra.glb" data-mb="92" data-i18n="q.ultra" data-i18n-title="q.ultra.t" title="Tam detay">En Yüksek</button>
+            </div>
+            <p class="inc-not" id="warn" data-i18n="warn.perf">"Yüksek" ve "En Yüksek" güçlü bir bilgisayar ister. Model açılmazsa veya takılırsa daha düşük bir kalite seçin.</p>
+          </section>
+          <section class="inc-grup" aria-labelledby="g-bilgi"><h3 id="g-bilgi" data-i18n="inc.bilgi">Bilgi</h3>
+            <div class="inc-dz">
+              <button type="button" id="t-kunye" data-i18n="tool.info" data-i18n-title="tool.info.t" title="Künye / teknik bilgi">Künye</button>
+              <button type="button" id="t-help" aria-haspopup="dialog" aria-controls="help-panel" data-i18n="tool.help" data-i18n-title="tool.help.t" title="Araçların ne işe yaradığı ve nasıl kullanılacağı">Yardım</button>
+            </div>
+          </section>
+        </div>
+        <!-- ÖLÇ -->
+        <div class="inc-p" data-p="olc" hidden>
+          <section class="inc-grup" aria-labelledby="grp-measure"><h3 id="grp-measure" data-i18n="grp.measure">Ölçüm</h3>
+            <div class="inc-dz olcum">
+              <button type="button" id="t-measure" aria-pressed="false" data-i18n="tool.measure" data-i18n-title="inc.a.mesafe" title="Mesafe">Mesafe</button>
+              <button type="button" id="t-profile" aria-pressed="false" data-i18n="tool.profile" data-i18n-title="inc.a.profil" title="Profil">Profil</button>
+              <button type="button" id="t-area" aria-pressed="false" data-i18n="tool.area" data-i18n-title="inc.a.alan" title="Alan">Alan</button>
+              <button type="button" id="t-vol" aria-pressed="false" data-i18n="tool.vol" data-i18n-title="inc.a.hacim" title="Hacim">Hacim</button>
+              <button type="button" id="t-elev" aria-pressed="false" data-i18n="tool.elev" data-i18n-title="inc.a.rakim" title="Kot">Kot</button>
+              <button type="button" id="t-clear" data-i18n="tool.clear" data-i18n-title="inc.a.temizle" title="Temizle">Temizle</button>
+            </div>
+          </section>
+          <section class="inc-grup" aria-labelledby="g-secim"><h3 id="g-secim" class="vh" data-i18n="inc.secim">Seçim</h3>
+            <p class="inc-yon" id="inc-yonerge" role="status"></p>
+            <div class="inc-dz eylem" id="inc-eylem" hidden>
+              <button type="button" id="o-geri" data-i18n="inc.o.geri" data-i18n-title="inc.o.geri.t" title="Geri al">Geri al</button>
+              <button type="button" id="o-ileri" data-i18n="inc.o.ileri" data-i18n-title="inc.o.ileri.t" title="Yinele">Yinele</button>
+              <button type="button" id="o-orta" data-i18n="inc.o.orta" data-i18n-title="inc.o.orta.t" title="Ortaya koy">Ortaya koy</button>
+              <button type="button" id="o-duzelt" aria-pressed="false" data-i18n="inc.o.duzelt" data-i18n-title="inc.o.duzelt.t" title="Düzelt">Düzelt</button>
+              <button type="button" id="o-odak" data-i18n="inc.o.odak" data-i18n-title="inc.o.odak.t" title="Odaklan">Odaklan</button>
+              <button type="button" id="o-bitir" aria-pressed="false" data-i18n="inc.o.bitir" data-i18n-title="inc.o.bitir.t" title="Bitir">Bitir</button>
+            </div>
+            <div id="inc-ref" hidden>
+              <label class="inc-alan"><span data-i18n="inc.ref">Referans yüzeyi</span>
+                <select id="o-ref">
+                  <option value="enalcak" data-i18n="inc.ref.enalcak">En düşük sınır noktası</option>
+                  <option value="sabit" data-i18n="inc.ref.sabit">Sabit kot</option>
+                  <option value="sinir" data-i18n="inc.ref.sinir">Sınıra uydurulan düzlem</option>
+                  <option value="duzlem" data-i18n="inc.ref.duzlem">Üç noktadan düzlem</option>
+                </select></label>
+              <label class="inc-alan" id="o-kotalan" hidden><span data-i18n="inc.ref.kot">Referans kotu (m)</span><input type="number" id="o-kot" step="0.1" inputmode="decimal"></label>
+              <button type="button" class="inc-kucuk" id="o-refsec" aria-pressed="false" hidden data-i18n="inc.ref.sec">Üç referans noktası seç</button>
+              <label class="inc-onay"><input type="checkbox" id="o-refgor" checked><span data-i18n="inc.ref.goster">Referans yüzeyini göster</span></label>
+            </div>
+          </section>
+        </div>
+        <!-- KATMANLAR: aynı yere ait ürünler -->
+        <div class="inc-p" data-p="katman" hidden>
+          <section class="inc-grup" aria-labelledby="g-izo"><h3 id="g-izo" data-i18n="inc.i">İzohipsler</h3>
+            <div class="inc-dz">
+              <button type="button" id="i-ac" aria-pressed="false" aria-controls="inc-izo" data-i18n-title="inc.i.ac.t" title="İzohipsler">Göster</button>
+              <button type="button" id="i-harita" aria-pressed="false" data-i18n="inc.h.ad" data-i18n-title="inc.h.t" title="2B harita">2B harita</button>
+            </div>
+            <div id="inc-izo" hidden>
+              <div id="inc-izog" hidden>
+                <div class="inc-kot"><button type="button" id="i-eksi" data-i18n-aria="inc.i.alt" data-i18n-title="inc.i.alt" aria-label="Alttaki eğri">−</button><label><span class="vh" data-i18n="inc.i.kot">Kot seç</span><input type="number" id="i-kot" inputmode="decimal"><i>m</i></label><button type="button" id="i-arti" data-i18n-aria="inc.i.ust" data-i18n-title="inc.i.ust" aria-label="Üstteki eğri">+</button></div>
+                <input type="range" id="i-surgu" aria-label="Kot seç" data-i18n-aria="inc.i.kot">
+                <div class="inc-dz uclu" id="i-gor" role="group" aria-label="Görünen eğriler" data-i18n-aria="inc.i.gor">
+                  <button type="button" data-gor="secili" aria-pressed="false" data-i18n="inc.i.gsecili">Yalnız seçili</button>
+                  <button type="button" data-gor="ana" aria-pressed="false" data-i18n="inc.i.gana">Ana eğriler</button>
+                  <button type="button" data-gor="tum" aria-pressed="true" data-i18n="inc.i.gtum">Tüm eğriler</button>
+                </div>
+              </div>
+              <p class="inc-not bilgi" id="i-bilgi"></p>
+              <div class="inc-gecis" role="group" aria-label="Eğri parçası" data-i18n-aria="inc.i.parca"><button type="button" id="i-pg" aria-label="Önceki parça" data-i18n-aria="inc.i.pg" data-i18n-title="inc.i.pg">‹</button><span><span data-i18n="inc.i.parca">Eğri parçası</span> <b id="i-parca">0</b></span><button type="button" id="i-pi" aria-label="Sonraki parça" data-i18n-aria="inc.i.pi" data-i18n-title="inc.i.pi">›</button></div>
+              <div class="inc-dz">
+                <button type="button" id="i-kesit" data-i18n="inc.i.kesit" data-i18n-title="inc.i.kesit.t" title="Kesit çiz">Kesit çiz</button>
+                <button type="button" id="i-tur" aria-pressed="false" data-i18n-title="inc.i.gez.t" title="Eğriyi gezdir">Eğriyi gezdir</button>
+              </div>
+              <details class="inc-det"><summary data-i18n="inc.i.kusak">İki kot arası</summary>
+                <div class="inc-iki"><label class="inc-alan"><span data-i18n="inc.i.kalt">Alt kot (m)</span><input type="number" id="i-alt" inputmode="decimal"></label><label class="inc-alan"><span data-i18n="inc.i.kust">Üst kot (m)</span><input type="number" id="i-ust" inputmode="decimal"></label></div>
+                <button type="button" class="inc-kucuk" id="i-kusak" aria-pressed="false">Kuşağı göster</button>
+                <div id="i-kusakb"></div>
+              </details>
+              <details class="inc-det"><summary data-i18n="inc.i.ayar">Görünüm ayarları</summary>
+                <label class="inc-onay"><input type="checkbox" id="i-etiket" checked><span data-i18n="inc.i.etiket">Kot etiketleri</span></label>
+                <label class="inc-alan"><span data-i18n="inc.i.saydam">Saydamlık</span><input type="range" id="i-saydam" min="0" max="85" value="0"></label>
+                <label class="inc-alan"><span data-i18n="inc.z.golge">Haritada gölge</span><select id="z-golge"><option value="1" data-i18n="inc.z.tek">Tek yönlü (kuzeybatı, 45°)</option><option value="2" data-i18n="inc.z.cok">Çok yönlü (dört yön)</option><option value="0" data-i18n="inc.z.yok">Gölgesiz</option></select></label>
+                <label class="inc-onay"><input type="checkbox" id="z-renk"><span data-i18n="inc.z.renk">Haritada yükselti rengi</span></label>
+                <div class="inc-dz"><button type="button" id="i-sifir" data-i18n="inc.i.sifir">Eğrileri sıfırla</button><button type="button" id="z-sifir" data-i18n="inc.z.sifir">Haritayı sıfırla</button></div>
+              </details>
+              <p class="inc-not" id="i-aralik"></p>
+              <p class="inc-not soru"><b data-i18n="inc.i.soru">Bu yükseklikte hangi sırtlar birbirinden ayrılıyor?</b> <span data-i18n="inc.i.yanit">Kotu yükseltin: tek halka iki halkaya bölündüğünde aradaki boyun o kotun altında kalmıştır. Veri sınırında kesilen eğri de ayrı parça sayılır.</span></p>
+            </div>
+          </section>
+          <section class="inc-grup" aria-labelledby="g-saha"><h3 id="g-saha" data-i18n="inc.l">Bu sahada incele</h3>
+            <ul class="inc-urun" id="inc-saha"></ul>
+          </section>
+          <!-- Öteki sekmelerdeki ürünler: tek sıra bağlantı. 3B'yi boyayan katmanlar yukarıdaki listededir; buradakiler sekme değiştirir (ok). -->
+          <section class="inc-grup" aria-labelledby="g-urun"><h3 id="g-urun" class="vh" data-i18n="inc.urun">Başka görünümde aç</h3>
+            <details class="inc-det"><summary data-i18n="inc.urun">Başka görünümde aç</summary>
+            <div class="inc-2b" id="inc-urunler">
+              <button type="button" data-ac="ortho" data-i18n="tab.ortho" data-i18n-title="inc.urun.orto" title="Ölçekli hava görüntüsü">Ortofoto</button>
+              <button type="button" data-ac="dem2d:dem" data-i18n="dem.relief" data-i18n-title="inc.urun.dem" title="Yükselti rengi ve gölgeli kabartma">Renkli DEM</button>
+              <button type="button" data-ac="dem2d:slope" data-i18n="dem.slope" data-i18n-title="inc.urun.egim" title="Derece sınıfları">Eğim</button>
+              <button type="button" data-ac="dem2d:aspect" data-i18n="dem.aspect" data-i18n-title="inc.urun.baki" title="Yamacın baktığı yön">Bakı</button>
+              <button type="button" data-ac="dem2d:contour" data-i18n="dem.contour" data-i18n-title="inc.urun.izo" title="DEM üstünde durağan eğriler">İzohipsler</button>
+              <button type="button" data-ac="compare" data-i18n="tab.compare" data-i18n-title="inc.urun.kars" title="Ortofoto ile harita katmanı">Karşılaştır</button>
+              <button type="button" data-ac="splat" data-i18n="tab.splat" data-i18n-title="inc.urun.splat" title="Görsel sahne; ölçüm için kullanılmaz">Foto-gerçekçi</button>
+            </div></details>
+          </section>
+        </div>
+        <!-- YÖNTEM: künye ve ölçüme esas yüzey -->
+        <div class="inc-p" data-p="yontem" hidden>
+          <div id="kunye" role="region" aria-labelledby="kunye-h">
+            <h2 id="kunye-h"><span data-i18n="v2.n.konarli">Konarlı Şelalesi</span> <small data-i18n="v2.y.konarli">Tercan · Erzincan</small></h2>
+            <p class="edu-blurb"><b data-i18n="info.whatis">Bu nedir?</b> <span class="l-tr">Konarlı Şelalesi, Munzur Dağları’nın karstik kireçtaşlarından beslenen kaynak sularının, akarsu yatağındaki dirençli bir kaya eşiğini (knickpoint) aşarak yaklaşık 30 m yükseklikten Konarlı Deresi’ne döküldüğü bir kaynak şelalesidir. Şelale basamağı, dirençli ve kolay aşınan katmanların farklı hızda aşınmasıyla (diferansiyel erozyon) belirginleşir; eşik zamanla geriye aşınımla (headward erosion) yukarı çekilir. (Yerel litoloji saha verisiyle teyit edilmelidir.)</span><span class="l-en">Konarlı Waterfall is a spring waterfall where spring water fed by the karstic limestones of the Munzur Mountains passes over a resistant rock step (knickpoint) in the stream bed and drops about 30 m into Konarlı Stream. The step is accentuated by the differential erosion of resistant and easily eroded layers; over time the knickpoint migrates upstream through headward erosion. (The local lithology should be confirmed with field data.)</span></p>
+            <section class="inc-grup" aria-labelledby="g-kayit"><h3 id="g-kayit" data-i18n="inc.kayit">Ölçüme esas yüzey</h3><div id="inc-kayit"></div></section>
+            <section class="inc-grup" aria-labelledby="g-morfo"><h3 id="g-morfo" data-i18n="inc.m">Morfometri özeti</h3><div id="inc-morfo"></div></section>
+            <section class="inc-grup inc-metin" aria-labelledby="g-nasil"><h3 id="g-nasil" data-i18n="inc.hesap">Hesaplar nasıl yapılır</h3>
+              <p data-i18n="inc.hesap.1">Nokta, ekranda görünen yüzeyden seçilir; kotu analiz yüzeyinden okunur.</p>
+              <p data-i18n="inc.hesap.2">Alan ve hacimde yüzey, çizilen sınırda gerçekten kesilir.</p>
+              <p data-i18n="inc.hesap.3">Veri olmayan yer sıfır sayılmaz.</p>
+            </section>
+            <section class="inc-grup" aria-labelledby="g-yont"><h3 id="g-yont" data-i18n="inc.y">Araç ve katman yöntemleri</h3><div id="inc-yontemler"></div></section>
+            <section class="inc-grup" aria-labelledby="g-kunye"><h3 id="g-kunye" data-i18n="info.title">Künye</h3>
+              <div class="row"><span data-i18n="info.location">Konum</span><span><span class="l-tr">39,5405°K, 40,4746°D</span><span class="l-en">39.5405°N, 40.4746°E</span></span></div>
+              <div class="row"><span data-i18n="info.crs">Koordinat sistemi</span><span>UTM 37N · EPSG:32637</span></div>
+              <div class="row"><span data-i18n="info.area">Kapsanan alan</span><span>≈ 1457 × 1459 m</span></div>
+              <div class="row"><span data-i18n="info.elevrange">Yükselti aralığı</span><span>1978 – 2257 m</span></div>
+              <div class="row"><span data-i18n="info.relief">Rölyef (fark)</span><span>≈ 279 m</span></div>
+              <div class="row uzun"><span data-i18n="info.vref">Düşey referans</span><span><span class="l-tr">Deniz seviyesi (EGM2008); Copernicus GLO-30'a göre düzeltildi. Düzeltme sonrası referans farklarının NMAD değeri 1,31 m.</span><span class="l-en">Mean sea level (EGM2008); corrected to Copernicus GLO-30. NMAD of the differences from the reference after correction: 1.31 m.</span></span></div>
+              <div class="row"><span data-i18n="info.gsd">Çözünürlük (GSD)</span><span><span class="l-tr">≈ 10,7 cm/piksel</span><span class="l-en">≈ 10.7 cm/px</span></span></div>
+              <div class="row"><span data-i18n="info.camera">Kamera</span><span>DJI FC3582</span></div>
+              <div class="row"><span data-i18n="info.modeltype">Model türü</span><span data-i18n="info.modeltype.v">Dokulu 3B mesh</span></div>
+              <div class="row"><span data-i18n="info.tris">Üçgen sayısı</span><span id="k-tris">—</span></div>
+              <div class="row"><span data-i18n="info.source">Kaynak</span><span>Agisoft Metashape</span></div>
+              <div class="row"><span data-i18n="info.date">Çekim tarihi</span><span><span class="l-tr">9 Haziran 2026</span><span class="l-en">9 June 2026</span></span></div>
+              <div class="row"><span data-i18n="info.photos">Fotoğraf sayısı</span><span><span class="l-tr">3169 (DJI dronu)</span><span class="l-en">3169 (DJI drone)</span></span></div>
+              <div class="row uzun"><span data-i18n="info.license">Lisans</span><span><span class="l-tr">Tüm hakları saklıdır — yalnız görüntüleme ve ölçüm</span><span class="l-en">All rights reserved — viewing and measurement only</span></span></div>
+              <p class="note"><span class="l-tr">Veri: DJI hava aracı ile fotogrametrik çekim (3169 görüntü).</span><span class="l-en">Data: photogrammetric survey with a DJI UAV (3169 images).</span></p>
+            </section>
+            
+            <section class="inc-grup" aria-labelledby="g-bag"><h3 id="g-bag" data-i18n="inc.bag">Yayın ve veri</h3><ul class="inc-bag"><li><a href="/yayinlar.html?saha=konarli"><span class="l-tr">Bu sahayla ilgili yayın kaydı: çalıştay bildirisi (yayımlanmadı)</span><span class="l-en">Publication record for this site: workshop paper (unpublished)</span></a></li></ul></section>
+            <section class="inc-grup" aria-labelledby="g-atif"><h3 id="g-atif" data-i18n="inc.atif">Modele atıf</h3>
+              <div class="inc-dz">
+                <button id="cite-bib" type="button" data-i18n="cite.bib">BibTeX kopyala</button>
+                <button id="cite-ris" type="button" data-i18n="cite.ris">RIS kopyala</button>
+              </div>
+            </section>
           </div>
         </div>
       </div>
     </div>
-    <div id="measure-readout"></div>
-    <div id="profile-panel" role="region" aria-labelledby="profile-h">
-      <h5><span id="profile-h" data-i18n="profile.title">Yükseklik Profili</span><button type="button" class="pclose" id="t-profile-close" data-i18n-title="common.close.t" data-i18n-aria="common.close.t" title="Kapat" aria-label="Kapat">×</button></h5>
-      <canvas id="profile-canvas" width="740" height="300"></canvas>
-      <div class="psum" id="profile-sum"></div>
-    </div>
-    <div id="sun-panel" role="region" aria-labelledby="sun-h">
-      <h5><span id="sun-h" data-i18n="sun.title">Güneş / Gölge</span><button type="button" class="pclose" id="t-sun-close" data-i18n-title="common.close.t" data-i18n-aria="common.close.t" title="Kapat" aria-label="Kapat">×</button></h5>
-      <div class="sun-row"><label for="sun-date" data-i18n="sun.date">Tarih</label><input type="date" id="sun-date"></div>
-      <div class="sun-row"><label for="sun-time" data-i18n="sun.time">Saat</label><input type="range" id="sun-time" min="240" max="1320" step="5" value="780"><b id="sun-time-val">13:00</b></div>
-      <div class="sun-info" id="sun-info">—</div>
-      <div class="sun-note" data-i18n="sun.note">Gölgeler, modelin konumundan (enlem/boylam) ve seçilen tarih-saatten hesaplanan gerçek güneş açısıyla çizilir.</div>
-    </div>
-    <div id="kunye" role="region" aria-labelledby="kunye-h">
-      <button type="button" id="kunye-close" data-i18n-title="common.close.t" data-i18n-aria="common.close.t" title="Kapat" aria-label="Kapat">×</button>
-      <h4 id="kunye-h"><span data-i18n="ak.mn.konarli">Konarlı Şelalesi-Tercan (Erzincan)</span> — <span data-i18n="info.title">Künye</span></h4>
-      <div class="edu-blurb"><b data-i18n="info.whatis">Bu nedir?</b> <span class="l-tr">Konarlı Şelalesi, Munzur Dağları’nın karstik kireçtaşlarından beslenen kaynak sularının, akarsu yatağındaki dirençli bir kaya eşiğini (knickpoint) aşarak yaklaşık 30 m yükseklikten Konarlı Deresi’ne döküldüğü bir kaynak şelalesidir. Şelale basamağı, dirençli ve kolay aşınan katmanların farklı hızda aşınmasıyla (diferansiyel erozyon) belirginleşir; eşik zamanla geriye aşınımla (headward erosion) yukarı çekilir. (Yerel litoloji saha verisiyle teyit edilmelidir.)</span><span class="l-en">Konarlı Waterfall is a spring waterfall where spring water fed by the karstic limestones of the Munzur Mountains passes over a resistant rock step (knickpoint) in the stream bed and drops about 30 m into Konarlı Stream. The step is accentuated by the differential erosion of resistant and easily eroded layers; over time the knickpoint migrates upstream through headward erosion. (The local lithology should be confirmed with field data.)</span></div>
-      <div class="row"><span data-i18n="info.location">Konum</span><span><span class="l-tr">39,5405°K, 40,4746°D</span><span class="l-en">39.5405°N, 40.4746°E</span></span></div>
-      <div class="row"><span data-i18n="info.crs">Koordinat sistemi</span><span>UTM 37N · EPSG:32637</span></div>
-      <div class="row"><span data-i18n="info.area">Kapsanan alan</span><span>≈ 1457 × 1459 m</span></div>
-      <div class="row"><span data-i18n="info.elevrange">Yükseklik aralığı</span><span>1975 – 2261 m</span></div>
-      <div class="row"><span data-i18n="info.vref">Düşey referans</span><span><span class="l-tr">Deniz seviyesi (EGM2008) · Copernicus GLO-30'a göre düzeltildi (±2,0 m)</span><span class="l-en">Mean sea level (EGM2008) · corrected to Copernicus GLO-30 (±2.0 m)</span></span></div>
-      <div class="row"><span data-i18n="info.relief">Rölyef (fark)</span><span>≈ 286 m</span></div>
-      <div class="row"><span data-i18n="info.gsd">Çözünürlük (GSD)</span><span><span class="l-tr">≈ 10,7 cm/piksel</span><span class="l-en">≈ 10.7 cm/px</span></span></div>
-      <div class="row"><span data-i18n="info.camera">Kamera</span><span>DJI FC3582</span></div>
-      <div class="row"><span data-i18n="info.modeltype">Model türü</span><span data-i18n="info.modeltype.v">Dokulu 3B mesh</span></div>
-      <div class="row"><span data-i18n="info.tris">Üçgen sayısı</span><span id="k-tris">—</span></div>
-      <div class="row"><span data-i18n="info.source">Kaynak</span><span>Agisoft Metashape</span></div>
-      <div class="row"><span data-i18n="info.date">Çekim tarihi</span><span><span class="l-tr">9 Haziran 2026</span><span class="l-en">9 June 2026</span></span></div>
-      <div class="row"><span data-i18n="info.photos">Fotoğraf sayısı</span><span><span class="l-tr">3169 (DJI dronu)</span><span class="l-en">3169 (DJI drone)</span></span></div>
-      <div class="row"><span data-i18n="info.license">Lisans</span><span><span class="l-tr">Tüm hakları saklıdır — yalnız görüntüleme ve ölçüm</span><span class="l-en">All rights reserved — viewing and measurement only</span></span></div>
-      <div class="note"><span class="l-tr">Veri: DJI hava aracı ile fotogrametrik çekim (3169 görüntü).</span><span class="l-en">Data: photogrammetric survey with a DJI UAV (3169 images).</span></div>
-      
-      <div class="cite">
-        <button id="cite-bib" type="button" data-i18n="cite.bib">BibTeX kopyala</button>
-        <button id="cite-ris" type="button" data-i18n="cite.ris">RIS kopyala</button>
+    <section id="inc-harita" aria-label="2B harita" data-i18n-aria="inc.h.ad" hidden>
+      <canvas id="inc-h3" tabindex="0" role="application" aria-label="2B harita" data-i18n-aria="inc.h.tuval"></canvas>
+      <canvas id="inc-h2" aria-hidden="true"></canvas>
+      <div id="h-kotsat" role="group" aria-label="Kot seç" data-i18n-aria="inc.i.kot" hidden><button type="button" id="h-eksik" aria-label="Alttaki eğri" data-i18n-aria="inc.i.alt" data-i18n-title="inc.i.alt">−</button><b id="h-kot"></b><button type="button" id="h-artik" aria-label="Üstteki eğri" data-i18n-aria="inc.i.ust" data-i18n-title="inc.i.ust">+</button></div>
+      <div id="h-dgm" role="group" aria-label="Harita görünümü" data-i18n-aria="inc.h.gor">
+        <button type="button" id="h-arti" aria-label="Yakınlaş" data-i18n-aria="inc.arti" data-i18n-title="inc.arti"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg></button>
+        <button type="button" id="h-eksi" aria-label="Uzaklaş" data-i18n-aria="inc.eksi" data-i18n-title="inc.eksi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11"/></svg></button>
+        <button type="button" id="h-tum" aria-label="Bütün saha" data-i18n-aria="inc.h.tum" data-i18n-title="inc.h.tum"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5V2h3.5M10.5 2H14v3.5M14 10.5V14h-3.5M5.5 14H2v-3.5"/></svg></button>
+        <button type="button" id="h-kapat" aria-label="Haritayı kapat" data-i18n-aria="inc.h.kapat" data-i18n-title="inc.h.kapat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
       </div>
+    </section>
+    <section id="inc-sonuc" aria-label="Ölçüm sonucu" data-i18n-aria="inc.sonuc" hidden></section>
+    <div id="inc-kume" role="group" aria-label="Kamera" data-i18n-aria="inc.kamera">
+      <button type="button" id="k-harita" aria-pressed="false" aria-label="2B harita" data-i18n-aria="inc.h.t" data-i18n-title="inc.h.t"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4l4-1.5L10 4l4-1.5V12l-4 1.5L6 12l-4 1.5zM6 2.5V12M10 4v9.5"/></svg></button>
+      <button type="button" id="k-tam" aria-pressed="false" aria-label="Tam ekran" data-i18n-aria="inc.tam" data-i18n-title="inc.tam"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+      <button type="button" id="k-bas" aria-label="Başlangıç görünümü" data-i18n-aria="inc.bas" data-i18n-title="inc.bas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5L8 2.5l6 5M4 6v7.5h8V6"/></svg></button>
+      <button type="button" id="k-ust" aria-label="Üstten bak"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l6 3.2L8 8.4 2 5.2zM2 8l6 3.2L14 8M2 10.8L8 14l6-3.2"/></svg></button>
+      <button type="button" id="k-arti" aria-label="Yakınlaş" data-i18n-aria="inc.arti" data-i18n-title="inc.arti"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg></button>
+      <button type="button" id="k-eksi" aria-label="Uzaklaş" data-i18n-aria="inc.eksi" data-i18n-title="inc.eksi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11"/></svg></button>
+      <button type="button" id="k-sol" aria-label="Sola döndür" data-i18n-aria="inc.sol" data-i18n-title="inc.sol"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 2-4M5.5 1.5V4.5H2.5"/></svg></button>
+      <button type="button" id="k-sag" aria-label="Sağa döndür" data-i18n-aria="inc.sag" data-i18n-title="inc.sag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-2-4M10.5 1.5v3h3"/></svg></button>
     </div>
   </div>
 
@@ -331,50 +406,32 @@
   <!-- DEM 2B -->
   <div class="view" id="view-dem2d" role="tabpanel" aria-labelledby="tab-dem2d">
     <div class="osd" id="osd-dem"></div>
-    <div id="dem-layers" role="group" aria-label="Harita katmanı" data-i18n-aria="grp.demlayers">
+    <div id="dem-ust"><div id="dem-layers" role="group" aria-label="Harita katmanı" data-i18n-aria="grp.demlayers">
       <button type="button" class="dl active" aria-pressed="true" data-img="dem_relief.jpg" data-leg="dem" data-i18n="dem.relief">Renkli DEM</button>
       <button type="button" class="dl" aria-pressed="false" data-img="slope.jpg" data-leg="slope" data-i18n="dem.slope">Eğim</button>
       <button type="button" class="dl" aria-pressed="false" data-img="aspect.jpg" data-leg="aspect" data-i18n="dem.aspect">Bakı</button>
-      <button type="button" class="dl dl-toggle" id="dem-contour" aria-pressed="false" data-i18n="dem.contourtgl" data-vt-title="dem.contourtgl.t" title="Eşyükselti eğrilerini aç/kapa">Eşyükselti</button>
+      <button type="button" class="dl dl-toggle" id="dem-contour" aria-pressed="false" data-i18n="dem.contourtgl" data-vt-title="dem.contourtgl.t" title="İzohipsleri aç/kapa">İzohipsler</button>
     </div>
+    <div id="dem-oku" class="inc-okut" role="status"></div></div>
     <div id="dem-legend" class="maplegend">
       <div class="leg" data-leg="dem">
-        <div class="lt" data-i18n="leg.elev">Yükseklik (m)</div>
-        <div class="lbar"><div class="lg lg-dem"></div><div class="ll"><span>2261</span><span>2118</span><span>1975</span></div></div>
+        <div class="lt" data-i18n="leg.elev">Yükselti (m)</div>
+        <div class="lbar"><div class="lg lg-dem"></div><div class="ll"><span>2257</span><span>2118</span><span>1978</span></div></div>
       </div>
       <div class="leg" data-leg="contour" style="display:none">
-        <div class="lt" data-i18n="leg.contour">Eşyükselti</div>
+        <div class="lt" data-i18n="leg.contour">İzohipsler</div>
         <div class="slopecls">
-          <div><i style="background:#120a02"></i><span data-i18n="leg.contour.major">Ana çizgi</span>&nbsp;(50 m)</div>
-          <div><i style="background:#241a0a"></i><span data-i18n="leg.contour.minor">Ara çizgi</span>&nbsp;(10 m)</div>
+          <div><i style="background:#120a02"></i><span data-i18n="leg.contour.major">Ana eğri</span>&nbsp;(50 m)</div>
+          <div><i style="background:#241a0a"></i><span data-i18n="leg.contour.minor">Ara eğri</span>&nbsp;(10 m)</div>
         </div>
       </div>
       <div class="leg" data-leg="slope" style="display:none">
-        <div class="lt" data-i18n="leg.slope">Eğim (°)</div>
-        <div class="slopecls">
-          <div><i style="background:rgb(130,30,70)"></i>60–90</div>
-          <div><i style="background:rgb(190,45,40)"></i>45–60</div>
-          <div><i style="background:rgb(220,90,40)"></i>30–45</div>
-          <div><i style="background:rgb(235,140,50)"></i>20–30</div>
-          <div><i style="background:rgb(230,180,60)"></i>12–20</div>
-          <div><i style="background:rgb(200,200,80)"></i>6–12</div>
-          <div><i style="background:rgb(150,190,80)"></i>2–6</div>
-          <div><i style="background:rgb(90,160,75)"></i>0–2</div>
-        </div>
+        <div class="lt" data-i18n="dem.slope">Eğim</div>
+        <div class="slopecls sec" data-sinif="egim"></div>
       </div>
       <div class="leg" data-leg="aspect" style="display:none">
         <div class="lt" data-i18n="leg.aspect">Bakı (yön)</div>
-        <div class="slopecls">
-          <div><i style="background:rgb(242,85,85)"></i><span data-i18n="dir.N">K — Kuzey</span></div>
-          <div><i style="background:rgb(242,203,85)"></i><span data-i18n="dir.NE">KD — Kuzeydoğu</span></div>
-          <div><i style="background:rgb(164,242,85)"></i><span data-i18n="dir.E">D — Doğu</span></div>
-          <div><i style="background:rgb(85,242,124)"></i><span data-i18n="dir.SE">GD — Güneydoğu</span></div>
-          <div><i style="background:rgb(85,242,242)"></i><span data-i18n="dir.S">G — Güney</span></div>
-          <div><i style="background:rgb(85,124,242)"></i><span data-i18n="dir.SW">GB — Güneybatı</span></div>
-          <div><i style="background:rgb(164,85,242)"></i><span data-i18n="dir.W">B — Batı</span></div>
-          <div><i style="background:rgb(242,85,203)"></i><span data-i18n="dir.NW">KB — Kuzeybatı</span></div>
-          <div><i style="background:rgb(120,120,125)"></i><span data-i18n="dir.flat">Düz alan</span></div>
-        </div>
+        <div class="slopecls sec" data-sinif="baki"></div>
       </div>
     </div>
   </div>
@@ -384,67 +441,58 @@
     <div id="cmp-wrap">
       <img id="cmp-base" alt="Ortofoto" data-vt-alt="cmp.alt.ortho">
       <div id="cmp-top"><img id="cmp-top-img" alt="DEM katmanı" data-vt-alt="cmp.alt.dem"></div>
+      <div id="cmp-im" aria-hidden="true" hidden></div>
+      <div id="cmp-olcek" aria-hidden="true"><span></span><i></i></div>
       <div id="cmp-divider" aria-hidden="true"><div id="cmp-handle">↔</div></div>
       <input type="range" id="cmp-range" class="vh" min="0" max="100" step="1" value="50" aria-label="Bölücü konumu" data-i18n-aria="cmp.range" />
-      <div class="cmp-lbl cmp-lbl-l" data-i18n="cmp.ortho">Ortofoto</div>
-      <div class="cmp-lbl cmp-lbl-r"><span id="cmp-lbl-r" data-i18n="dem.relief">Renkli DEM</span></div>
+      <div class="cmp-lbl cmp-lbl-l"><b id="cmp-lbl-l" data-i18n="cmp.ortho">Ortofoto</b><small><span data-i18n="inc.d2.cekim">Çekim</span> <span class="l-tr">9 Haziran 2026</span><span class="l-en">9 June 2026</span> · Metashape</small></div>
+      <div class="cmp-lbl cmp-lbl-r"><b id="cmp-lbl-r" data-i18n="dem.relief">Renkli DEM</b><small><span data-i18n="inc.d2.cekim">Çekim</span> <span class="l-tr">9 Haziran 2026</span><span class="l-en">9 June 2026</span> · Metashape</small></div>
+    </div>
+    <div id="cmp-alt">
+      <div id="cmp-ust"><div id="cmp-oku" class="inc-okut" role="status"></div>
+      <div id="cmp-legend" class="maplegend">
+        <div class="leg" data-leg="dem">
+          <div class="lt" data-i18n="leg.elev">Yükselti (m)</div>
+          <div class="lbar"><div class="lg lg-dem"></div><div class="ll"><span>2257</span><span>2118</span><span>1978</span></div></div>
+        </div>
+        <div class="leg" data-leg="slope" style="display:none">
+          <div class="lt" data-i18n="dem.slope">Eğim</div>
+          <div class="slopecls sec" data-sinif="egim"></div>
+        </div>
+        <div class="leg" data-leg="aspect" style="display:none">
+          <div class="lt" data-i18n="leg.aspect">Bakı (yön)</div>
+          <div class="slopecls sec" data-sinif="baki"></div>
+        </div>
+        <div class="leg" data-leg="contour" style="display:none">
+          <div class="lt" data-i18n="leg.contour">İzohipsler</div>
+          <div class="slopecls">
+            <div><i style="background:#120a02"></i><span data-i18n="leg.contour.major">Ana eğri</span>&nbsp;(50 m)</div>
+            <div><i style="background:#241a0a"></i><span data-i18n="leg.contour.minor">Ara eğri</span>&nbsp;(10 m)</div>
+          </div>
+        </div>
+      </div></div>
       <div id="cmp-pick" role="group" aria-label="Sağdaki katman" data-i18n-aria="grp.cmplayers">
         <button type="button" class="cdl active" aria-pressed="true" data-img="dem_relief.jpg" data-key="dem.relief" data-i18n="dem.relief">Renkli DEM</button>
         <button type="button" class="cdl" aria-pressed="false" data-img="slope.jpg" data-key="dem.slope" data-i18n="dem.slope">Eğim</button>
         <button type="button" class="cdl" aria-pressed="false" data-img="aspect.jpg" data-key="dem.aspect" data-i18n="dem.aspect">Bakı</button>
-        <button type="button" class="cdl" aria-pressed="false" data-img="contour.jpg" data-key="dem.contour" data-i18n="dem.contour">Eşyükselti</button>
+        <button type="button" class="cdl" aria-pressed="false" data-img="contour.jpg" data-key="dem.contour" data-i18n="dem.contour">İzohipsler</button>
       </div>
-      <div id="cmp-hint" data-i18n="cmp.hint">Bölücüyü sürükle: solda ortofoto, sağda seçilen DEM katmanı</div>
-      <div id="cmp-legend" class="maplegend">
-        <div class="leg" data-leg="dem">
-          <div class="lt" data-i18n="leg.elev">Yükseklik (m)</div>
-          <div class="lbar"><div class="lg lg-dem"></div><div class="ll"><span>2261</span><span>2118</span><span>1975</span></div></div>
-        </div>
-        <div class="leg" data-leg="slope" style="display:none">
-          <div class="lt" data-i18n="leg.slope">Eğim (°)</div>
-          <div class="slopecls">
-            <div><i style="background:rgb(130,30,70)"></i>60–90</div>
-            <div><i style="background:rgb(190,45,40)"></i>45–60</div>
-            <div><i style="background:rgb(220,90,40)"></i>30–45</div>
-            <div><i style="background:rgb(235,140,50)"></i>20–30</div>
-            <div><i style="background:rgb(230,180,60)"></i>12–20</div>
-            <div><i style="background:rgb(200,200,80)"></i>6–12</div>
-            <div><i style="background:rgb(150,190,80)"></i>2–6</div>
-            <div><i style="background:rgb(90,160,75)"></i>0–2</div>
-          </div>
-        </div>
-        <div class="leg" data-leg="aspect" style="display:none">
-          <div class="lt" data-i18n="leg.aspect">Bakı (yön)</div>
-          <div class="slopecls">
-            <div><i style="background:rgb(242,85,85)"></i><span data-i18n="dir.N">K — Kuzey</span></div>
-            <div><i style="background:rgb(242,203,85)"></i><span data-i18n="dir.NE">KD — Kuzeydoğu</span></div>
-            <div><i style="background:rgb(164,242,85)"></i><span data-i18n="dir.E">D — Doğu</span></div>
-            <div><i style="background:rgb(85,242,124)"></i><span data-i18n="dir.SE">GD — Güneydoğu</span></div>
-            <div><i style="background:rgb(85,242,242)"></i><span data-i18n="dir.S">G — Güney</span></div>
-            <div><i style="background:rgb(85,124,242)"></i><span data-i18n="dir.SW">GB — Güneybatı</span></div>
-            <div><i style="background:rgb(164,85,242)"></i><span data-i18n="dir.W">B — Batı</span></div>
-            <div><i style="background:rgb(242,85,203)"></i><span data-i18n="dir.NW">KB — Kuzeybatı</span></div>
-            <div><i style="background:rgb(120,120,125)"></i><span data-i18n="dir.flat">Düz alan</span></div>
-          </div>
-        </div>
-        <div class="leg" data-leg="contour" style="display:none">
-          <div class="lt" data-i18n="leg.contour">Eşyükselti</div>
-          <div class="slopecls">
-            <div><i style="background:#120a02"></i><span data-i18n="leg.contour.major">Ana çizgi</span>&nbsp;(50 m)</div>
-            <div><i style="background:#241a0a"></i><span data-i18n="leg.contour.minor">Ara çizgi</span>&nbsp;(10 m)</div>
-          </div>
-        </div>
+      <div id="cmp-arac">
+        <div id="cmp-konum" role="group" aria-label="Bölücü konumu" data-i18n-aria="cmp.range"><button type="button" data-p="0">0</button><button type="button" data-p="25">25</button><button type="button" data-p="50">50</button><button type="button" data-p="75">75</button><button type="button" data-p="100">100</button></div>
+        <button type="button" id="cmp-cevir" data-i18n="inc.d2.cevir" data-i18n-title="inc.d2.cevir.t" title="Sol ve sağ görünümü değiştir">Taraf değiştir</button>
+        <button type="button" id="cmp-sor" hidden aria-pressed="false" data-i18n="inc.d2.sor" data-i18n-title="inc.d2.sor.t" title="Tıklanan yerin kotu, eğimi ve bakısı">Nokta sorgula</button>
+        <button type="button" id="cmp-tum" data-i18n="inc.h.tum">Bütün saha</button>
+        <label><span data-i18n="inc.d2.saydam">Saydamlık</span><input type="range" id="cmp-op" min="0" max="90" step="5" value="0"></label>
       </div>
-    </div>
+      <p id="cmp-not" data-i18n="inc.d2.hizasiz">Bu sahada ortofoto ile sayısal yüzeyin kapsamı farklı; aynı noktayı iki katmanda sorgulama kapalı.</p>
+      </div>
   </div>
-
-  <div id="warn" data-i18n="warn.perf">"Yüksek" ve "En Yüksek" güçlü bir bilgisayar ister. Model açılmazsa veya takılırsa daha düşük bir kalite seçin.</div>
 
   <!-- Yardım paneli: tüm araçların ne işe yaradığı + nasıl kullanılacağı -->
   <dialog id="help-panel" aria-labelledby="help-h">
     <div class="hp-card">
-      <h4><span id="help-h" data-i18n="help.title">Araçlar — Ne işe yarar, nasıl kullanılır</span><button type="button" class="pclose" id="t-help-close" data-i18n-title="common.close.t" data-i18n-aria="common.close.t" title="Kapat" aria-label="Kapat">×</button></h4>
-      <div class="hp-intro" data-i18n="help.intro">Her araç bir kez açılır/kapanır. Ölçüm araçları için modele tıklayarak nokta seç.</div>
+      <h2><span id="help-h" data-i18n="help.title">Araçlar: ne işe yarar, nasıl kullanılır</span><button type="button" class="pclose" id="t-help-close" data-i18n-title="common.close.t" data-i18n-aria="common.close.t" title="Kapat" aria-label="Kapat">×</button></h2>
+      <div class="hp-intro" data-i18n="help.intro">Ölçmek için Ölç bölümünden bir araç seçin, sonra modelde noktalara tıklayın.</div>
       <div id="hp-list"></div>
     </div>
   </dialog>
@@ -452,7 +500,7 @@
   <!-- Foto-gerçekçi (Gaussian Splatting) görünümü: splat.html iframe'de, sekme ilk açılınca yüklenir -->
   <div class="view" id="view-splat" role="tabpanel" aria-labelledby="tab-splat">
     <iframe id="splat-frame" title="Foto-gerçekçi görünüm (Gaussian Splatting)" data-vt-title="splat.title"
-      data-src="../splat.html?m=konarli&v=3204f3675c&up=0.011,-0.017,1.000&clook=0.060,0.015,-0.006&cpos=0.026,0.618,0.891&mindist=0.13&maxdist=2.38&minpol=0&maxpol=60&alpha=6&zmax=8&g=1609dc68f5"
+      data-src="../splat.html?m=konarli&v=3204f3675c&up=0.011,-0.017,1.000&clook=0.060,0.015,-0.006&cpos=0.026,0.618,0.891&mindist=0.13&maxdist=2.38&minpol=0&maxpol=60&alpha=6&zmax=8&g=2ce04da29a"
       style="width:100%; height:100%; border:0; display:block; background:#0C0E0D;"
       allow="fullscreen; xr-spatial-tracking" loading="lazy"></iframe>
   </div>
@@ -464,7 +512,7 @@
   { "imports": {
     "three": "/vendor/three@0.169.0/build/three.module.min.js",
     "three/addons/": "/vendor/three@0.169.0/examples/jsm/",
-    "three-mesh-bvh": "/vendor/three-mesh-bvh@0.8.3/build/index.module.js"
+    "/olcum.js": "/olcum.js?v=5ecb9e25b5"
   }}
   </script>
   <script type="module">
@@ -472,17 +520,12 @@
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-  import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
-  // BVH: isin-mesh kesisimini O(ucgen) -> O(log ucgen) yapar; olcum/profil araclarinin
-  // milyonlarca ucgenli modellerde donmasini engeller.
-  THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
-  THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
-  THREE.Mesh.prototype.raycast = acceleratedRaycast;
+  import { kur, paketDeposu, demAraclari } from '/inceleme.js?v=5ecb9e25b5';
 
   let activeRender = null;
   const Tt = (k, v) => (window.T ? window.T(k, v) : k);          // i18n.js sözlüğü (paylaşımlı anahtarlar)
   const isEN = () => !!(window.getLang && window.getLang() === 'en');
-  const LOC = () => (isEN() ? 'en-US' : 'tr-TR');                // sayı biçimi seçili dile göre
+  const LOC = () => (isEN() ? 'en-GB' : 'tr-TR');                // sayı biçimi seçili dile göre
   // Bu görüntüleyiciye özgü TR/EN metinler (i18n.js'te olmayanlar). Statik öğelerde: data-vt (metin),
   // data-vt-title, data-vt-ph (placeholder), data-vt-alt, data-vt-aria. Dinamik metinlerde: VT('anahtar', {..}).
   const VDICT = {
@@ -496,14 +539,14 @@
     'err.tamper': ['Geliştirici araçları açıldığı için modeller kapatıldı; araçları kapatıp sayfayı yenileyin.', 'Models were closed because developer tools were opened; close them and reload the page.'],
     'err.img': ['Görüntü yüklenemedi.', 'The image could not be loaded.'],
     'err.other': ['Beklenmeyen hata ({m}).', 'Unexpected error ({m}).'],
-    'st.decrypting': ['şifre çözülüyor… ({u})', 'decrypting… ({u})'],
-    'st.decfail': ['✗ "{u}" açılamadı: {r}', '✗ Could not open "{u}": {r}'],
+    'st.decrypting': ['Model açılıyor · {u} kalite', 'Opening model · {u} quality'],
+    'st.decfail': ['{u} kalite açılamadı. {r}', '{u} quality could not be opened. {r}'],
     'view.loading': ['{n} yükleniyor…', 'Loading {n}…'],
     'view.loadingpct': ['{n} yükleniyor… {p}', 'Loading {n}… {p}'],   // {p} = PG(): "%37 · 52,1 / 141,2 MB"
-    'view.fail': ['✗ {n} açılamadı: {r}', '✗ Could not open {n}: {r}'],
+    'view.fail': ['{n} açılamadı. {r}', '{n} could not be opened. {r}'],
     'view.retry': ['Tekrar dene', 'Try again'],
     'q.ultra.confirm': ['"En Yüksek" yaklaşık {mb} MB indirir ve çok bellek ister; mobil cihazlarda sekme kapanabilir. Devam edilsin mi?', '"Highest" downloads about {mb} MB and needs a lot of memory; on mobile devices the tab may crash. Continue?'],
-    'dem.contourtgl.t': ['Eşyükselti eğrilerini aç/kapa', 'Toggle contour lines'],
+    'dem.contourtgl.t': ['İzohipsleri açar ya da kapatır', 'Turns contours on or off'],
     'cmp.alt.ortho': ['Ortofoto', 'Orthophoto'],
     'cmp.alt.dem': ['DEM katmanı', 'DEM layer'],
     'splat.title': ['Foto-gerçekçi görünüm (Gaussian Splatting)', 'Photorealistic view (Gaussian Splatting)'],
@@ -522,7 +565,7 @@
   // ECDH ile sarılı alır, dışa aktarılamayan anahtarla çözer. API sayfaya bir kez verilir (__vgTake). =====
   const VG = window.__vgTake ? window.__vgTake() : null;
   const SLUG = 'konarli';
-  const ASSET_V = {"low":"12bd4ff9e7","medium":"99bf3cf5cf","high":"85b1ae6a74","ultra":"8c630f09f2","ortho":"600e08a060","dem_relief":"fbb6800b23","slope":"3b52fa278b","aspect":"0d15cd274b","contour_overlay":"0d1b8dc5a2","contour":"7e6f37291e","foto":"3204f3675c"};      // varlık → R2 ETag'in ilk 10'u (?v=): dosya değişince URL değişir
+  const ASSET_V = {"low":"12bd4ff9e7","medium":"99bf3cf5cf","high":"85b1ae6a74","ultra":"8c630f09f2","ortho":"600e08a060","dem_relief":"3c6688122d","slope":"8ef0baaefb","aspect":"3c8d28ba1b","contour_overlay":"b0f7952ec9","contour":"cec1104f4b","foto":"3204f3675c","analiz":"9a9bc36ab8"};      // varlık → R2 ETag'in ilk 10'u (?v=): dosya değişince URL değişir
   const base = name => name.split('?')[0].replace(/\.[^.]+$/, '');   // 'medium.glb' → 'medium'
   const CRYPTO_OK = !!(VG && window.isSecureContext !== false && window.crypto && window.crypto.subtle);
 
@@ -554,6 +597,8 @@
     return VG.open(SLUG, b, { v: ASSET_V[b], onPct: o.onPct, onDecrypt: o.onDecrypt });
   }
   const _decCache = {}, _pending = {};
+  // Analiz paketi (ölçüm ızgarası ve saha katmanları) sayfada bir kez iner; 3B görünüm ve DEM sekmeleri aynı paketi okur.
+  const YET = {"yuzey":"dem","kuzey":true,"cekim":"2026-06-09","cerceve":[741.32,719,-0.72,16.56,1457.3,1458.8],"duzeltme":{"kaydirma":60.33,"egiklik":5.05},"katman":["geomorfon","akis","akisyonu","havza","model3b"],"hat":["anakol"],"senaryo":[],"kadraj":[{"tr":"Tüm saha","en":"Whole site","x":0,"z":0,"genis":1750,"yon":180,"egim":38},{"tr":"Şelale","en":"Waterfall","x":-355,"z":-44,"genis":160,"yon":180,"egim":20}]}, depo = paketDeposu((ad, o) => decPlain(ad + '.bin', o), YET);
   // decAsset('ortho.jpg' …): görüntü katmanları için blob URL (aynı oturumda önbellekli; tamper'da hepsi bırakılır).
   async function decAsset(name, o = {}){
     if (_decCache[name]) return _decCache[name];
@@ -568,12 +613,13 @@
     const host = document.getElementById('view-' + name);
     let el = host && host.querySelector(':scope > .loadbadge');
     if (host && !el) { el = document.createElement('div'); el.className = 'loadbadge'; el.setAttribute('role', 'status'); host.appendChild(el); }
-    return {
-      show(text, retry){ if (!el) return; el.replaceChildren(document.createTextNode(text)); el.classList.toggle('err', !!retry); if (retry) { const b = document.createElement('button'); b.type = 'button'; b.textContent = VT('view.retry'); b.onclick = retry; el.append(b); } el.classList.add('on'); },
+    return {      // text: metin ya da dil değişince yeniden çağrılan işlev
+      show(text, retry){ if (!el) return; const n = document.createTextNode(typeof text === 'function' ? text() : text); el._yaz = () => { if (typeof text === 'function') n.data = text(); const b = el.querySelector('button'); if (b) b.textContent = VT('view.retry'); }; el.replaceChildren(n); el.classList.toggle('err', !!retry); if (retry) { const b = document.createElement('button'); b.type = 'button'; b.textContent = VT('view.retry'); b.onclick = retry; el.append(b); } el.classList.add('on'); },
       fail(text){ if (!el) return; el.replaceChildren(document.createTextNode(text)); el.classList.add('on', 'err'); },
       hide(){ if (el) el.classList.remove('on', 'err'); },
     };
   }
+  addEventListener('langchange', () => document.querySelectorAll('.loadbadge.on').forEach(e => e._yaz && e._yaz()));
   const VIEW_NAME = { ortho:'tab.ortho', dem2d:'dem.relief', compare:'tab.compare', splat:'tab.splat' };
 
   // Splat iframe'i (kendi render döngüsü var): sekme görünmüyorken durdur.
@@ -583,7 +629,6 @@
   function registerView(name, onFirstShow) { views[name] = { init:false, onFirstShow }; }
   function showView(name) {
     document.body.dataset.view = name;   // view-guard.js filigranı haritalarda küçültür/saydamlaştırır
-    document.getElementById('warn').style.display = (name === 'model') ? 'block' : 'none';
     document.querySelectorAll('.tab').forEach(t => { const on = t.dataset.view === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
     if (name !== 'splat') splatMsg('pause');
@@ -600,6 +645,10 @@
     if (v && v.onActivate) v.onActivate();
   }
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => showView(t.dataset.view));
+  // Katmanlar bölümünden 2B ürüne geçiş: goster('dem2d', 'slope'). Görünüm henüz kurulmadıysa istek saklanır.
+  const katIstek = {};
+  function katmanUygula(v) { const k = katIstek[v]; if (!k) return; delete katIstek[v]; const b = document.querySelector(v === 'compare' ? `#cmp-pick .cdl[data-img="${k}.jpg"]` : k === 'contour' ? '#dem-contour:not(.active)' : `#dem-layers .dl[data-leg="${k}"]:not(.active)`); if (b) b.click(); }
+  function goster(v, k) { if (k) katIstek[v] = k; showView(v); document.getElementById('tab-' + v)?.focus(); if (k && views[v] && views[v].hazir) katmanUygula(v); }
   // Sekme listesi klavyesi (kılavuz `tabs`): ←/→ komşu sekme, Home/End ilk/son; seçim odakla birlikte değişir.
   document.querySelector('.tabbar').addEventListener('keydown', e => {
     const tabs = [...document.querySelectorAll('.tab')], i = tabs.indexOf(document.activeElement);
@@ -635,23 +684,47 @@
 
   // ===================== 3B MODEL =====================
   registerView('model', () => {});
-  {
+  model3b: {
     const host = document.getElementById('view-model');
     const statusEl = document.getElementById('model-status');
-    const setStatus = (t, ok) => { statusEl.textContent = (window.T?window.T('st.prefix'):'Durum: ') + t; statusEl.style.background = ok===true?'rgba(22,54,31,.92)':ok===false?'rgba(70,26,26,.95)':'rgba(16,18,17,.9)'; };
+    // Durum iletisi metin ya da işlevdir; işlev dil değişince yeniden çağrılır (hata iletisi de seçili dile döner).
+    let stSus = 0, sonDurum = null;
+    const oku = t => (typeof t === 'function' ? t() : t), kal = u => Tt('q.' + u.replace('.glb', ''));
+    const setStatus = (d, ok) => {
+      const t = oku(sonDurum = d); statusEl.textContent = t; statusEl.style.background = ok===true?'rgba(22,54,31,.92)':ok===false?'rgba(70,26,26,.95)':'rgba(16,18,17,.9)';
+      statusEl.classList.remove('sus'); clearTimeout(stSus); if (ok === true) stSus = setTimeout(() => statusEl.classList.add('sus'), 3500);
+      if (ok !== undefined) announce(t);
+    };
 
-    const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:false });
+    // 3B alan boş bırakılmaz: WebGL yoksa, model inmediyse ya da görüntü kesildiyse kapak + neden + (varsa) yeniden deneme görünür.
+    // Çalışma paneli kapağın üstünde kalır: daha düşük kalite seçilebilir, harita sekmeleri çalışmayı sürdürür.
+    let kapakEl = null, kapakF = null;
+    function kapakKaldir(){ kapakEl?.remove(); kapakEl = kapakF = null; }
+    function kapakYaz(){ if (!kapakEl) return; kapakEl.firstChild.textContent = oku(kapakF); const b = kapakEl.querySelector('button'); if (b) b.textContent = VT('view.retry'); }
+    function kapak(f, dene){
+      kapakKaldir(); kapakF = f; kapakEl = document.createElement('div'); kapakEl.id = 'inc-yok'; kapakEl.style.backgroundImage = 'url("/konarli-onizleme.jpg")'; kapakEl.append(document.createElement('p'));
+      if (dene) { const b = document.createElement('button'); b.type = 'button'; b.onclick = dene; kapakEl.append(b); } host.append(kapakEl); kapakYaz();
+    }
+    addEventListener('langchange', () => { if (sonDurum) statusEl.textContent = oku(sonDurum); kapakYaz(); });
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:false }); }
+    catch (e) {
+      for (const k of ['inc', 'inc-kume', 'inc-sonuc', 'inc-imler', 'inc-harita', 'inc-etiket']) document.getElementById(k)?.remove(); kapak(() => Tt('inc.webgl')); host.querySelector('.hint').remove(); statusEl.remove(); announce(Tt('inc.webgl')); break model3b;
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping ?? THREE.NoToneMapping;
-    host.appendChild(renderer.domElement);
-    renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setStatus(Tt('st.ctxlost'), false); });
+    host.prepend(renderer.domElement);
+    const kesik = () => renderer.getContext().isContextLost();
+    // Tarayıcı bağlamı çoğunlukla kendisi geri verir; vermezse "Tekrar dene" sayfayı aynı kamera konumuyla yeniden açar.
+    const yenidenAc = () => { if (!kesik()) { kapakKaldir(); kirlet(); return; } const u = new URL(location.href); if (current) u.hash = camToHash(); history.replaceState(history.state, '', u); location.reload(); };
+    renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); const f = () => Tt('st.ctxlost'); setStatus(f, false); kapak(f, yenidenAc); });
+    renderer.domElement.addEventListener('webglcontextrestored', () => { kapakKaldir(); if (lastLoadedUrl) { const u = lastLoadedUrl; setStatus(() => Tt('st.loaded', { u: kal(u) }), true); } kirlet(); });
 
     const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c0e0d);
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100000);
-    scene.add(new THREE.HemisphereLight(0xffffff,0x3a3f4a,1.2));
-    scene.add(new THREE.AmbientLight(0xffffff,0.35));
-    const sun = new THREE.DirectionalLight(0xffffff,1.3); sun.position.set(1,2,1.5); scene.add(sun);
+    const hemi = new THREE.HemisphereLight(0xffffff,0x3a3f4a,1.2), amb = new THREE.AmbientLight(0xffffff,0.35); scene.add(hemi, amb);
+    const sun = new THREE.DirectionalLight(0xffffff,1.3); sun.position.set(1,2,1.5); scene.add(sun, sun.target);
     const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
     controls.zoomToCursor = true;   // tekerlek imlecin gösterdiği yere yakınlaştırır (önce kaydırmak gerekmez)
     // Yakın kesme düzlemi kameranın hedefe uzaklığına göre: yakınlaştıkça yakın yüzeyler kesilip kaybolmaz.
@@ -660,34 +733,74 @@
     let _hashApplied = false;
     function camToHash(){ const p=camera.position, t=controls.target; return 'cam='+[p.x,p.y,p.z,t.x,t.y,t.z].map(v=>v.toFixed(2)).join(','); }
     function applyHashCam(){ const m=location.hash.match(/cam=([-\d.,]+)/); if(!m) return false; const a=m[1].split(',').map(Number); if(a.length<6||a.some(n=>!isFinite(n))) return false; camera.position.set(a[0],a[1],a[2]); controls.target.set(a[3],a[4],a[5]); camera.updateProjectionMatrix(); controls.update(); return true; }
+    addEventListener('hashchange', () => { if (current && applyHashCam()) kirlet(); });
 
     const draco = new DRACOLoader(); draco.setDecoderPath('/vendor/three@0.169.0/examples/jsm/libs/draco/');
     const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
-    let current = null, modelSize = 500, bvhReady = false;
-    const dispose = o => o.traverse(n => { if (n.isMesh){ if(n.geometry?.boundsTree) n.geometry.disposeBoundsTree(); n.geometry?.dispose(); (Array.isArray(n.material)?n.material:[n.material]).forEach(m=>m?.dispose()); } });
-    function frame(obj){ const b=new THREE.Box3().setFromObject(obj), s=b.getSize(new THREE.Vector3()), c=b.getCenter(new THREE.Vector3()); obj.position.sub(c); const d=Math.max(s.x,s.y,s.z)||1, dist=(d/2)/Math.tan(camera.fov*Math.PI/360)*1.6; modelSize=d; camera.position.copy(new THREE.Vector3(1,.75,1).normalize().multiplyScalar(dist)); camera.near=dist/100; camera.far=dist*100; camera.updateProjectionMatrix(); controls.target.set(0,0,0); controls.minDistance=d*.002; controls.maxDistance=d*8; controls.update(); }
-    let lastTrisTxt = null;
-    function stats(obj){ let t=0; obj.traverse(o=>{ if(o.isMesh&&o.geometry){ const g=o.geometry; t+=g.index?g.index.count/3:g.attributes.position.count/3; } }); const txt=Math.round(t).toLocaleString(LOC()); lastTrisTxt=txt; document.getElementById('model-stats').textContent = txt+' '+(window.T?window.T('hud.tris'):'üçgen'); const k=document.getElementById('k-tris'); if(k) k.textContent=txt; }
-    let lastLoadedUrl = null, loadSeq = 0;
+    let current = null, modelSize = 500;
+    const dispose = o => o.traverse(n => { if (n.isMesh){ n.geometry?.dispose(); (Array.isArray(n.material)?n.material:[n.material]).forEach(m=>{ m?.map?.dispose(); m?.dispose(); }); } });
+    // Modeli kutu merkezine taşır ve uzaklık sınırlarını kurar. Kalite değişince kamera YERİNDE kalır.
+    function frame(obj){ const b=new THREE.Box3().setFromObject(obj), s=b.getSize(new THREE.Vector3()), c=b.getCenter(new THREE.Vector3()); obj.position.sub(c); obj.updateMatrixWorld(true); const d=Math.max(s.x,s.y,s.z)||1; modelSize=d; camera.far=d*160; camera.updateProjectionMatrix(); controls.minDistance=d*.002; controls.maxDistance=d*8; }
+    // Çizim isteğe bağlıdır: kamera, belirme ya da bir araç değişiklik bildirmedikçe yeni kare çizilmez.
+    let kirli = 2; const kirlet = () => { kirli = 2; };
+    controls.addEventListener('change', kirlet);   // tekerlek, iki parmak ve ok tuşları kamerayı olayın içinde günceller; döngüdeki update() bunu görmez
+    // ---- Belirme (efekt.js): model ilk yüklendiğinde eşyükselti çizgileriyle belirir, gerçek doku alttan yükselir; kamera
+    // yüksekten yerine iner. Yasal pencere açıkken bekler; fare/dokunma/tuşla kamera anında kullanıcıya geçer. Süs katmanı:
+    // geometriye, rakama ve ölçüm araçlarına dokunmaz; hareket-azalt ayarında ya da modül yüklenemezse hiç çalışmaz.
+    const EFEKT = matchMedia('(prefers-reduced-motion:reduce)').matches ? Promise.resolve(null) : import('/efekt.js?v=20261213').catch(() => null);
+    let efekt = null, ucus = null;
+    function belirBitir(){ if(efekt) efekt.bitir(); efekt = null; ucus = null; kirlet(); }
+    async function belir(kameraUcsun){
+      const obj = current, E = await EFEKT; if(!E || obj !== current) return;
+      try { efekt = E.belirme(THREE, obj, { a: MIDZ != null ? TILT_N : 1, b: MIDZ != null ? MIDZ + c0.y + TILT_N * ZOFF : 0, iv: 10 || 5, sure: 3400 }); } catch(e){ console.error(e); efekt = null; }
+      if(efekt && kameraUcsun) { ucus = { son: new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)), s: new THREE.Spherical() }; ucusCiz(0); }
+    }
+    function ucusCiz(p){
+      const u = 1 - Math.pow(1 - p, 3), f = ucus.son;
+      ucus.s.set(f.radius * (1 + (1 - u) * .42), Math.max(.12, f.phi - (1 - u) * .55), f.theta - (1 - u) * .7);
+      camera.position.setFromSpherical(ucus.s).add(controls.target); camera.lookAt(controls.target);
+    }
+    function belirKare(){
+      if(!efekt) return;
+      const yasal = document.getElementById('vg-terms'); if(yasal && !yasal.hidden) return;
+      const p = efekt.kare(performance.now()); if(ucus){ ucus.basladi = true; ucusCiz(p); }
+      kirlet(); if(p >= 1) belirBitir();
+    }
+    // Uçuş başlamadan (yasal pencere açıkken) gelen tıklama sayılmaz; yoksa kamera yarı yolda kalırdı.
+    for(const ev of ['pointerdown','wheel','keydown']) addEventListener(ev, () => { if(ucus && ucus.basladi) ucus = null; }, { passive: true, capture: true });
+    function stats(obj){ let t=0; obj.traverse(o=>{ if(o.isMesh&&o.geometry){ const g=o.geometry; t+=g.index?g.index.count/3:g.attributes.position.count/3; } }); const k=document.getElementById('k-tris'); if(k) k.textContent=Math.round(t).toLocaleString(LOC()); }
+    let lastLoadedUrl = null, loadSeq = 0, modelNo = 0;
     // name: görünen ad ('medium.glb'…). R2'den şifreli iner → çözülür → doğrudan ayrıştırılır (blob URL yok:
     // Ağ sekmesinde açılıp kaydedilebilecek düz dosya adresi oluşmaz). loadSeq: arka arkaya kalite seçilirse yalnız SON istek.
     async function load(name, btn){
-      const my = ++loadSeq, mine = () => my === loadSeq;
-      setStatus(Tt('st.loadingq',{u:name}));
+      const my = ++loadSeq, mine = () => my === loadSeq, bd = viewBadge('model');
+      const suruyor = f => { if (!mine()) return; setStatus(f); if (kapakEl && !kesik()) { kapakF = f; kapakEl.querySelector('button')?.remove(); kapakYaz(); } };
+      // Açılamadı: ekranda model yoksa kapak, varsa (kalite değişimi) eski model durur; ikisinde de "Tekrar dene".
+      const olmadi = f => { if (!mine()) return; const dene = () => load(name, btn); setStatus(f, false); if (current) bd.show(f, dene); else kapak(f, dene); };
+      bd.hide(); suruyor(() => Tt('st.loadingq', { u: kal(name) }));
       let plain;
       try {
         plain = await decPlain(name, {
-          onPct: (p, g, t) => { if (mine()) setStatus(Tt('st.loadingpct',{p: PG(p, g, t)})); },
-          onDecrypt: () => { if (mine()) setStatus(VT('st.decrypting',{u:name})); } });
-      } catch (er) { console.error(er); if (mine()) setStatus(VT('st.decfail',{u:name, r:errText(er)}), false); return; }
+          onPct: (p, g, t) => suruyor(() => Tt('st.loadingpct', { p: PG(p, g, t) })),
+          onDecrypt: () => suruyor(() => VT('st.decrypting', { u: kal(name) })) });
+      } catch (er) { console.error(er); olmadi(() => VT('st.decfail', { u: kal(name), r: errText(er) })); return; }
       if (!mine()) return;
-      loader.parse(plain, '',
-      g=>{ plain = null; if(!mine() || (VG && VG.tampered())){ dispose(g.scene); return; } if(current){scene.remove(current);dispose(current);} current=g.scene; bvhReady=false; scene.add(current); level(current); frame(current); if(!_hashApplied){ _hashApplied=true; applyHashCam(); } stats(current); resetTools(); applyWire(); current.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); if(typeof sunOn!=='undefined' && sunOn){ configShadowCam(); updateSun(); } lastLoadedUrl=name; setStatus(Tt('st.loaded',{u:name}), true); document.querySelectorAll('.q').forEach(b=>b.classList.remove('active')); btn?.classList.add('active'); },
-      e=>{ plain = null; if(!mine()) return; console.error(e); setStatus(Tt('st.fail',{u:name}), false); });
+      loader.parse(plain, '', g => {
+        plain = null; if(!mine() || (VG && VG.tampered())){ dispose(g.scene); return; }
+        if(current){ scene.remove(current); dispose(current); }
+        // Eğik bakışta doku süzmesi: kapalıyken uzak yüzey bulanıklaşır ve doku parçalarının sınırında ince çizgiler belirir.
+        const suz = Math.min(4, renderer.capabilities.getMaxAnisotropy()); g.scene.traverse(n => { if (n.material?.map) n.material.map.anisotropy = suz; });
+        current = g.scene; modelNo++; lastLoadedUrl = name; scene.add(current); level(current); frame(current);
+        const ilk = !_hashApplied; _hashApplied = true;
+        stats(current); inceleme.modelGeldi();
+        const hashCam = ilk && applyHashCam(); if(ilk && !hashCam) inceleme.baslangic();
+        if(ilk) belir(!hashCam); else belirBitir();
+        if (!kesik()) kapakKaldir(); setStatus(() => Tt('st.loaded', { u: kal(name) }), true); document.querySelectorAll('.q').forEach(b=>b.classList.remove('active')); btn?.classList.add('active'); kirlet();
+      }, e => { plain = null; if(!mine()) return; console.error(e); olmadi(() => Tt('st.fail', { u: kal(name) })); });
     }
     // Geliştirici araçları açıldı: model bellekten ve GPU'dan silinir, yeni yükleme yapılmaz.
-    addEventListener('vg:tamper', () => { loadSeq++; if (current) { scene.remove(current); dispose(current); current = null; } renderer.renderLists.dispose(); renderer.clear(); setStatus(VT('err.tamper'), false); });
-    addEventListener('langchange', () => { if(lastLoadedUrl) setStatus(Tt('st.loaded',{u:lastLoadedUrl}), true); if(lastTrisTxt) document.getElementById('model-stats').textContent = lastTrisTxt+' '+Tt('hud.tris'); });
+    addEventListener('vg:tamper', () => { loadSeq++; if (current) { scene.remove(current); dispose(current); current = null; } renderer.renderLists.dispose(); renderer.clear(); kirlet(); setStatus(() => VT('err.tamper'), false); });
+    addEventListener('langchange', () => { if(current) stats(current); });
     // Düşük bellekli / dokunmatik cihazda "En Yüksek" (~90-120 MB) için bir kez onay iste.
     const LOWMEM = !!((navigator.deviceMemory && navigator.deviceMemory <= 4) || (window.matchMedia && matchMedia('(pointer:coarse)').matches));
     document.querySelectorAll('.q').forEach(b => b.onclick = () => {
@@ -695,501 +808,48 @@
       load(b.dataset.url, b);
     });
 
-    // ---- Araçlar: ölçüm · otomatik döndürme · ekran görüntüsü · künye ----
-    const ray = new THREE.Raycaster();
-    ray.firstHitOnly = true;
-    // BVH'yi arac ilk acildiginda kur (tembel): buyuk modellerde birkac sn surer, bir kez yapilir.
-    function ensureBVH(){
-      if(bvhReady || !current) return;
-      setStatus(Tt('st.bvh'));
-      setTimeout(() => {
-        try {
-          current.traverse(o => { if(o.isMesh && o.geometry && !o.geometry.boundsTree) o.geometry.computeBoundsTree();});
-          bvhReady = true; setStatus(Tt('st.bvhok'), true);
-        } catch(e){ console.error(e); setStatus(Tt('st.bvhfail'), false); }
-      }, 50);
-    }
-    const measureGroup = new THREE.Group(); scene.add(measureGroup);
-    let measuring = false, mpts = [], volMode = false, vpts = [], elevMode = false, areaMode = false, apts = [];
-    const MIDZ = 2117.97;  // model orta rakımı (m, deniz seviyesinden); null ise bağıl yükseklik
+    const MIDZ = 2117.71;  // model orta rakımı (m, deniz seviyesinden); null ise bağıl yükseklik
     // Yükseklik düzeltmesi (Copernicus GLO-30 / EGM2008'e çakıştırma): eğik modellerde konuma bağlı düzlem terimi
-    const ZTX = 0, ZTZ = 0;
-    // Eğik modeller (Mezra, Polat, Okul) yüklenirken level() ile döndürülür: düzlem normali n = (ZTX, 1, ZTZ) sahnenin
+    const ZTX = 0.002205, ZTZ = -0.004463;
+    // Düzlem terimi olan modeller (Buzul ve Stadyum dışında hepsi) yüklenirken level() ile döndürülür: düzlem normali n = (ZTX, 1, ZTZ) sahnenin
     // +Y eksenine çevrilir. Model görsel olarak yataya oturur; ölçüm, profil, alan ve hacim gerçek yatay/düşeyi kullanır.
-    // Rakım, döndürmeden önceki doğrulanmış formülle (y + MIDZ + ZTX·x + ZTZ·z; kutu merkezli) BİREBİR aynı kalır:
-    //   n·(q − c0) = |n|·(R(q − c0))_y = |n|·(p.y + ZOFF),  ZOFF = c_dönük.y − (R·c0).y
-    // p: SAHNE koordinatı. frame() modeli sınır kutusu merkezine taşır; tüm kalite düzeyleri bu merkezde ±0,1 m çakışır
-    // (Polat "En Yüksek" GLB'si yerelde ~590 m yukarıda kayıtlı, sahnede yine aynı yere oturur) → worldToLocal KULLANMA.
+    // Rakım, döndürmeden önceki formülle aynı kalır: H = y + MIDZ + ZTX·(x − c0.x) + ZTZ·(z − c0.z)   (y ham GLB değeridir, c0.y çıkarılmaz)
+    //   H − MIDZ − c0.y = n·(q − c0) = |n|·(R(q − c0))_y = |n|·(p.y + ZOFF),  ZOFF = c_dönük.y − (R·c0).y
+    // c0: döndürme ÖNCESİ kutu merkezi (ham yerel). inceleme.js ham (x, z, H) ↔ sahne dönüşümünü c0 ve
+    // current.worldToLocal/localToWorld ile kurar; bütün kalite düzeyleri bu merkezde ±0,1 m çakışır.
     const TILT_N = Math.hypot(ZTX, 1, ZTZ);
     const TILT_Q = (ZTX || ZTZ) ? new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(ZTX, 1, ZTZ).normalize(), new THREE.Vector3(0, 1, 0)) : null;
-    let ZOFF = 0;
+    let ZOFF = 0, c0 = new THREE.Vector3();
     function level(obj){
+      c0 = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
       if(!TILT_Q) return;
-      const c0 = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
       obj.quaternion.copy(TILT_Q); obj.updateMatrixWorld(true);
       const cr = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
-      ZOFF = cr.y - c0.applyQuaternion(TILT_Q).y;
+      ZOFF = cr.y - c0.clone().applyQuaternion(TILT_Q).y;
     }
-    const absZ = p => MIDZ + TILT_N * (p.y + ZOFF);   // deniz seviyesinden rakım (m)
-    const readout = document.getElementById('measure-readout');
-    function clearMeasure(){ measureGroup.clear(); mpts = []; readout.replaceChildren(); readout.style.display = 'none'; }
-    // Ölçüm işaretleri ekranda SABİT boyutta (yarıçap DOT_PX piksel): birim küre her karede kamera uzaklığına göre
-    // ölçeklenir (sizeDots). Dünya boyutlu küre yakınlaştıkça büyüyüp ölçülen noktayı örtüyordu.
-    const DOT_PX = 4, DOT_GEO = new THREE.SphereGeometry(1, 16, 16), _dotV = new THREE.Vector3();
-    function dotMesh(p, color = 0xffcf33){ const m = new THREE.Mesh(DOT_GEO, new THREE.MeshBasicMaterial({color, depthTest:false})); m.position.copy(p); m.renderOrder = 999; m.userData.dotPx = DOT_PX; return m; }
-    function sizeDots(groups){
-      const k = 2 * Math.tan(camera.fov * Math.PI / 360) / Math.max(1, renderer.domElement.clientHeight);   // dünya birimi / piksel (uzaklık 1'de)
-      for (const g of groups) for (const m of g.children) if (m.userData.dotPx) m.scale.setScalar(m.userData.dotPx * k * _dotV.copy(m.position).applyMatrix4(camera.matrixWorldInverse).negate().z);
-    }
-    function fmt(v){ return v.toLocaleString(LOC(),{maximumFractionDigits:1}); }
-    function showMeasure(a,b){
-      const d=a.distanceTo(b), dv=Math.abs(a.y-b.y), dh=Math.hypot(a.x-b.x, a.z-b.z);
-      readout.replaceChildren();
-      const part = (label,val) => { const s=document.createElement('span'); const strong=document.createElement('b'); strong.textContent=fmt(val)+' m'; s.append(label+': ', strong); return s; };
-      readout.append(part(Tt('m.dist3d'), d), document.createTextNode('  ·  '), part(Tt('m.vert'), dv), document.createTextNode('  ·  '), part(Tt('m.horiz'), dh));
-      readout.style.display = 'block';
-    }
-    function addPt(p){ if(mpts.length>=2) clearMeasure(); mpts.push(p.clone()); measureGroup.add(dotMesh(p)); if(mpts.length===2){ const g=new THREE.BufferGeometry().setFromPoints([mpts[0],mpts[1]]); const ln=new THREE.Line(g, new THREE.LineBasicMaterial({color:0xffcf33, depthTest:false})); ln.renderOrder=999; measureGroup.add(ln); showMeasure(mpts[0],mpts[1]); } }
-    let downXY = null;
-    renderer.domElement.addEventListener('pointerdown', e => { downXY = [e.clientX, e.clientY]; });
-    renderer.domElement.addEventListener('pointerup', e => {
-      if((!measuring && !volMode && !elevMode && !profileMode && !areaMode) || !current || !downXY) { downXY=null; return; }
-      const moved = Math.hypot(e.clientX-downXY[0], e.clientY-downXY[1]); downXY = null;
-      if(moved > 6) return;  // sürükleme = döndürme; tıklama = nokta ekle
-      const r = renderer.domElement.getBoundingClientRect();
-      const ndc = new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
-      ray.setFromCamera(ndc, camera);
-      const hit = ray.intersectObject(current, true)[0];
-      if(hit){ if(measuring) addPt(hit.point); else if(volMode) addVolPt(hit.point); else if(elevMode) showElev(hit.point); else if(profileMode) addProfilePt(hit.point); else if(areaMode) addAreaPt(hit.point); }
-    });
-    const btnM = document.getElementById('t-measure');
-    btnM.onclick = () => {
-      measuring = !measuring; btnM.classList.toggle('on', measuring);
-      if(measuring){ ensureBVH(); volMode=false; if(btnV) btnV.classList.remove('on'); clearVol(); elevMode=false; if(btnE) btnE.classList.remove('on'); profileMode=false; if(btnP) btnP.classList.remove('on'); clearProfile(); areaMode=false; if(btnArea) btnArea.classList.remove('on'); clearArea(); }
-      renderer.domElement.style.cursor = measuring ? 'crosshair' : '';
-      if(measuring && mpts.length < 2){ readout.replaceChildren(document.createTextNode(Tt('m.pick2'))); readout.style.display='block'; }
-      else if(!measuring && mpts.length < 2){ readout.style.display='none'; }
-    };
-    const btnR = document.getElementById('t-rotate');
-    btnR.onclick = () => { controls.autoRotate = !controls.autoRotate; controls.autoRotateSpeed = 1.4; btnR.classList.toggle('on', controls.autoRotate); };
-    // Üçgen ağ (wireframe) görünümü
-    let wire = false;
-    function applyWire(){ if(!current) return; current.traverse(o => { if(o.isMesh){ (Array.isArray(o.material)?o.material:[o.material]).forEach(m => { if(m) m.wireframe = wire; }); } }); }
-    const btnW = document.getElementById('t-wire');
-    if(btnW) btnW.onclick = () => { wire = !wire; btnW.classList.toggle('on', wire); applyWire(); };
-    const btnC = document.getElementById('t-clear');
-    // Tum araclari kapat + tum gorsel isaretleri/panelleri temizle + buton durumlarini sifirla.
-    function resetTools(){
-      clearMeasure(); clearVol(); clearProfile(); clearArea();
-      measuring = volMode = elevMode = profileMode = areaMode = false;
-      [btnM, btnV, btnE, btnP, btnArea].forEach(b => b && b.classList.remove('on'));
-      renderer.domElement.style.cursor = '';
-      readout.style.display = 'none';
-    }
-    if(btnC) btnC.onclick = () => resetTools();
 
-    // ---- Topografik enine profil: 2 nokta seç -> yükseklik profili grafiği ----
-    let profileMode = false, ppts = [], lastProfile = null;
-    const profPanel = document.getElementById('profile-panel');
-    const btnP = document.getElementById('t-profile');
-    function clearProfile(){ measureGroup.clear(); ppts = []; if(profPanel) profPanel.style.display = 'none'; }
-    function sampleProfile(a, b){
-      const box = new THREE.Box3().setFromObject(current);
-      const topY = box.max.y + (box.max.y - box.min.y) + 10, N = 110;
-      const horiz = Math.hypot(b.x - a.x, b.z - a.z), ray2 = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
-      ray2.firstHitOnly = true;
-      const pts = [];
-      for(let i = 0; i <= N; i++){
-        const t = i / N, x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t;
-        ray2.set(new THREE.Vector3(x, topY, z), down);
-        const hit = ray2.intersectObject(current, true)[0];
-        if(hit) pts.push({ d: horiz * t, y: hit.point.y, p: hit.point.clone() });
-      }
-      return pts;
-    }
-    function drawProfile(pts){
-      if(pts.length < 2 || !profPanel) return;
-      const cv = document.getElementById('profile-canvas'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, pad = 62;
-      ctx.clearRect(0, 0, W, H);
-      // Rakım: düzeltilmiş mutlak yükseklik (MIDZ varsa), yoksa bağıl y
-      const ys = pts.map(p => (MIDZ != null) ? absZ(p.p) : p.y), dmax = pts[pts.length - 1].d || 1;
-      let ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
-      if(ymax - ymin < 1){ ymax += 1; ymin -= 1; }
-      const X = d => pad + d / dmax * (W - pad - 16), Y = y => H - pad - (y - ymin) / (ymax - ymin) * (H - pad - 18);
-      ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(pad, 12); ctx.lineTo(pad, H - pad); ctx.lineTo(W - 8, H - pad); ctx.stroke();
-      const grad = ctx.createLinearGradient(0, 12, 0, H - pad);
-      grad.addColorStop(0, 'rgba(255,106,61,.42)'); grad.addColorStop(1, 'rgba(255,106,61,.03)');
-      ctx.beginPath(); ctx.moveTo(X(pts[0].d), Y(ys[0]));
-      pts.forEach((p, i) => ctx.lineTo(X(p.d), Y(ys[i])));
-      ctx.lineTo(X(dmax), H - pad); ctx.lineTo(pad, H - pad); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(X(pts[0].d), Y(ys[0]));
-      pts.forEach((p, i) => ctx.lineTo(X(p.d), Y(ys[i])));
-      ctx.strokeStyle = '#FF6A3D'; ctx.lineWidth = 2.5; ctx.stroke();
-      const off = 0;   // ys zaten mutlak (düzeltilmiş) rakım
-      lastProfile = pts.map((p, i) => ({ d: +p.d.toFixed(2), z: +ys[i].toFixed(2) }));
-      ctx.fillStyle = '#A9ACA5'; ctx.font = "14px 'IBM Plex Mono', ui-monospace, monospace";
-      ctx.textAlign = 'right'; ctx.fillText(Math.round(ymax + off) + ' m', pad - 6, 18); ctx.fillText(Math.round(ymin + off) + ' m', pad - 6, H - pad + 2);
-      ctx.textAlign = 'center'; ctx.fillText('0', pad, H - pad + 22); ctx.fillText(Math.round(dmax) + ' m', W - 30, H - pad + 22);
-      const sum = document.getElementById('profile-sum'); sum.replaceChildren();
-      const part = (l, v) => { const s = document.createElement('span'); const bb = document.createElement('b'); bb.textContent = v; s.append(l + ' ', bb); return s; };
-      sum.append(part(Tt('profile.len'), Math.round(dmax) + ' m'), part(Tt('profile.elevrange'), Math.round(ymin + off) + '–' + Math.round(ymax + off) + ' m'), part(Tt('profile.delta'), Math.round(ymax - ymin) + ' m'));
-      profPanel.style.display = 'block';
-    }
-    function addProfilePt(p){
-      if(ppts.length >= 2){ measureGroup.clear(); ppts = []; if(profPanel) profPanel.style.display = 'none'; }
-      ppts.push(p.clone()); measureGroup.add(dotMesh(p));
-      if(ppts.length === 2){
-        const pts = sampleProfile(ppts[0], ppts[1]);
-        // 3B çizgi topografyayı TAKİP ETSİN: düz A→B yerine yüzeye düşürülmüş örnek noktalarını bağla
-        const linePts = (pts.length >= 2) ? pts.map(s => s.p) : [ppts[0], ppts[1]];
-        const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(linePts), new THREE.LineBasicMaterial({ color: 0xff6a3d, depthTest: false })); ln.renderOrder = 999; measureGroup.add(ln);
-        drawProfile(pts);
-      }
-    }
-    if(btnP) btnP.onclick = () => {
-      profileMode = !profileMode; btnP.classList.toggle('on', profileMode);
-      if(profileMode){ ensureBVH(); measuring = false; btnM.classList.remove('on'); volMode = false; if(btnV) btnV.classList.remove('on'); elevMode = false; if(btnE) btnE.classList.remove('on'); areaMode=false; if(btnArea) btnArea.classList.remove('on'); clearArea(); clearMeasure(); clearVol(); clearProfile(); renderer.domElement.style.cursor = 'crosshair'; readout.replaceChildren(document.createTextNode(Tt('pr.pick2'))); readout.style.display = 'block'; }
-      else { renderer.domElement.style.cursor = ''; readout.style.display = 'none'; }
-    };
-    const profCloseBtn = document.getElementById('t-profile-close');
-    if(profCloseBtn) profCloseBtn.onclick = () => clearProfile();
-
-    // ---- Noktasal rakım: bir noktaya tıkla -> o noktanın rakımı (m) ----
-    const btnE = document.getElementById('t-elev');
-    function showElev(p){
-      measureGroup.clear(); measureGroup.add(dotMesh(p));
-      readout.replaceChildren();
-      const b = document.createElement('b');
-      if(MIDZ != null){ b.textContent = Math.round(absZ(p)).toLocaleString(LOC()) + ' m'; readout.append(Tt('el.elev'), b); }
-      else { b.textContent = p.y.toLocaleString(LOC(),{maximumFractionDigits:1}) + ' m'; readout.append(Tt('el.relh'), b); }
-      readout.style.display = 'block';
-    }
-    if(btnE) btnE.onclick = () => {
-      elevMode = !elevMode; btnE.classList.toggle('on', elevMode);
-      if(elevMode){ ensureBVH(); measuring=false; btnM.classList.remove('on'); volMode=false; if(btnV) btnV.classList.remove('on'); profileMode=false; if(btnP) btnP.classList.remove('on'); areaMode=false; if(btnArea) btnArea.classList.remove('on'); clearArea(); clearMeasure(); clearVol(); clearProfile(); renderer.domElement.style.cursor='crosshair'; readout.replaceChildren(document.createTextNode(Tt('el.pick'))); readout.style.display='block'; }
-      else { renderer.domElement.style.cursor=''; readout.style.display='none'; measureGroup.clear(); }
-    };
-
-    // ---- Hacim: alanı çevrele -> taban (seçilen sınır noktalarının en alçağı) üstü hacim (m³) ----
-    const volGroup = new THREE.Group(); scene.add(volGroup);
-    const fmt0 = v => Math.round(v).toLocaleString(LOC());
-    function clearVol(){ volGroup.clear(); vpts = []; }
-    function drawVolPoly(){
-      volGroup.clear();
-      vpts.forEach(p => volGroup.add(dotMesh(p, 0x33d6ff)));
-      if(vpts.length >= 2){ const pts = vpts.slice(); if(vpts.length >= 3) pts.push(vpts[0]); const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0x33d6ff, depthTest:false})); ln.renderOrder=999; volGroup.add(ln); }
-    }
-    function addVolPt(p){ vpts.push(p.clone()); drawVolPoly(); updateVolReadout(); }
-    function pointInPoly(x, z, poly){ let inside=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const xi=poly[i][0],zi=poly[i][1],xj=poly[j][0],zj=poly[j][1]; if(((zi>z)!==(zj>z)) && (x < (xj-xi)*(z-zi)/(zj-zi)+xi)) inside=!inside; } return inside; }
-    function computeVolume(){
-      if(vpts.length < 3 || !current) return {vol:0, area:0, maxH:0};
-      const poly = vpts.map(p => [p.x, p.z]);
-      const baseY = Math.min.apply(null, vpts.map(p => p.y));
-      // Taban alani: kullanici poligonunun shoelace duzlemsel alani (sarkik ucgenlerle sismez).
-      let pa=0; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ pa += (poly[j][0]+poly[i][0])*(poly[j][1]-poly[i][1]); }
-      const area = Math.abs(pa/2);
-      let vol=0, maxH=0;
-      const v0=new THREE.Vector3(), v1=new THREE.Vector3(), v2=new THREE.Vector3();
-      current.updateWorldMatrix(true, true);
-      current.traverse(o => {
-        if(!o.isMesh || !o.geometry) return;
-        const pos=o.geometry.attributes.position, idx=o.geometry.index, m=o.matrixWorld;
-        const tc = idx ? idx.count/3 : pos.count/3;
-        for(let t=0; t<tc; t++){
-          let a,b,c; if(idx){ a=idx.getX(3*t); b=idx.getX(3*t+1); c=idx.getX(3*t+2); } else { a=3*t; b=3*t+1; c=3*t+2; }
-          v0.fromBufferAttribute(pos,a).applyMatrix4(m); v1.fromBufferAttribute(pos,b).applyMatrix4(m); v2.fromBufferAttribute(pos,c).applyMatrix4(m);
-          const cx=(v0.x+v1.x+v2.x)/3, cz=(v0.z+v1.z+v2.z)/3;
-          if(!pointInPoly(cx, cz, poly)) continue;
-          const projA = Math.abs((v1.x-v0.x)*(v2.z-v0.z) - (v1.z-v0.z)*(v2.x-v0.x)) / 2;
-          const h = (v0.y+v1.y+v2.y)/3 - baseY;
-          if(h > 0){ vol += projA*h; if(h > maxH) maxH = h; }
-        }
-      });
-      return {vol, area, maxH};
-    }
-    function updateVolReadout(){
-      readout.replaceChildren(); readout.style.display='block';
-      if(vpts.length < 3){ readout.append(document.createTextNode(Tt('vol.prompt',{n:vpts.length}))); return; }
-      const mkBtn = (txt,bg,fn) => { const b=document.createElement('button'); b.textContent=txt; b.style.cssText='background:'+bg+';color:#121413;border:0;border-radius:0;padding:4px 10px;margin:0 3px;cursor:pointer;font-size:12px;font-weight:600'; b.onclick=fn; return b; };
-      readout.append(document.createTextNode(vpts.length+' '+Tt('common.points')+' · '));
-      readout.append(mkBtn(Tt('vol.calc'), '#E8491D', () => {
-        readout.replaceChildren(document.createTextNode(Tt('vol.calcing')));
-        setTimeout(() => {
-          const r = computeVolume(); readout.replaceChildren();
-          const bv=document.createElement('b'); bv.textContent=fmt0(r.vol)+' m³';
-          const ba=document.createElement('b'); ba.textContent=fmt0(r.area)+' m²';
-          const bh=document.createElement('b'); bh.textContent=r.maxH.toLocaleString(LOC(),{maximumFractionDigits:1})+' m';
-          readout.append(Tt('vol.vol'), bv, Tt('vol.area'), ba, Tt('vol.maxh'), bh, '  ');
-          readout.append(mkBtn(Tt('common.clearbtn'), '#D9D6CE', () => { clearVol(); updateVolReadout(); }));
-        }, 30);
-      }));
-      readout.append(mkBtn(Tt('common.clearbtn'), '#D9D6CE', () => { clearVol(); updateVolReadout(); }));
-    }
-    const btnV = document.getElementById('t-vol');
-    if(btnV) btnV.onclick = () => {
-      volMode = !volMode; btnV.classList.toggle('on', volMode);
-      if(volMode){ ensureBVH(); measuring=false; btnM.classList.remove('on'); elevMode=false; if(btnE) btnE.classList.remove('on'); profileMode=false; if(btnP) btnP.classList.remove('on'); areaMode=false; if(btnArea) btnArea.classList.remove('on'); clearArea(); clearMeasure(); clearVol(); clearProfile(); renderer.domElement.style.cursor='crosshair'; updateVolReadout(); }
-      else { renderer.domElement.style.cursor=''; clearVol(); readout.style.display='none'; }
-    };
-    // ---- Alan: yüzeyi çevrele -> düzlemsel (footprint) + gerçek 3B yüzey alanı (m²) + pürüzlülük ----
-    const areaGroup = new THREE.Group(); scene.add(areaGroup);
-    const btnArea = document.getElementById('t-area');
-    function clearArea(){ areaGroup.clear(); apts = []; }
-    function drawAreaPoly(){
-      areaGroup.clear();
-      apts.forEach(p => areaGroup.add(dotMesh(p, 0xffa53d)));
-      if(apts.length>=2){ const pts=apts.slice(); if(apts.length>=3) pts.push(apts[0]); const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0xffa53d, depthTest:false})); ln.renderOrder=999; areaGroup.add(ln); }
-    }
-    function addAreaPt(p){ apts.push(p.clone()); drawAreaPoly(); updateAreaReadout(); }
-    function computeArea(){
-      if(apts.length < 3 || !current) return {planar:0, surf:0};
-      const poly = apts.map(p => [p.x, p.z]);
-      let pa=0; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ pa += (poly[j][0]+poly[i][0])*(poly[j][1]-poly[i][1]); }
-      const planar = Math.abs(pa/2);
-      let surf=0;
-      const v0=new THREE.Vector3(), v1=new THREE.Vector3(), v2=new THREE.Vector3(), e1=new THREE.Vector3(), e2=new THREE.Vector3();
-      current.updateWorldMatrix(true,true);
-      current.traverse(o => {
-        if(!o.isMesh || !o.geometry) return;
-        const pos=o.geometry.attributes.position, idx=o.geometry.index, m=o.matrixWorld;
-        const tc = idx ? idx.count/3 : pos.count/3;
-        for(let t=0;t<tc;t++){
-          let a,b,c; if(idx){ a=idx.getX(3*t); b=idx.getX(3*t+1); c=idx.getX(3*t+2); } else { a=3*t; b=3*t+1; c=3*t+2; }
-          v0.fromBufferAttribute(pos,a).applyMatrix4(m); v1.fromBufferAttribute(pos,b).applyMatrix4(m); v2.fromBufferAttribute(pos,c).applyMatrix4(m);
-          const cx=(v0.x+v1.x+v2.x)/3, cz=(v0.z+v1.z+v2.z)/3;
-          if(!pointInPoly(cx, cz, poly)) continue;
-          e1.subVectors(v1,v0); e2.subVectors(v2,v0);
-          surf += e1.cross(e2).length()/2;  // gerçek 3B üçgen alanı
-        }
-      });
-      return {planar, surf};
-    }
-    function updateAreaReadout(){
-      readout.replaceChildren(); readout.style.display='block';
-      if(apts.length < 3){ readout.append(document.createTextNode(Tt('ar.prompt',{n:apts.length}))); return; }
-      const mkBtn=(txt,bg,fn)=>{ const b=document.createElement('button'); b.textContent=txt; b.style.cssText='background:'+bg+';color:#121413;border:0;border-radius:0;padding:4px 10px;margin:0 3px;cursor:pointer;font-size:12px;font-weight:600'; b.onclick=fn; return b; };
-      readout.append(document.createTextNode(apts.length+' '+Tt('common.points')+' · '));
-      readout.append(mkBtn(Tt('ar.calc'), '#E8491D', () => {
-        readout.replaceChildren(document.createTextNode(Tt('vol.calcing')));
-        setTimeout(() => {
-          const r=computeArea(); readout.replaceChildren();
-          const bp=document.createElement('b'); bp.textContent=fmt0(r.planar)+' m²';
-          const bs=document.createElement('b'); bs.textContent=fmt0(r.surf)+' m²';
-          const bk=document.createElement('b'); bk.textContent=(r.planar>0?(r.surf/r.planar):1).toLocaleString(LOC(),{maximumFractionDigits:2})+'×';
-          readout.append(Tt('ar.planar'), bp, Tt('ar.surf'), bs, Tt('ar.rough'), bk, '  ');
-          readout.append(mkBtn(Tt('common.clearbtn'), '#D9D6CE', () => { clearArea(); updateAreaReadout(); }));
-        }, 30);
-      }));
-      readout.append(mkBtn(Tt('common.clearbtn'), '#D9D6CE', () => { clearArea(); updateAreaReadout(); }));
-    }
-    if(btnArea) btnArea.onclick = () => {
-      areaMode = !areaMode; btnArea.classList.toggle('on', areaMode);
-      if(areaMode){ ensureBVH(); measuring=false; btnM.classList.remove('on'); volMode=false; if(btnV) btnV.classList.remove('on'); elevMode=false; if(btnE) btnE.classList.remove('on'); profileMode=false; if(btnP) btnP.classList.remove('on'); clearMeasure(); clearVol(); clearProfile(); clearArea(); renderer.domElement.style.cursor='crosshair'; updateAreaReadout(); }
-      else { renderer.domElement.style.cursor=''; clearArea(); readout.style.display='none'; }
-    };
-
-
-    // ---- Sinematik tur: 360° yörünge ya da rota (kayıt/indirme YOK) ----
-    const btnTour = document.getElementById('t-tour');
-    let touring = false, tourSaved = null, waypoints = [];
-    function stopTour(ok){
-      if(!touring) return; touring = false;
-      if(btnTour) btnTour.classList.remove('on');
-      controls.enabled = true;
-      activeRender = tourSaved; tourSaved = null;   // ana render döngüsünü geri ver
-      if(ok) setStatus(Tt('tour.done'), true);
-    }
-    function startTour(){
-      if(!current){ return; }
-      touring = true; if(btnTour) btnTour.classList.add('on');
-      resetTools(); controls.autoRotate = false; if(btnR) btnR.classList.remove('on');
-      controls.enabled = false;
-      tourSaved = activeRender; activeRender = null;   // çift render'i önle
-      const useRoute = waypoints.length >= 2;
-      const dur = useRoute ? Math.min(24000, 4000 + waypoints.length*3500) : 14000, t0 = performance.now();
-      const ease = p => 0.5 - 0.5*Math.cos(p*Math.PI);
-      let posCurve, tgtCurve, radius, a0, y0;
-      if(useRoute){
-        posCurve = new THREE.CatmullRomCurve3(waypoints.map(w=>w.pos.clone()), false, 'catmullrom', 0.5);
-        tgtCurve = new THREE.CatmullRomCurve3(waypoints.map(w=>w.tgt.clone()), false, 'catmullrom', 0.5);
-      } else {
-        radius = camera.position.distanceTo(controls.target) || modelSize;
-        a0 = Math.atan2(camera.position.z - controls.target.z, camera.position.x - controls.target.x);
-        y0 = camera.position.y;
-      }
-      function step(now){
-        if(!touring) return;
-        const p = Math.min(1, (now - t0)/dur), pe = ease(p);
-        if(useRoute){
-          camera.position.copy(posCurve.getPoint(pe));
-          controls.target.copy(tgtCurve.getPoint(pe));
-        } else {
-          const ang = a0 + pe*Math.PI*2;
-          camera.position.set(controls.target.x + radius*Math.cos(ang), y0, controls.target.z + radius*Math.sin(ang));
-        }
-        camera.lookAt(controls.target);
-        setStatus(Tt('tour.run',{p:Math.round(p*100)}));
-        camera.updateMatrixWorld(); sizeDots([measureGroup, volGroup, areaGroup]);
-        renderer.render(scene, camera);
-        if(p < 1 && touring) requestAnimationFrame(step); else stopTour(true);
-      }
-      requestAnimationFrame(step);
-    }
-    if(btnTour) btnTour.onclick = () => { if(touring) stopTour(false); else startTour(); };
-    // Rota noktası: şu anki kamera açısını tur rotasına ekle (Tur bu noktalardan geçer)
-    const btnWp = document.getElementById('t-waypoint');
-    if(btnWp) btnWp.onclick = () => {
-      if(!current) return;
-      waypoints.push({ pos: camera.position.clone(), tgt: controls.target.clone() });
-      readout.replaceChildren(document.createTextNode(Tt('wp.added',{n:waypoints.length})));
-      const clr = document.createElement('button'); clr.textContent = Tt('wp.clear');
-      clr.style.cssText='background:#D9D6CE;color:#121413;border:0;border-radius:0;padding:4px 10px;margin-left:4px;cursor:pointer;font-size:12px;font-weight:600';
-      clr.onclick = () => { waypoints.length = 0; readout.style.display='none'; };
-      readout.append(clr); readout.style.display='block';
-    };
-
-    // ---- Güneş / gölge simülasyonu: konumdan (enlem/boylam) + tarih-saatten gerçek güneş açısı ----
-    const LAT = 39.540452, LON = 40.4746;
-    const sunPanel = document.getElementById('sun-panel'), btnSun = document.getElementById('t-sun');
-    const sunDateEl = document.getElementById('sun-date'), sunTimeEl = document.getElementById('sun-time'),
-          sunTimeVal = document.getElementById('sun-time-val'), sunInfo = document.getElementById('sun-info');
-    let sunOn = false, fillHemi = null, fillAmb = null;
-    sun.target.position.set(0,0,0); scene.add(sun.target);
-    function solarPos(dt){  // NOAA basitleştirilmiş: yerel Date -> {el, az} derece
-      const rad=Math.PI/180, JD=dt.getTime()/86400000 + 2440587.5, n=JD-2451545.0;
-      const L=((280.460+0.9856474*n)%360+360)%360, g=(((357.528+0.9856003*n)%360+360)%360)*rad;
-      const lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*rad, eps=(23.439-0.0000004*n)*rad;
-      const ra=Math.atan2(Math.cos(eps)*Math.sin(lam), Math.cos(lam)), dec=Math.asin(Math.sin(eps)*Math.sin(lam));
-      const GMST=((18.697374558+24.06570982441908*n)%24+24)%24, LST=((GMST*15+LON)%360)*rad;
-      const H=LST-ra, phi=LAT*rad;
-      const el=Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H));
-      let az=Math.atan2(Math.sin(H), Math.cos(H)*Math.sin(phi)-Math.tan(dec)*Math.cos(phi));
-      return { el: el/rad, az: (az/rad+180+360)%360 };
-    }
-    function curSunDate(){
-      const ds=(sunDateEl.value||'2025-07-15').split('-').map(Number), mins=+sunTimeEl.value;
-      return new Date(Date.UTC(ds[0], ds[1]-1, ds[2], Math.floor(mins/60)-3, mins%60)); // TR yerel (UTC+3)
-    }
-    function configShadowCam(){
-      const s=(modelSize||500)*0.62, m=(modelSize||500);
-      sun.shadow.camera.left=-s; sun.shadow.camera.right=s; sun.shadow.camera.top=s; sun.shadow.camera.bottom=-s;
-      sun.shadow.camera.near=m*0.05; sun.shadow.camera.far=m*6;
-      sun.shadow.mapSize.set(4096,4096); sun.shadow.bias=-0.0004; sun.shadow.normalBias=Math.max(0.4, m*0.0015);
-      sun.shadow.camera.updateProjectionMatrix();
-    }
-    function updateSun(){
-      const p=solarPos(curSunDate()), mins=+sunTimeEl.value;
-      sunTimeVal.textContent=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
-      if(p.el<=0.5){ sunInfo.textContent=Tt('sun.below'); sun.intensity=0.08; renderer.shadowMap.needsUpdate=true; return; }
-      const elr=p.el*Math.PI/180, azr=p.az*Math.PI/180, dist=(modelSize||500)*2.2;
-      sun.position.set(dist*Math.cos(elr)*Math.sin(azr), dist*Math.sin(elr), -dist*Math.cos(elr)*Math.cos(azr)); // K=-Z, D=+X
-      sun.target.updateMatrixWorld();
-      sun.intensity = 1.0 + 1.5*Math.sin(elr);
-      const en=(window.getLang&&window.getLang()==='en');
-      const yon=(en?['N','NE','E','SE','S','SW','W','NW']:['K','KD','D','GD','G','GB','B','KB'])[Math.round(p.az/45)%8];
-      sunInfo.textContent=Tt('sun.info',{el:p.el.toFixed(0), az:p.az.toFixed(0), d:yon});
-      renderer.shadowMap.needsUpdate=true;
-    }
-    function setSun(on){
-      sunOn=on; btnSun.classList.toggle('on', on); sunPanel.style.display=on?'block':'none';
-      renderer.shadowMap.enabled=on; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
-      sun.castShadow=on;
-      if(fillHemi===null) fillHemi=scene.getObjectByProperty('type','HemisphereLight');
-      if(fillAmb===null) fillAmb=scene.getObjectByProperty('type','AmbientLight');
-      if(on){
-        if(fillHemi) fillHemi.intensity=0.32; if(fillAmb) fillAmb.intensity=0.22;  // gölgeler görünsün
-        if(current) current.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
-        configShadowCam(); updateSun();
-      } else {
-        if(fillHemi) fillHemi.intensity=1.2; if(fillAmb) fillAmb.intensity=0.35;
-        sun.position.set(1,2,1.5); sun.intensity=1.3;
-      }
-      renderer.shadowMap.needsUpdate=true;
-    }
-    if(sunDateEl && !sunDateEl.value) sunDateEl.value='2025-07-15';
-    if(sunTimeEl) sunTimeEl.oninput=()=>updateSun();
-    if(sunDateEl) sunDateEl.onchange=()=>updateSun();
-    if(btnSun) btnSun.onclick=()=>setSun(!sunOn);
-    const sunCloseBtn=document.getElementById('t-sun-close'); if(sunCloseBtn) sunCloseBtn.onclick=()=>setSun(false);
-    // Kamera görünümü bağlantısı: hash'i güncelle + URL kopyala
-    const btnShare = document.getElementById('t-share');
-    if(btnShare) btnShare.onclick = () => {
-      history.replaceState(null, '', '#' + camToHash());
-      const url = location.href, o = btnShare.textContent;
-      const show = k => { btnShare.textContent = Tt(k); announce(Tt(k)); setTimeout(() => btnShare.textContent = o, 1500); };
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => show('cite.copied')).catch(() => show('cite.fail')); else show('cite.fail');
-    };
-    const kun = document.getElementById('kunye');
-    const btnKun = document.getElementById('t-kunye');
-    const setKun = on => { kun.style.display = on ? 'block' : 'none'; btnKun.setAttribute('aria-expanded', on ? 'true' : 'false'); };
-    btnKun.onclick = () => setKun(kun.style.display !== 'block');
-    document.getElementById('kunye-close').onclick = () => { setKun(false); btnKun.focus(); };
-
-    // ---- Yardım paneli: araç gruplarından (ad + açıklama) dinamik liste ----
-    const helpPanel = document.getElementById('help-panel'), btnHelp = document.getElementById('t-help');
-    function buildHelp(){
-      const list = document.getElementById('hp-list'); if(!list) return;
-      while(list.firstChild) list.removeChild(list.firstChild);
-      document.querySelectorAll('#tools .tgroup').forEach(grp => {
-        const gl = grp.querySelector('.tglabel');
-        const gd = document.createElement('div'); gd.className='hp-grp'; gd.textContent = gl ? gl.textContent : ''; list.appendChild(gd);
-        grp.querySelectorAll('.tgbtns button').forEach(b => {
-          if(b.id==='t-help') return;
-          const row=document.createElement('div'); row.className='hp-item';
-          const n=document.createElement('div'); n.className='hp-name'; n.textContent=b.textContent;
-          const d=document.createElement('div'); d.className='hp-desc'; d.textContent=b.title||'';
-          row.append(n,d); list.appendChild(row);
-        });
-      });
-    }
-    // Yerel <dialog>: odak içeride kalır, Esc kapatır, kapanınca odak düğmeye döner; zemine tıklama da kapatır.
-    if(btnHelp) btnHelp.onclick = () => { buildHelp(); if(!helpPanel.open) helpPanel.showModal(); };
-    const helpCloseBtn=document.getElementById('t-help-close'); if(helpCloseBtn) helpCloseBtn.onclick=()=>helpPanel.close();
-    if(helpPanel) helpPanel.addEventListener('click', e=>{ if(e.target===helpPanel) helpPanel.close(); });
-    // Esc: açık yan paneli kapatır (iletişim kutusu ve yasal pencere kendi Esc'lerini yönetir)
-    addEventListener('keydown', e => {
-      if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('dialog[open]')) return;
-      const pp = document.getElementById('profile-panel');
-      if (kun.style.display === 'block') { setKun(false); btnKun.focus(); }
-      else if (sunOn) { setSun(false); if (btnSun) btnSun.focus(); }
-      else if (pp && pp.style.display && pp.style.display !== 'none') { clearProfile(); if (btnP) btnP.focus(); }
+    const inceleme = kur({
+      THREE, scene, camera, controls, renderer, host, sun, hemi, amb, kirlet, goster, MIDZ, ZTX, ZTZ,
+      YET, depo, LAT: 39.540452, LON: 40.4746,
+      atif: { baslik: 'Konarlı Şelalesi-Tercan (Erzincan)', yil: '2026', slug: SLUG, yazar: 'Taş, Mehmet Akif', url: 'https://mehmetakiftas.com/konarli/' },
+      get model(){ return current; }, get c0(){ return c0; }, get boyut(){ return modelSize; }, get modelAd(){ return lastLoadedUrl; }, get modelNo(){ return modelNo; },
+      T: Tt, EN: isEN, LOC, duyur: announce, durum: setStatus, belirBitir, hataMetni: errText, hataTuru: errKind, ilerleme: PG, kameraAdresi: camToHash,
     });
 
-    // ---- Atıf üretici (BibTeX / RIS) ----
-    const CITE = { title: 'Konarlı Şelalesi-Tercan (Erzincan)', year: '2026', slug: 'konarli', author: 'Taş, Mehmet Akif',
-                   url: 'https://mehmetakiftas.com/konarli/' };
-    // Tüm hakları saklı: atıfta açık lisans iddiası yok.
-    const bibtex = () =>
-`@misc{tas_${CITE.slug}_${CITE.year},
-  author       = {${CITE.author}},
-  title        = {{${CITE.title}} — İHA fotogrametrisi 3B modeli},
-  year         = {${CITE.year}},
-  howpublished = {\\url{${CITE.url}}}
-}`;
-    const ris = () =>
-`TY  - DATA
-AU  - ${CITE.author}
-TI  - ${CITE.title} — İHA fotogrametrisi 3B modeli
-PY  - ${CITE.year}
-UR  - ${CITE.url}
-ER  - `;
-    function copyCite(text, btn){
-      const show = k => { const t=btn.textContent; btn.textContent=Tt(k); announce(Tt(k)); setTimeout(()=>btn.textContent=t,1500); };
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => show('cite.copied')).catch(() => show('cite.fail'));
-      else show('cite.fail');
-    }
-    document.getElementById('cite-bib').onclick = () => copyCite(bibtex(), document.getElementById('cite-bib'));
-    document.getElementById('cite-ris').onclick = () => copyCite(ris(), document.getElementById('cite-ris'));
-
-    function resize(){ const w=host.clientWidth, h=host.clientHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
-    addEventListener('resize', resize);
-    views.model.onActivate = () => { resize(); activeRender = () => { controls.update(); adaptNear(); camera.updateMatrixWorld(); sizeDots([measureGroup, volGroup, areaGroup]); renderer.render(scene,camera); }; };
+    function resize(){ const w=host.clientWidth, h=host.clientHeight; if(!w || !h) return; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); inceleme.yerlestir(); kirlet(); }
+    new ResizeObserver(resize).observe(host);   // pencere, yasal şerit, tam ekran ve üst çubuk değişiminin hepsi
+    views.model.onActivate = () => { resize(); activeRender = () => {
+      belirKare();
+      const surulen = inceleme.kare(performance.now()); if(surulen || (!ucus && controls.update())) kirlet();
+      if(kirli <= 0) return; kirli--;
+      adaptNear(); camera.updateMatrixWorld(); renderer.render(scene,camera); inceleme.cizildi();
+    }; };
     resize();
     views.model.onActivate();
     // Şifre sorulmaz: anahtar Worker'dan (VG) gelir; ilk model yasal uyarı okunurken arkada yüklenir.
     load('medium.glb', document.querySelector('.q.active'));
   }
+
 
   // Bir <img>'in yüklenmesini bekle (aynı src yeniden atanırsa load olayı gelmeyebilir → complete denetimi).
   function setImg(img, url){
@@ -1239,9 +899,17 @@ ER  - `;
       if (shown) bd.hide();
       v.addTiledImage({ tileSource:{type:'image', url: cu}, index:1, opacity:1 });
     }
+    // Nokta sorgusu ve sınıf seçimi: görsel yalnız zemindir, sayılar analiz paketinden okunur (görsel çerçevesi YET.cerceve).
+    const ar = demAraclari({ YET, depo, T: Tt, EN: isEN, LOC, duyur: announce, lejant: document.getElementById('dem-legend'), kutu: document.getElementById('dem-oku'), secildi: () => ortuYaz() });
+    let ortuEl = null, ortuNo = 0, imEl = null, imUv = null;
+    async function ortuYaz(){ const no = ++ortuNo, n = await ar.ortu(); if (no !== ortuNo) return; if (ortuEl) { v.removeOverlay(ortuEl); ortuEl = null; } if (n && v.world.getItemAt(0)) { n.style.pointerEvents = 'none'; v.addOverlay({ element: ortuEl = n, location: new OpenSeadragon.Rect(0, 0, 1, ar.boy / ar.en) }); } imYaz(); }
+    function imYaz(){ if (imEl) v.removeOverlay(imEl); imEl = null; if (!imUv || !v.world.getItemAt(0)) return; imEl = document.createElement('div'); imEl.className = 'dem-im'; v.addOverlay({ element: imEl, location: new OpenSeadragon.Point(imUv[0], imUv[1] * ar.boy / ar.en), placement: OpenSeadragon.Placement.CENTER, checkResize: false }); }
+    function demSor(p){ const u = p.x, w = p.y * ar.en / ar.boy; if (ar.sor(u, w)) { imUv = [u, w]; imYaz(); } }
+    v.addHandler('canvas-click', e => { if (e.quick) demSor(v.viewport.pointFromPixel(e.position)); });
+    v.canvas.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); demSor(v.viewport.getCenter(true)); } });
     function showLeg(leg){ document.querySelectorAll('#dem-legend .leg').forEach(l => { if(l.dataset.leg!=='contour') l.style.display = (l.dataset.leg === leg) ? 'block' : 'none'; }); }
     // Taban katman açılınca (open): ölçek + (açıksa) kontur + lejant AYNI ANDA güncellenir (görüntü gelmeden lejant değişmez).
-    v.addHandler('open', () => { addScalebar(); addContour(); showLeg(pendLeg); bd.hide(); });
+    v.addHandler('open', () => { ortuEl = imEl = null; addScalebar(); addContour(); showLeg(pendLeg); ar.secimKaldir(); ortuYaz(); bd.hide(); });
     v.addHandler('open-failed', () => bd.show(VT('view.fail', { n: pendName, r: VT('err.img') }), () => { bd.show(VT('view.loading', { n: pendName })); v.open({ type:'image', url: pendUrl }); }));
     // Taban katman butonları (toggle hariç)
     const demBtns = [...document.querySelectorAll('#dem-layers .dl:not(.dl-toggle)')];
@@ -1264,6 +932,7 @@ ER  - `;
       if(contourOn) addContour(); else { ctSeq++; removeContour(); }
       document.querySelectorAll('#dem-legend .leg').forEach(l => { if(l.dataset.leg==='contour') l.style.display = contourOn ? 'block' : 'none'; });
     };
+    views.dem2d.hazir = true; katmanUygula('dem2d');
   });
   views.dem2d && (views.dem2d.onActivate = () => { activeRender = null; });
 
@@ -1271,7 +940,7 @@ ER  - `;
   registerView('compare', async () => {
     const wrap=document.getElementById('cmp-wrap'), base=document.getElementById('cmp-base'),
           topImg=document.getElementById('cmp-top-img'), top=document.getElementById('cmp-top'),
-          div=document.getElementById('cmp-divider'), lblR=document.getElementById('cmp-lbl-r');
+          div=document.getElementById('cmp-divider'); let cmpKey = 'dem.relief';
     const bd = viewBadge('compare');
     const pct = n => (p, g, t) => bd.show(VT('view.loadingpct', { n, p: PG(p, g, t) }));
     bd.show(VT('view.loading', { n: Tt('tab.ortho') }));
@@ -1280,16 +949,36 @@ ER  - `;
     const tu = await decAsset('dem_relief.jpg', { onPct: pct(Tt('dem.relief')) });
     await Promise.all([setImg(base, bu), setImg(topImg, tu)]);
     bd.hide();
-    let pct0=50, drag=false;
-    const rng=document.getElementById('cmp-range');
-    function setPct(p){ pct0=Math.max(0,Math.min(100,p)); top.style.clipPath='inset(0 0 0 '+pct0+'%)'; div.style.left=pct0+'%'; if(rng && +rng.value!==Math.round(pct0)) rng.value=Math.round(pct0); }
-    setPct(50);
-    if(rng) rng.addEventListener('input', ()=>setPct(+rng.value));
-    const xToPct=cx=>{ const r=wrap.getBoundingClientRect(); return (cx-r.left)/r.width*100; };
-    div.addEventListener('pointerdown', e=>{ drag=true; try{div.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault(); });
-    wrap.addEventListener('pointermove', e=>{ if(drag) setPct(xToPct(e.clientX)); });
-    addEventListener('pointerup', ()=>{ drag=false; });
-    wrap.addEventListener('pointerdown', e=>{ if(e.target!==div && !div.contains(e.target)) setPct(xToPct(e.clientX)); });
+    const $c = id => document.getElementById(id), rng = $c('cmp-range'), imEl = $c('cmp-im'), taslar = [base, topImg];
+    let pct0 = 50, ters = false, gor = { s: 1, x: 0, y: 0 }, ortuEl = null, ortuNo = 0, imUv = null;
+    // Bölücü: üst katman (DEM ürünü) yalnız kendi tarafında görünür; taraf değişince kırpma yönü değişir.
+    function setPct(p){ pct0 = Math.max(0, Math.min(100, p)); top.style.clipPath = ters ? `inset(0 ${100 - pct0}% 0 0)` : `inset(0 0 0 ${pct0}%)`; div.style.left = pct0 + '%'; if (+rng.value !== Math.round(pct0)) rng.value = Math.round(pct0); document.querySelectorAll('#cmp-konum button').forEach(b => b.classList.toggle('active', +b.dataset.p === Math.round(pct0))); }
+    // İki görüntü tek dönüşümle kayar ve büyür: aynı yer hep üst üste kalır.
+    const kutu = () => { const r = { width: wrap.clientWidth, height: wrap.clientHeight }, o = topImg.naturalWidth / topImg.naturalHeight, w = Math.min(r.width, r.height * o), h = w / o; return { r, w, h, x: (r.width - w) / 2, y: (r.height - h) / 2 }; };
+    function gorYaz(){
+      const k = kutu(); if (!k.w) return; gor.s = Math.min(24, Math.max(1, gor.s)); gor.x = Math.min(0, Math.max(-k.r.width * (gor.s - 1), gor.x)); gor.y = Math.min(0, Math.max(-k.r.height * (gor.s - 1), gor.y));
+      const t = `translate(${gor.x}px,${gor.y}px) scale(${gor.s})`; taslar.forEach(i => { i.style.transform = t; }); if (ortuEl) ortuEl.style.transform = t;
+      imEl.hidden = !imUv; if (imUv) imEl.style.transform = `translate(${gor.x + gor.s * (k.x + imUv[0] * k.w)}px,${gor.y + gor.s * (k.y + imUv[1] * k.h)}px)`;
+      const mp = k.w * gor.s / 1457.3, m = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].filter(a => a * mp <= 130).pop() || 1, o = $c('cmp-olcek'); o.firstElementChild.textContent = m >= 1000 ? m / 1000 + ' km' : m + ' m'; o.lastElementChild.style.width = m * mp + 'px';
+    }
+    const buyut = (k, x, y) => { const s0 = gor.s; gor.s = Math.min(24, Math.max(1, s0 * k)); const q = gor.s / s0; gor.x = x - (x - gor.x) * q; gor.y = y - (y - gor.y) * q; gorYaz(); };
+    const ar = demAraclari({ YET, depo, T: Tt, EN: isEN, LOC, duyur: announce, lejant: $c('cmp-legend'), kutu: $c('cmp-oku'), secildi: () => ortuYaz() });
+    async function ortuYaz(){ const no = ++ortuNo, n = await ar.ortu(); if (no !== ortuNo) return; ortuEl?.remove(); ortuEl = n; if (n) { n.className = 'cmp-ortu'; top.append(n); } gorYaz(); }
+    setPct(50); gorYaz(); new ResizeObserver(gorYaz).observe(wrap);
+    rng.addEventListener('input', () => setPct(+rng.value)); document.querySelectorAll('#cmp-konum button').forEach(b => { b.onclick = () => setPct(+b.dataset.p); });
+    const etiket = (n, k) => { n.setAttribute('data-i18n', k); n.textContent = Tt(k); }, tarafYaz = () => { etiket($c(ters ? 'cmp-lbl-l' : 'cmp-lbl-r'), cmpKey); etiket($c(ters ? 'cmp-lbl-r' : 'cmp-lbl-l'), 'cmp.ortho'); };
+    $c('cmp-cevir').onclick = () => { ters = !ters; setPct(pct0); tarafYaz(); }; $c('cmp-tum').onclick = () => { gor = { s: 1, x: 0, y: 0 }; gorYaz(); }; $c('cmp-op').oninput = e => { top.style.opacity = 1 - e.target.value / 100; };
+    const sorB = $c('cmp-sor'); let sorgu = false; $c('cmp-oku').hidden = true; if (sorB) sorB.onclick = () => { sorgu = !sorgu; sorB.classList.toggle('active', sorgu); $c('cmp-oku').hidden = !sorgu; if (!sorgu) { imUv = null; gorYaz(); } };
+    // Sürükleme görüntüyü kaydırır, tutamak bölücüyü; tıklama bölücüyü oraya getirir ya da (sorgu açıkken) noktayı okur.
+    const isa = new Map(); let bas = null, araU = 0, bol = false; const yer = e => { const r = wrap.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    wrap.addEventListener('pointerdown', e => { if (e.button) return; bol = div.contains(e.target); isa.set(e.pointerId, yer(e)); try { wrap.setPointerCapture(e.pointerId); } catch {} bas = isa.size === 1 && !bol ? yer(e) : null; araU = 0; e.preventDefault(); });
+    wrap.addEventListener('pointermove', e => {
+      const o = isa.get(e.pointerId); if (!o) return; const y = yer(e); if (bol) { setPct(y[0] / wrap.clientWidth * 100); return; }
+      if (isa.size === 2) { isa.set(e.pointerId, y); const [a, b] = [...isa.values()], u = Math.hypot(a[0] - b[0], a[1] - b[1]); if (araU) buyut(u / araU, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); araU = u; bas = null; return; }
+      if (bas && Math.hypot(y[0] - bas[0], y[1] - bas[1]) < 5) return; bas = null; isa.set(e.pointerId, y); gor.x += y[0] - o[0]; gor.y += y[1] - o[1]; gorYaz();
+    });
+    const birak = e => { const b = bas; isa.delete(e.pointerId); bas = null; araU = 0; if (e.type !== 'pointerup' || !b || isa.size) return; if (!sorgu) { setPct(b[0] / wrap.clientWidth * 100); return; } const k = kutu(), u = ((b[0] - gor.x) / gor.s - k.x) / k.w, w = ((b[1] - gor.y) / gor.s - k.y) / k.h; if (ar.sor(u, w)) { imUv = [u, w]; gorYaz(); } };
+    wrap.addEventListener('pointerup', birak); wrap.addEventListener('pointercancel', birak); wrap.addEventListener('wheel', e => { e.preventDefault(); buyut(Math.exp(-Math.sign(e.deltaY) * Math.min(.35, Math.abs(e.deltaY) * .0022)), ...yer(e)); }, { passive: false });
     // Karşılaştır lejantı: sağdaki seçilen DEM katmanına göre doğru lejantı göster.
     const cmpLeg=document.getElementById('cmp-legend');
     const IMG2LEG={'dem_relief.jpg':'dem','slope.jpg':'slope','aspect.jpg':'aspect','contour.jpg':'contour'};
@@ -1308,8 +997,7 @@ ER  - `;
         await setImg(topImg, u);
         if (my !== cmpSeq) return;
       } catch (e) { console.error(e); if (my === cmpSeq) { markCmp(cmpCur); bd.show(VT('view.fail', { n: nm, r: errText(e) }), () => b.onclick()); } return; }
-      cmpCur = b.dataset.img; showCmpLeg(b.dataset.img); bd.hide();
-      if(lblR){ lblR.setAttribute('data-i18n', b.dataset.key); lblR.textContent=Tt(b.dataset.key); }
+      cmpCur = b.dataset.img; cmpKey = b.dataset.key; ar.secimKaldir(); ortuYaz(); showCmpLeg(b.dataset.img); tarafYaz(); bd.hide();
     });
   });
   views.compare && (views.compare.onActivate = () => { activeRender = null; });

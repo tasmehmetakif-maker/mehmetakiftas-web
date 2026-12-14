@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" id="ust">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" data-csp="strict" content="default-src 'self'; script-src 'self' 'sha256-eg0xVMj7dEqpDrw198tA86HqwDguhCEZviwZz0bPP6w=' 'sha256-jzL/1/GTulrXmexS7t+xwD6/mcoLbttEH/AZRIOv8OY=' 'sha256-moRUA8SsE5hGZ3j/rIiffcq5pYqxwmBp6Q9cpjdZdSA=' 'sha256-GArAsVJqTYZLLb65vdMUw35m8qJotj9NilqUGDNNHQI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://surek-counter.tas-mehmet-akif.workers.dev https://api.openalex.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" data-csp="strict" content="default-src 'self'; script-src 'self' 'sha256-eg0xVMj7dEqpDrw198tA86HqwDguhCEZviwZz0bPP6w=' 'sha256-jzL/1/GTulrXmexS7t+xwD6/mcoLbttEH/AZRIOv8OY=' 'sha256-9Jp4hPtN4zlpwKuUbFzI1h1aLHvyDclEBh630SP2AAY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://surek-counter.tas-mehmet-akif.workers.dev https://api.openalex.org; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="text-scale" content="scale" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Yayınlar — Dr. Öğr. Üyesi Mehmet Akif Taş</title>
-<meta name="description" content="Dr. Öğr. Üyesi Mehmet Akif Taş — makaleler, bildiriler, kitap bölümleri ve veri setleri: özet, DOI, konu etiketleri ve APA atıfı." />
+<meta name="description" content="Dr. Öğr. Üyesi Mehmet Akif Taş — makaleler, bildiriler, kitaplar ve veri seti: varsa özet ve DOI; APA, BibTeX ve RIS biçiminde kopyalanabilir künyeler." />
 <meta property="og:title" content="Yayınlar — Dr. Öğr. Üyesi Mehmet Akif Taş" />
-<meta property="og:description" content="29 akademik yayın (11 makale, 12 bildiri, 1 kitap, 5 kitap bölümü) ve veri seti: özet, DOI ve APA atıflarıyla." />
+<meta property="og:description" content="29 akademik yayın (11 makale, 12 bildiri, 1 kitap, 5 kitap bölümü); ayrıca bir veri seti ve doktora tezi. APA, BibTeX ve RIS künyeleriyle." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://mehmetakiftas.com/yayinlar.html" />
 <meta property="og:image" content="https://mehmetakiftas.com/surek-onizleme.jpg" />
@@ -25,407 +25,987 @@
 <script>document.documentElement.classList.add('js');
 ['pagereveal','pageswap'].forEach(function (n) { window.addEventListener(n, function (e) { var v = e.viewTransition; if (v) { v.finished.catch(function () {}); if (v.ready) v.ready.catch(function () {}); } }); });</script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261112" />
-<link rel="stylesheet" href="/tokens.css?v=20261112" />
-<link rel="stylesheet" href="doc.css?v=20261112" />
+<link rel="stylesheet" href="/tokens.css?v=20261214" />
+<link rel="stylesheet" href="/doc.css?v=20261214" />
 <style>
-  /* ===== Yayınlar — dergi "içindekiler" düzeni (Pafta) ===== */
-  .phead { padding:clamp(44px,7vw,104px) 0 0; }
-  .phead .dlbl { display:flex; gap:14px; align-items:baseline; margin-bottom:clamp(14px,2vw,24px); }
-  .phead .dlbl .dmono { color:var(--acct); }
-  h1 { font:300 clamp(3.1rem,1.6rem + 7.2vw,7.6rem)/.94 var(--serif); letter-spacing:-.038em; margin-bottom:clamp(18px,2.4vw,30px); }
-  .lead { max-width:60ch; color:var(--fg2); font-size:1.06rem; }
-  .stat { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--fg); margin-top:clamp(30px,4.6vw,60px); }
-  .stat div { display:flex; flex-direction:column; gap:10px; padding:clamp(14px,1.8vw,22px) 12px clamp(14px,1.8vw,22px) 0; border-bottom:1px solid var(--rule);
-              font:500 .7rem/1.25 var(--sans); font-stretch:94%; letter-spacing:.17em; text-transform:uppercase; color:var(--fg2); }
-  .stat div + div { border-left:1px solid var(--rule); padding-left:clamp(12px,1.6vw,22px); }
-  .stat b { font:300 clamp(2.4rem,5.6vw,4.6rem)/.88 var(--serif); letter-spacing:-.035em; color:var(--fg); font-variant-numeric:lining-nums tabular-nums; }
-  h2 { display:flex; align-items:baseline; justify-content:space-between; gap:16px; font:300 clamp(1.9rem,3.8vw,3.1rem)/1.05 var(--serif); letter-spacing:-.026em;
-       margin-top:clamp(56px,8vw,112px); padding-bottom:clamp(12px,1.6vw,18px); border-bottom:1px solid var(--fg); }
-  h2 .c { font:400 .8rem/1 var(--mono); letter-spacing:0; color:var(--fg2); }
-  .pub { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,9.9fr); column-gap:clamp(14px,2vw,28px); padding:clamp(20px,2.6vw,32px) 0; border-bottom:1px solid var(--rule); }
-  .js .pub { opacity:0; transform:translate3d(0,22px,0); transition:opacity .9s var(--ease), transform 1.1s var(--ease); }
-  .js .pub.in { opacity:1; transform:none; }
-  .yr { font:300 clamp(1.4rem,2.2vw,1.95rem)/1 var(--serif); letter-spacing:-.02em; font-variant-numeric:lining-nums tabular-nums; }
-  .det { min-width:0; }
-  .pt { font:400 clamp(1.16rem,1.6vw,1.44rem)/1.24 var(--serif); letter-spacing:-.012em; margin-bottom:7px; overflow-wrap:anywhere; text-wrap:pretty; }
-  .pt a { transition:color .3s ease; }
-  .pt a:hover { color:var(--acct); }
-  .pa { font-size:.9rem; color:var(--fg2); overflow-wrap:anywhere; }
-  .tags { margin:13px 0 4px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
-  .t { font-size:.78rem; line-height:1.35; color:var(--fg2); max-width:100%; overflow-wrap:anywhere; }
-  .t.jrnl { font:italic 400 1rem/1.3 var(--serif); color:var(--fg); margin-right:2px; }
-  .t.ix { font-weight:500; font-size:.7rem; letter-spacing:.07em; color:var(--fg); border:1px solid var(--fg3); padding:2px 7px; }
-  .t.doi { font:400 .74rem/1.35 var(--mono); color:var(--fg2); }
-  .t.kw::before { content:'\00B7'; margin-right:9px; color:var(--fg3); }
-  .abs { font-size:.95rem; color:var(--fg2); margin:11px 0; max-width:76ch; }
-  .apa { font-size:.8rem; line-height:1.6; color:var(--fg2); background:var(--panel); border-left:2px solid var(--accent); padding:11px 14px; margin:13px 0 10px; overflow-wrap:anywhere; }
-  .apa .apatext { display:inline; }
-  .cpy { margin-left:10px; vertical-align:baseline; min-block-size:24px; min-inline-size:44px; background:none; border:1px solid var(--fg3); color:var(--fg); padding:4px 9px 3px; font:500 .62rem/1.5 var(--sans); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; white-space:nowrap; transition:background-color .3s ease, border-color .3s ease; }
-  .cpy:hover, .cpy:focus-visible { background:var(--accent); border-color:var(--accent); color:#121413; }
-  .pl { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:8px; }
-  .pl a { font-size:.84rem; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--fg3); transition:color .3s ease; }
-  .pl a:hover { color:var(--acct); text-decoration-color:currentColor; }
-  .note { font-size:.82rem; font-style:italic; color:var(--fg2); margin-top:8px; }
-  .note a { text-decoration:underline; text-underline-offset:3px; }
-  .note a:hover { color:var(--acct); }
-  @media (max-width:760px) {
-    .pub { grid-template-columns:1fr; row-gap:8px; }
-    .stat { grid-template-columns:1fr 1fr; }
-    .stat div:nth-child(3) { border-left:0; padding-left:0; }
+  /* ===== Yayın arşivi — bilimsel monografi: solda sabit tür dizini, sağda hizalı kayıtlar ===== */
+  .phead { padding:clamp(36px,5vw,72px) 0 clamp(28px,4vw,56px); }
+  h1 { font:300 clamp(2.75rem,2rem + 3.4vw,5.25rem)/1 var(--serif); font-size:min(clamp(2.75rem,2rem + 3.4vw,5.25rem),15vw); letter-spacing:-.032em; }
+  .lead { margin-top:18px; max-width:62ch; color:var(--fg2); text-wrap:pretty; }
+
+  /* Tür dizini */
+  .diz ul { list-style:none; }
+  .diz a { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; padding:4px 0; font-size:.9375rem; line-height:1.3; color:var(--fg2); transition:color .2s ease; }
+  .diz a:hover { color:var(--fg); }
+  .diz .n { font:400 .8125rem/1 var(--mono); font-variant-numeric:tabular-nums; }
+  .diz a[aria-current] { color:var(--fg); font-weight:500; box-shadow:inset 0 -2px 0 var(--accent); }
+  .diz .ust { color:var(--fg); }
+  .diz .ayr { margin-top:14px; padding-top:12px; border-top:1px solid var(--rule); }
+
+  /* Süzgeç (yalnız betik çalışınca) */
+  .suz, .dur { display:none; }
+  .js .suz { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px clamp(14px,2vw,24px); align-items:end; }
+  .suz label { position:relative; display:block; min-width:0; font-size:.8125rem; line-height:1.4; color:var(--fg2); }
+  .suz select { display:block; width:100%; min-width:0; min-height:44px; margin-top:2px; padding:6px 22px 6px 0; border:0; border-bottom:1px solid var(--fg); border-radius:0; appearance:none; -webkit-appearance:none; cursor:pointer;
+    font-size:1rem; line-height:1.3; color:var(--fg); text-overflow:ellipsis;
+    background:none; }
+  .suz label::after { content:''; position:absolute; right:3px; bottom:1.25rem; width:.5rem; height:.5rem; border:solid var(--fg); border-width:0 1px 1px 0; transform:rotate(45deg); pointer-events:none; }
+  .suz select option { background:var(--bg); color:var(--fg); }
+  .suz select option:disabled { color:var(--fg3); }
+  .suz select.sec { border-bottom-color:var(--acct); box-shadow:0 1px 0 var(--acct); font-weight:500; }
+  .js .dur { display:flex; flex-wrap:wrap; align-items:center; gap:0 20px; min-height:44px; margin-top:10px; font-size:.875rem; color:var(--fg2); }
+  .dur button { min-height:44px; padding:0; border:0; background:none; cursor:pointer; color:var(--fg); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--acct); }
+  .dur button:hover { color:var(--acct); }
+
+  /* Kayıtlar */
+  .liste { container-type:inline-size; min-width:0; }
+  .grp { scroll-margin-top:24px; }
+  h2 { display:flex; align-items:baseline; justify-content:space-between; gap:16px; font:400 clamp(1.5rem,1.3rem + .8vw,2rem)/1.15 var(--serif); letter-spacing:-.016em; margin-top:clamp(36px,4.4vw,60px); padding-bottom:12px; border-bottom:1px solid var(--fg); }
+  h2 .c { font:400 .8125rem/1 var(--mono); letter-spacing:0; color:var(--fg2); white-space:nowrap; }
+  .pub { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; padding:22px 0 18px; border-bottom:1px solid var(--rule); scroll-margin-top:16px; }
+  .pub:target { box-shadow:inset 3px 0 0 var(--accent); padding-left:16px; }
+  .yr { font:400 .875rem/1.5 var(--mono); color:var(--fg2); font-variant-numeric:tabular-nums; }
+  .det, .act { min-width:0; }
+  .pt { font:400 clamp(1.1875rem,1.12rem + .3vw,1.375rem)/1.28 var(--serif); letter-spacing:-.008em; overflow-wrap:break-word; text-wrap:pretty; max-width:46ch; }
+  .pt a { text-decoration:underline; text-decoration-color:transparent; text-underline-offset:4px; text-decoration-thickness:1px; transition:text-decoration-color .2s ease, color .2s ease; }
+  .pt a:hover { color:var(--acct); text-decoration-color:currentColor; }
+  .pa { margin-top:8px; font-size:.9375rem; line-height:1.5; overflow-wrap:break-word; }
+  .kay { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 24px; margin:2px 0 0 -3px; padding-left:3px; overflow-x:clip; font-size:.875rem; line-height:1.5; color:var(--fg2); }
+  .t { min-width:0; overflow-wrap:anywhere; }
+  .t.jrnl { font:italic 400 1.0625rem/1.4 var(--serif); color:var(--fg); }
+  /* Ayırıcı nokta öğenin solundaki boşlukta durur; öğe yeni satıra geçerse kırpılır, satır başında nokta kalmaz. */
+  .kay .t { position:relative; }
+  .kay .t + .t::before { content:'\00B7'; position:absolute; left:-14px; color:var(--fg3); }
+  .rel { margin-top:8px; font-size:.875rem; line-height:1.5; color:var(--fg2); }
+  .rel a, .note a, .act .yer { color:var(--fg); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--fg3); transition:color .2s ease; }
+  .rel a:hover, .note a:hover, .act .yer:hover { color:var(--acct); text-decoration-color:currentColor; }
+  .rel a { display:inline-flex; align-items:center; min-height:32px; }
+  .rel .ac { display:block; }
+
+  .ek { margin-top:2px; }
+  .ek summary { display:inline-flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; list-style:none; font-size:.875rem; color:var(--fg2); transition:color .2s ease; }
+  .ek summary::-webkit-details-marker { display:none; }
+  .ek summary::before { content:'+'; width:.7em; font:400 1rem/1 var(--mono); color:var(--acct); }
+  .ek[open] summary::before { content:'\2212'; }
+  .ek summary:hover { color:var(--fg); }
+  .abs { overflow-wrap:break-word; max-width:68ch; margin:2px 0 14px; font-size:1rem; line-height:1.6; }
+  .kon { margin-bottom:14px; font-size:.875rem; line-height:1.6; color:var(--fg2); }
+  .kon .t { display:inline; }
+  .kon .t:not(:last-child)::after { content:'\00A0\00B7'; margin-right:4px; color:var(--fg3); }
+  .apa { max-width:72ch; margin-bottom:10px; padding-left:16px; border-left:1px solid var(--fg3); font-size:.875rem; line-height:1.6; color:var(--fg2); overflow-wrap:anywhere; }
+
+  .act { display:flex; flex-wrap:wrap; align-items:center; gap:0 20px; font-size:.875rem; }
+  .act a { display:inline-flex; align-items:center; flex-wrap:wrap; gap:0 8px; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
+  .act .doi { font:400 .8125rem/1.4 var(--mono); }
+  .act .doi .e { color:var(--fg2); }
+  .act .doi:hover { color:var(--acct); }
+  .act .pid { color:var(--fg2); }
+  .act .pid:hover { color:var(--acct); }
+  .atf { display:flex; flex-wrap:wrap; flex:1 1 100%; max-width:18rem; padding:1px 0 0 1px; }
+  /* İki yazı aynı hücrede üst üste durur: "Kopyalandı" görününce düğmenin genişliği değişmez. */
+  .cpy { flex:1 1 4.9rem; margin:-1px 0 0 -1px; display:inline-grid; place-items:center; min-height:44px; padding:4px 2px; border:1px solid var(--fg3); border-radius:0; background:none; cursor:pointer; font:500 .8125rem/1.2 var(--sans); transition:background-color .2s ease, color .2s ease; }
+  .cpy > span { grid-area:1/1; }
+  .cpy .ok { visibility:hidden; font-size:.75rem; }
+  .cpy:hover { background:var(--panel); }
+  .cpy:focus-visible { outline-offset:-4px; }
+  .cpy.is-ok { background:var(--accent); color:var(--ink); }
+  .cpy.is-no { background:var(--fg); color:var(--bg); }
+  .cpy.is-ok:focus-visible, .cpy.is-no:focus-visible { outline-color:currentColor; }
+  .cpy.is-ok .ad, .cpy.is-no .ad { visibility:hidden; }
+  .cpy.is-ok .ok, .cpy.is-no .ok { visibility:visible; }
+
+  .yok { padding:36px 0; font:400 1.25rem/1.4 var(--serif); }
+  .note { margin-top:28px; max-width:72ch; font-size:.875rem; color:var(--fg2); }
+
+  @container (min-width:34rem) { .pub { grid-template-columns:4rem minmax(0,1fr); column-gap:20px; } .act { grid-column:2; } .yr { padding-top:.15rem; } }
+  @container (min-width:52rem) {
+    .pub { grid-template-columns:4rem minmax(0,1fr) 15.5rem; column-gap:28px; padding:26px 0 18px; }
+    .act { grid-column:3; flex-direction:column; align-items:flex-start; flex-wrap:nowrap; }
+    .act > a { min-height:32px; }
+    .atf { order:5; flex:0 0 auto; width:100%; max-width:none; margin:8px 0 4px; }
   }
-  @media (prefers-reduced-motion:reduce) { .js .pub { opacity:1; transform:none; } }
-  @media print { .js .pub { opacity:1; transform:none; } .cpy { display:none; } }
+  /* Dokunmatik ekranda her hedef en az 44 px; fareyle satırlar sık kalır. */
+  @media (pointer:coarse) { .rel a, .act > a { min-height:44px !important; } }
+  @media (max-width:61.99em) {
+    .diz { padding-bottom:22px; }
+    .diz .dlbl:not(.ayri) { display:none; }
+    .diz ul { display:flex; flex-wrap:wrap; gap:0 22px; }
+    .diz a { justify-content:flex-start; gap:8px; }
+    .diz .ayr { margin-top:6px; padding-top:8px; }
+  }
+  @media (min-width:40em) and (max-width:61.99em) { .js .suz { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  @media (min-width:62em) {
+    .ikili { display:grid; grid-template-columns:13rem minmax(0,1fr); gap:0 clamp(40px,5vw,84px); align-items:start; }
+    .diz { position:sticky; top:calc(var(--dtop-h) + 20px); max-height:calc(100vh - var(--dtop-h) - 28px); overflow-y:auto; scrollbar-width:thin; padding:2px; }
+    .diz a[aria-current] { box-shadow:inset 2px 0 0 var(--accent); padding-left:12px; }
+    .js .suz { grid-template-columns:6.5rem minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); }
+    .lead { margin-left:calc(13rem + clamp(40px,5vw,84px)); }
+    .liste { scroll-margin-top:calc(var(--dtop-h) + 20px); }
+    .grp { scroll-margin-top:calc(var(--dtop-h) - 20px); }
+    .pub { scroll-margin-top:calc(var(--dtop-h) + 8px); }
+  }
+  @media (forced-colors:active) { .diz a[aria-current], .pub:target { border-left:3px solid Highlight; } .cpy.is-ok { background:Highlight; color:HighlightText; } }
+  @media print {
+    @page { size:A4; margin:16mm 17mm; }
+    .phead { padding:0 0 4mm; } h1 { font-size:28pt; line-height:1.3; } .lead { margin:3mm 0 0; }
+    .diz, .suz, .dur, .ek, .rel, .atf, .act .yer, .act .pid { display:none !important; }
+    .ikili { display:block; } h2 { font-size:15pt; line-height:1.4; margin-top:7mm; break-after:avoid; }
+    .liste { container-type:normal; }
+    .pub { grid-template-columns:14mm minmax(0,1fr); gap:0 4mm; padding:3mm 0; break-inside:avoid; box-shadow:none !important; }
+    .act { grid-column:2; } .act a { min-height:0; } .pt { font-size:11.5pt; max-width:none; } .pa, .kay, .t.jrnl, .act .doi { font-size:9pt; }
+  }
 </style>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="ak.skip">İçeriğe geç</a>
   <header class="dtop"><div class="dwrap">
-    <a class="dbrand" href="/" aria-label="Mehmet Akif Taş">
+    <a class="dbrand" href="/" aria-label="Mehmet Akif Taş, ana sayfa" data-i18n-aria="doc2.nav.home">
       <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 16.3 15.2H1.7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.8" r="1.7" fill="currentColor"/></svg>
       Mehmet Akif Taş
     </a>
-    <div class="dtop-r">
-      <span id="lang-switch"></span>
-      <a class="dback" href="/" aria-label="Portföy" data-i18n-aria="ya.back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.2M8.8 3.6 13.2 8l-4.4 4.4"/></svg><span data-i18n="ya.back">Portföy</span></a>
-    </div>
+    <nav class="dnav" aria-label="Ana gezinme" data-i18n-aria="doc2.nav.aria">
+      <a href="/#modeller" data-i18n="doc2.nav.atlas">Atlas</a>
+      <a href="/yayinlar.html" aria-current="page" data-i18n="doc2.nav.pubs">Yayınlar</a>
+      <a href="/#projeler" data-i18n="doc2.nav.res">Araştırmalar</a>
+    </nav>
+    <span id="lang-switch"></span>
   </div></header>
-  <script src="i18n.js?v=20261213"></script>
+  <script src="/i18n.js?v=20261214"></script>
 <script defer src="/counter.js"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
   <main class="dwrap" id="main">
     <div class="phead">
-    <div class="dlbl drise" style="--i:0"><span class="dmono">05</span><span data-i18n="ak.pub.eyebrow">Bilimsel Üretim</span></div>
-    <h1 class="drise" style="--i:1" data-i18n="ya.h1">Yayınlar</h1>
-    <div class="lead drise" style="--i:2" data-i18n="ya.lead">Coğrafi Bilgi Sistemleri, uzaktan algılama, doğal afet duyarlılığı ve jeomorfoloji. Her kayıtta özet, DOI, konu etiketleri ve kopyalanabilir APA atıfı.</div>
-    <div class="stat drise" style="--i:3">
-      <div><b>11</b> <span data-i18n="ya.s.art">Makale</span></div><div><b>12</b> <span data-i18n="ya.s.proc">Bildiri</span></div><div><b>6</b> <span data-i18n="ya.s.book">Kitap ve Bölüm</span></div><div><b>29</b> <span data-i18n="ya.s.total">Toplam</span></div>
+      <h1 data-i18n="ya.h1">Yayınlar</h1>
+      <p class="lead" data-en="Work on natural-hazard susceptibility, remote sensing, geomorphology and geographical planning. Every journal article has an abstract and a DOI; other records show them where they exist. Each record can be cited in APA, BibTeX or RIS.">Doğal afet duyarlılığı, uzaktan algılama, jeomorfoloji ve coğrafi planlama çalışmaları. Her makalenin özeti ve DOI’si vardır; öteki kayıtlarda bunlar varsa gösterilir. Her kaydın künyesi APA, BibTeX veya RIS biçiminde kopyalanabilir.</p>
     </div>
 
+    <div class="ikili">
+      <nav class="diz" aria-label="Kayıt türleri" id="dizin">
+        <div class="dlbl" data-en="Record type">Kayıt türü</div>
+        <ul>
+          <li><a class="ust" href="#kayitlar" data-tur=""><span data-en="All records">Bütün kayıtlar</span> <span class="n">31</span></a></li>
+          <li><a class="ust" href="#kayitlar" data-tur="yayin"><span data-en="Publications">Yayınlar</span> <span class="n">29</span></a></li>
+          <li><a href="#makaleler" data-tur="makale"><span data-i18n="ya.h.art">Makaleler</span> <span class="n">11</span></a></li>
+          <li><a href="#bildiriler" data-tur="bildiri"><span data-i18n="ya.h.proc">Bildiriler</span> <span class="n">12</span></a></li>
+          <li><a href="#kitaplar" data-tur="kitap"><span data-i18n="ya.h.bk">Kitaplar</span> <span class="n">1</span></a></li>
+          <li><a href="#bolumler" data-tur="bolum"><span data-i18n="ya.h.book">Kitap bölümleri</span> <span class="n">5</span></a></li>
+        </ul>
+        <div class="ayr">
+          <div class="dlbl ayri" data-en="Not counted as publications">Yayın toplamına girmez</div>
+          <ul>
+          <li><a href="#veri-setleri" data-tur="veri"><span data-en="Datasets">Veri setleri</span> <span class="n">1</span></a></li>
+          <li><a href="#tez" data-tur="tez"><span data-i18n="ya.h.phd">Doktora tezi</span> <span class="n">1</span></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="liste" id="kayitlar">
+        <div class="suz" role="group" aria-label="Süzgeç" id="suzgec">
+          <label><span data-en="Year">Yıl</span><select data-s="yil"></select></label>
+          <label><span data-en="Topic">Konu</span><select data-s="konu"></select></label>
+          <label><span data-en="Method">Yöntem</span><select data-s="yontem"></select></label>
+          <label><span data-en="Study site">Saha</span><select data-s="saha"></select></label>
+        </div>
+        <div class="dur"><span id="durum" role="status"></span><button type="button" id="temizle" data-en="Clear filters" hidden>Süzgeci temizle</button></div>
+
+    <section class="grp" id="makaleler" data-tur="makale">
+    <h2><span data-i18n="ya.h.art">Makaleler</span> <span class="c">11</span></h2>
+
+    <div class="pub" data-id="a-tjb2026" id="a-tjb2026" data-saha="otlukbeli">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.25288/tjb.1800081" target="_blank" rel="noopener">Otlukbeli (Erzincan) Travertenlerinin Jeolojik-Kültürel Miras Açısından Önemi (Doğu Anadolu)</a></h3>
+        <div class="pa">Çelik Y., Tagliasacchi E., Taş M. A., Polat P.</div>
+        <div class="kay"><span class="t jrnl">Türkiye Jeoloji Bülteni</span> <span class="t cilt">69(4), 159–190</span> <span class="t ix">ESCI</span> <span class="t ix">TR Dizin</span></div>
+        <div class="rel"><span data-en="Site:">Saha:</span> <a href="/otlukbeli/" data-en="Otlukbeli Lake — open 3D model">Otlukbeli Gölü — 3B modeli aç</a> <span class="ac" data-en="The model shows the same place; it is not the data behind the article’s calculations.">Model aynı yeri gösterir; makalenin hesap verisi değildir.</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Erzincan Otlukbeli travertenleri jeolojik ve kültürel miras (jeosit) açısından değerlendirilir. Bölgede nadir mineralli sularla oluşmuş traverten set gölü (Otlukbeli Gölü), traverten konileri, bacaları, terasları ve sırtları bulunur.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Traverten</span> <span class="t kw">Jeolojik Miras</span> <span class="t kw">Jeomorfoloji</span></p>
+          <p class="apa"><span class="apatext">Çelik, Y., Tagliasacchi, E., Taş, M. A., &amp; Polat, P. (2026). Otlukbeli (Erzincan) travertenlerinin jeolojik-kültürel miras açısından önemi (Doğu Anadolu). Türkiye Jeoloji Bülteni, 69(4), 159–190. https://doi.org/10.25288/tjb.1800081</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.25288/tjb.1800081" target="_blank" rel="noopener"><span class="e">DOI</span> 10.25288/tjb.1800081</a>
+        <a class="yer" href="https://dergipark.org.tr/tr/pub/tjb/article/1800081" target="_blank" rel="noopener">DergiPark</a>
+        <a class="pid" href="#a-tjb2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
     </div>
 
-    <!-- ===== MAKALELER ===== -->
-    <h2><span data-i18n="ya.h.art">Makaleler</span> <span class="c">(11)</span></h2>
+    <div class="pub" data-id="a-landtrendr2026" id="a-landtrendr2026">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.48123/rsgis.1745197" target="_blank" rel="noopener">LandTrendr Algoritması ve Makine Öğrenme Kullanılarak Orman Tahribatı ve İyileşme Süreçlerinin Sınıflandırılması: Milas-Bodrum Örneği</a></h3>
+        <div class="pa">Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">Turkish J. of Remote Sensing and GIS</span> <span class="t cilt">7(1), 109–124</span> <span class="t ix">Açık Erişim</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Milas-Bodrum yöresinde 2013–2024 orman dinamiği uzaktan algılama ve makine öğrenmesiyle analiz edilir. 49 Landsat 8 görüntüsünden NBR zaman serisi LandTrendr ile işlenip Random Forest ile "Sağlıklı / Bozulma / İyileşme" sınıflarına ayrılır. 2014–2021 "Bozulma" %24'e gerilerken 2021 büyük yangınıyla %47'ye fırlamış, 2024'te "İyileşme" %29'a ulaşmıştır.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Uzaktan Algılama</span> <span class="t kw">Orman</span> <span class="t kw">Makine Öğrenmesi</span> <span class="t kw">LandTrendr</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A. (2026). LandTrendr algoritması ve makine öğrenme kullanılarak orman tahribatı ve iyileşme süreçlerinin sınıflandırılması: Milas-Bodrum örneği. Turkish Journal of Remote Sensing and GIS, 7(1), 109–124. https://doi.org/10.48123/rsgis.1745197</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.48123/rsgis.1745197" target="_blank" rel="noopener"><span class="e">DOI</span> 10.48123/rsgis.1745197</a>
+        <a class="pid" href="#a-landtrendr2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="a-tjb2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt">Otlukbeli (Erzincan) Travertenlerinin Jeolojik-Kültürel Miras Açısından Önemi (Doğu Anadolu)</h3>
-      <div class="pa">Çelik Y., Tagliasacchi E., Taş M. A., Polat P.</div>
-      <div class="tags"><span class="t jrnl">Türkiye Jeoloji Bülteni</span><span class="t ix">ESCI</span><span class="t ix">TR Dizin</span><span class="t doi">DOI: 10.25288/tjb.1800081</span><span class="t kw">Traverten</span><span class="t kw">Jeolojik Miras</span><span class="t kw">Jeomorfoloji</span></div>
-      <div class="abs">Erzincan Otlukbeli travertenleri jeolojik ve kültürel miras (jeosit) açısından değerlendirilir. Bölgede nadir mineralli sularla oluşmuş traverten set gölü (Otlukbeli Gölü), traverten konileri, bacaları, terasları ve sırtları bulunur.</div>
-      <div class="apa"><span class="apatext">Çelik, Y., Tagliasacchi, E., Taş, M. A., &amp; Polat, P. (2026). Otlukbeli (Erzincan) travertenlerinin jeolojik-kültürel miras açısından önemi (Doğu Anadolu). Türkiye Jeoloji Bülteni, 69(4), 159–190. https://doi.org/10.25288/tjb.1800081</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.25288/tjb.1800081" target="_blank" rel="noopener">DOI</a> <a href="https://dergipark.org.tr/tr/pub/tjb/article/1800081" target="_blank" rel="noopener">DergiPark</a></div>
-    </div></div>
+    <div class="pub" data-id="a-ege2025" id="a-ege2025">
+      <div class="yr">2025</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.51800/ecd.1761885" target="_blank" rel="noopener">Comparison of Analytical Hierarchy Process (AHP) and Frequency Ratio (FR) Methods in Landslide Susceptibility Assessment: A Case Study in Kemah-Kömür Stream Basin, Erzincan</a></h3>
+        <div class="pa">Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">Ege Coğrafya Dergisi</span> <span class="t cilt">34(2), 337–356</span> <span class="t ix">TR Dizin</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Kemah-Erzincan Kömür Deresi Havzası'nda heyelan duyarlılığı AHS ve Frekans Oranı (FR) yöntemleriyle haritalanıp karşılaştırılır. FR modeli (AUC=0,884, F1=0,87) AHS'ye (AUC=0,699, F1=0,68) göre üstün performans göstermiş; mevcut heyelanların %92,7'si FR, %73,7'si AHS haritasında "Yüksek/Çok Yüksek" sınıfa düşmüştür.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Heyelan</span> <span class="t kw">AHP</span> <span class="t kw">Frekans Oranı</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A. (2025). Comparison of analytical hierarchy process (AHP) and frequency ratio (FR) methods in landslide susceptibility assessment: A case study in Kemah-Kömür Stream Basin, Erzincan. Ege Coğrafya Dergisi, 34(2), 337–356. https://doi.org/10.51800/ecd.1761885</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.51800/ecd.1761885" target="_blank" rel="noopener"><span class="e">DOI</span> 10.51800/ecd.1761885</a>
+        <a class="yer" href="https://dergipark.org.tr/tr/pub/ecd/article/1761885" target="_blank" rel="noopener">DergiPark</a>
+        <a class="pid" href="#a-ege2025" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="a-landtrendr2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt">LandTrendr Algoritması ve Makine Öğrenme Kullanılarak Orman Tahribatı ve İyileşme Süreçlerinin Sınıflandırılması: Milas-Bodrum Örneği</h3>
-      <div class="pa">Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">Turkish J. of Remote Sensing and GIS</span><span class="t ix">Açık Erişim</span><span class="t doi">DOI: 10.48123/rsgis.1745197</span><span class="t kw">Uzaktan Algılama</span><span class="t kw">Orman</span><span class="t kw">Makine Öğrenmesi</span><span class="t kw">LandTrendr</span></div>
-      <div class="abs">Milas-Bodrum yöresinde 2013–2024 orman dinamiği uzaktan algılama ve makine öğrenmesiyle analiz edilir. 49 Landsat 8 görüntüsünden NBR zaman serisi LandTrendr ile işlenip Random Forest ile "Sağlıklı / Bozulma / İyileşme" sınıflarına ayrılır. 2014–2021 "Bozulma" %24'e gerilerken 2021 büyük yangınıyla %47'ye fırlamış, 2024'te "İyileşme" %29'a ulaşmıştır.</div>
-      <div class="apa"><span class="apatext">Taş, M. A. (2026). LandTrendr algoritması ve makine öğrenme kullanılarak orman tahribatı ve iyileşme süreçlerinin sınıflandırılması: Milas-Bodrum örneği. Turkish Journal of Remote Sensing and GIS, 7(1), 109–124. https://doi.org/10.48123/rsgis.1745197</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.48123/rsgis.1745197" target="_blank" rel="noopener">DOI</a></div>
-    </div></div>
+    <div class="pub" data-id="a-menba2024" id="a-menba2024">
+      <div class="yr">2024</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.58626/menba.1541329" target="_blank" rel="noopener">Assessment of Potential Flood Magnitude in the Endek Stream Basin (Horasan-Erzurum) Using Unit Hydrographs</a></h3>
+        <div class="pa">Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">Menba Kastamonu Ü. Su Ürünleri Fak. Dergisi</span> <span class="t cilt">10(3), 129–147</span> <span class="t ix">TR Dizin</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Horasan-Erzurum Endek Çayı ve Kırmızı Dere havzalarında birim hidrograflar ve CBS ile taşkın tehlikesi değerlendirilir. 25 m SYM ile akış yönü/birikim/eğim üretilir. Pik deşarj Endek'te ~18,5 saatte 14.408 m³/s, Kırmızı Dere'de ~2,5 saatte 4.251 m³/s; model, 2010 Saçlık Köyü selini (6 can kaybı) doğru tahmin ederek doğrulanmıştır.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Taşkın</span> <span class="t kw">Birim Hidrograf</span> <span class="t kw">Hidroloji</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A. (2024). Assessment of potential flood magnitude in the Endek Stream Basin (Horasan-Erzurum) using unit hydrographs. Menba Kastamonu Üniversitesi Su Ürünleri Fakültesi Dergisi, 10(3), 129–147. https://doi.org/10.58626/menba.1541329</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.58626/menba.1541329" target="_blank" rel="noopener"><span class="e">DOI</span> 10.58626/menba.1541329</a>
+        <a class="yer" href="https://dergipark.org.tr/en/pub/menba/article/1541329" target="_blank" rel="noopener">DergiPark</a>
+        <a class="pid" href="#a-menba2024" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="a-ege2025"><div class="yr">2025</div><div class="det">
-      <h3 class="pt">Comparison of Analytical Hierarchy Process (AHP) and Frequency Ratio (FR) Methods in Landslide Susceptibility Assessment: A Case Study in Kemah-Kömür Stream Basin, Erzincan</h3>
-      <div class="pa">Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">Ege Coğrafya Dergisi</span><span class="t ix">TR Dizin</span><span class="t doi">DOI: 10.51800/ecd.1761885</span><span class="t kw">Heyelan</span><span class="t kw">AHP</span><span class="t kw">Frekans Oranı</span><span class="t kw">CBS</span></div>
-      <div class="abs">Kemah-Erzincan Kömür Deresi Havzası'nda heyelan duyarlılığı AHS ve Frekans Oranı (FR) yöntemleriyle haritalanıp karşılaştırılır. FR modeli (AUC=0,884, F1=0,87) AHS'ye (AUC=0,699, F1=0,68) göre üstün performans göstermiş; mevcut heyelanların %92,7'si FR, %73,7'si AHS haritasında "Yüksek/Çok Yüksek" sınıfa düşmüştür.</div>
-      <div class="apa"><span class="apatext">Taş, M. A. (2025). Comparison of analytical hierarchy process (AHP) and frequency ratio (FR) methods in landslide susceptibility assessment: A case study in Kemah-Kömür Stream Basin, Erzincan. Ege Coğrafya Dergisi, 34(2), 337–356. https://doi.org/10.51800/ecd.1761885</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.51800/ecd.1761885" target="_blank" rel="noopener">DOI</a> <a href="https://dergipark.org.tr/tr/pub/ecd/article/1761885" target="_blank" rel="noopener">DergiPark</a></div>
-    </div></div>
+    <div class="pub" data-id="a-afet2024" id="a-afet2024">
+      <div class="yr">2024</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.35341/afet.1361149" target="_blank" rel="noopener">Analitik Hiyerarşi Süreci (AHS) Metodu İle Of İlçesi'nde (Trabzon) Heyelan Risk Duyarlılığı Analizi</a></h3>
+        <div class="pa">Taş M. A., Şenol C., Yanık M. E.</div>
+        <div class="kay"><span class="t jrnl">Afet ve Risk Dergisi</span> <span class="t cilt">7(1), 279–302</span> <span class="t ix">Scopus</span> <span class="t ix">TR Dizin</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Trabzon Of ilçesinde heyelan riski CBS ile birleştirilen AHS yöntemiyle analiz edilir. İlçenin %23'üne karşılık 60 km² riskli/çok riskli, %26'sına 67,7 km² orta, %51'ine 132,4 km² düşük/çok düşük heyelan riski tespit edilmiştir.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Heyelan</span> <span class="t kw">AHS</span> <span class="t kw">Risk Analizi</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., Şenol, C., &amp; Yanık, M. E. (2024). Analitik hiyerarşi süreci (AHS) metodu ile Of ilçesi'nde (Trabzon) heyelan risk duyarlılığı analizi. Afet ve Risk Dergisi, 7(1), 279–302. https://doi.org/10.35341/afet.1361149</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.35341/afet.1361149" target="_blank" rel="noopener"><span class="e">DOI</span> 10.35341/afet.1361149</a>
+        <a class="yer" href="https://dergipark.org.tr/en/pub/afet/article/1361149" target="_blank" rel="noopener">DergiPark</a>
+        <a class="pid" href="#a-afet2024" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="a-menba2024"><div class="yr">2024</div><div class="det">
-      <h3 class="pt">Assessment of Potential Flood Magnitude in the Endek Stream Basin (Horasan-Erzurum) Using Unit Hydrographs</h3>
-      <div class="pa">Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">Menba Kastamonu Ü. Su Ürünleri Fak. Dergisi</span><span class="t ix">TR Dizin</span><span class="t doi">DOI: 10.58626/menba.1541329</span><span class="t kw">Taşkın</span><span class="t kw">Birim Hidrograf</span><span class="t kw">Hidroloji</span><span class="t kw">CBS</span></div>
-      <div class="abs">Horasan-Erzurum Endek Çayı ve Kırmızı Dere havzalarında birim hidrograflar ve CBS ile taşkın tehlikesi değerlendirilir. 25 m SYM ile akış yönü/birikim/eğim üretilir. Pik deşarj Endek'te ~18,5 saatte 14.408 m³/s, Kırmızı Dere'de ~2,5 saatte 4.251 m³/s; model, 2010 Saçlık Köyü selini (6 can kaybı) doğru tahmin ederek doğrulanmıştır.</div>
-      <div class="apa"><span class="apatext">Taş, M. A. (2024). Assessment of potential flood magnitude in the Endek Stream Basin (Horasan-Erzurum) using unit hydrographs. Menba Kastamonu Üniversitesi Su Ürünleri Fakültesi Dergisi, 10(3), 129–147. https://doi.org/10.58626/menba.1541329</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.58626/menba.1541329" target="_blank" rel="noopener">DOI</a> <a href="https://dergipark.org.tr/en/pub/menba/article/1541329" target="_blank" rel="noopener">DergiPark</a></div>
-    </div></div>
+    <div class="pub" data-id="a-flsrt2023" id="a-flsrt2023">
+      <div class="yr">2023</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.51753/flsrt.1250948" target="_blank" rel="noopener">Trends of changing land use dynamics in the Terkos Lake basin between 1980 and 2023 and their impact on natural ecosystems</a></h3>
+        <div class="pa">Şenol C., Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">Frontiers in Life Sciences and Related Technologies</span> <span class="t cilt">4(1), 20–31</span> <span class="t ix">TR Dizin</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">İstanbul Terkos (Durusu) Gölü havzasında 1980–2023 arası nüfus, tarım, sanayi ve ulaşım baskısının doğal ekosistemleri bozması incelenir. Havaalanı genişlemesi, otoyol ve kentleşmenin etkilediği alanlar haritalanıp bitki örtüsündeki azalma belgelenir.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Arazi Kullanımı</span> <span class="t kw">Uzaktan Algılama</span> <span class="t kw">Ekosistem</span></p>
+          <p class="apa"><span class="apatext">Şenol, C., &amp; Taş, M. A. (2023). Trends of changing land use dynamics in the Terkos Lake basin between 1980 and 2023 and their impact on natural ecosystems. Frontiers in Life Sciences and Related Technologies, 4(1), 20–31. https://doi.org/10.51753/flsrt.1250948</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.51753/flsrt.1250948" target="_blank" rel="noopener"><span class="e">DOI</span> 10.51753/flsrt.1250948</a>
+        <a class="yer" href="https://dergipark.org.tr/en/pub/flsrt/article/1250948" target="_blank" rel="noopener">DergiPark</a>
+        <a class="pid" href="#a-flsrt2023" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="a-afet2024"><div class="yr">2024</div><div class="det">
-      <h3 class="pt">Analitik Hiyerarşi Süreci (AHS) Metodu İle Of İlçesi'nde (Trabzon) Heyelan Risk Duyarlılığı Analizi</h3>
-      <div class="pa">Taş M. A., Şenol C., Yanık M. E.</div>
-      <div class="tags"><span class="t jrnl">Afet ve Risk Dergisi</span><span class="t ix">Scopus</span><span class="t ix">TR Dizin</span><span class="t doi">DOI: 10.35341/afet.1361149</span><span class="t kw">Heyelan</span><span class="t kw">AHS</span><span class="t kw">Risk Analizi</span><span class="t kw">CBS</span></div>
-      <div class="abs">Trabzon Of ilçesinde heyelan riski CBS ile birleştirilen AHS yöntemiyle analiz edilir. İlçenin %23'üne karşılık 60 km² riskli/çok riskli, %26'sına 67,7 km² orta, %51'ine 132,4 km² düşük/çok düşük heyelan riski tespit edilmiştir.</div>
-      <div class="apa"><span class="apatext">Taş, M. A., Şenol, C., &amp; Yanık, M. E. (2024). Analitik hiyerarşi süreci (AHS) metodu ile Of ilçesi'nde (Trabzon) heyelan risk duyarlılığı analizi. Afet ve Risk Dergisi, 7(1), 279–302. https://doi.org/10.35341/afet.1361149</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.35341/afet.1361149" target="_blank" rel="noopener">DOI</a> <a href="https://dergipark.org.tr/en/pub/afet/article/1361149" target="_blank" rel="noopener">DergiPark</a></div>
-    </div></div>
+    <div class="pub" data-id="a-behzat2022" id="a-behzat2022">
+      <div class="yr">2022</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.46790/erzisosbil.1221464" target="_blank" rel="noopener">Analitik Hiyerarşi Süreci (AHS) Metodu İle Behzat Deresi (Tokat) Havzası Taşkın Risk Analizi</a></h3>
+        <div class="pa">Taş M. A., Yanık M. E.</div>
+        <div class="kay"><span class="t jrnl">Erzincan Ü. SBE Dergisi</span> <span class="t cilt">15(2), 185–199</span> <span class="t ix">TR Dizin</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Tokat merkez güneyinde 1839–1961 arasında tekrarlı sel afetine maruz kalan Behzat Deresi Havzası AHS ile incelenir. ~25.041 ha havzanın güneybatı ve kuzey kesimleri yüksek kırılganlıkta; ~9.747 ha (%38,9) orta, ~1.372 ha (%5,4) yüksek sel riski taşıyan alan olarak belirlenmiştir.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Taşkın</span> <span class="t kw">AHS</span> <span class="t kw">Risk</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., &amp; Yanık, M. E. (2022). Analitik hiyerarşi süreci (AHS) metodu ile Behzat Deresi (Tokat) havzası taşkın risk analizi. Erzincan Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 15(2), 185–199. https://doi.org/10.46790/erzisosbil.1221464</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.46790/erzisosbil.1221464" target="_blank" rel="noopener"><span class="e">DOI</span> 10.46790/erzisosbil.1221464</a>
+        <a class="yer" href="https://dergipark.org.tr/tr/pub/erzisosbil/article/1221464" target="_blank" rel="noopener">DergiPark</a>
+        <a class="pid" href="#a-behzat2022" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="a-flsrt2023"><div class="yr">2023</div><div class="det">
-      <h3 class="pt">Trends of changing land use dynamics in the Terkos Lake basin between 1980 and 2023 and their impact on natural ecosystems</h3>
-      <div class="pa">Şenol C., Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">Frontiers in Life Sciences and Related Technologies</span><span class="t ix">TR Dizin</span><span class="t doi">DOI: 10.51753/flsrt.1250948</span><span class="t kw">Arazi Kullanımı</span><span class="t kw">Uzaktan Algılama</span><span class="t kw">Ekosistem</span></div>
-      <div class="abs">İstanbul Terkos (Durusu) Gölü havzasında 1980–2023 arası nüfus, tarım, sanayi ve ulaşım baskısının doğal ekosistemleri bozması incelenir. Havaalanı genişlemesi, otoyol ve kentleşmenin etkilediği alanlar haritalanıp bitki örtüsündeki azalma belgelenir.</div>
-      <div class="apa"><span class="apatext">Şenol, C., &amp; Taş, M. A. (2023). Trends of changing land use dynamics in the Terkos Lake basin between 1980 and 2023 and their impact on natural ecosystems. Frontiers in Life Sciences and Related Technologies, 4(1), 20–31. https://doi.org/10.51753/flsrt.1250948</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.51753/flsrt.1250948" target="_blank" rel="noopener">DOI</a> <a href="https://dergipark.org.tr/en/pub/flsrt/article/1250948" target="_blank" rel="noopener">DergiPark</a></div>
-    </div></div>
+    <div class="pub" data-id="a-burdur2021" id="a-burdur2021">
+      <div class="yr">2021</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.17295/ataunidcd.984268" target="_blank" rel="noopener">Burdur Havzası'ndaki Göllerde Yaşanan Seviye Değişikliklerinin Coğrafi Bilgi Sistemleri (CBS) ve Uzaktan Algılama (UA) ile Tespiti</a></h3>
+        <div class="pa">Taş M. A., Akpınar E.</div>
+        <div class="kay"><span class="t jrnl">Doğu Coğrafya Dergisi</span> <span class="t cilt">26(46), 37–54</span> <span class="t ix">TR Dizin</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Burdur Havzası'nda altı gölde (Burdur, Acıgöl, Akgöl, Yarışlı, Karataş, Salda) 1985–2021 arası seviye değişimleri LANDSAT görüntüleriyle UA ve CBS kullanılarak araştırılır. Salda dışındaki göllerin sularının büyük ölçüde çekildiği, Acıgöl'ün %80 küçüldüğü ve Akgöl'ün tamamen kuruduğu bulunmuştur.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Göl Seviyesi</span> <span class="t kw">Uzaktan Algılama</span> <span class="t kw">Kuraklık</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., &amp; Akpınar, E. (2021). Burdur havzası'ndaki göllerde yaşanan seviye değişikliklerinin coğrafi bilgi sistemleri (CBS) ve uzaktan algılama (UA) ile tespiti. Doğu Coğrafya Dergisi, 26(46), 37–54. https://doi.org/10.17295/ataunidcd.984268</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.17295/ataunidcd.984268" target="_blank" rel="noopener"><span class="e">DOI</span> 10.17295/ataunidcd.984268</a>
+        <a class="yer" href="https://dergipark.org.tr/tr/pub/ataunidcd/article/984268" target="_blank" rel="noopener">DergiPark</a>
+        <a class="pid" href="#a-burdur2021" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="a-behzat2022"><div class="yr">2022</div><div class="det">
-      <h3 class="pt">Analitik Hiyerarşi Süreci (AHS) Metodu İle Behzat Deresi (Tokat) Havzası Taşkın Risk Analizi</h3>
-      <div class="pa">Taş M. A., Yanık M. E.</div>
-      <div class="tags"><span class="t jrnl">Erzincan Ü. SBE Dergisi</span><span class="t ix">TR Dizin</span><span class="t doi">DOI: 10.46790/erzisosbil.1221464</span><span class="t kw">Taşkın</span><span class="t kw">AHS</span><span class="t kw">Risk</span><span class="t kw">CBS</span></div>
-      <div class="abs">Tokat merkez güneyinde 1839–1961 arasında tekrarlı sel afetine maruz kalan Behzat Deresi Havzası AHS ile incelenir. ~25.041 ha havzanın güneybatı ve kuzey kesimleri yüksek kırılganlıkta; ~9.747 ha (%38,9) orta, ~1.372 ha (%5,4) yüksek sel riski taşıyan alan olarak belirlenmiştir.</div>
-      <div class="apa"><span class="apatext">Taş, M. A., &amp; Yanık, M. E. (2022). Analitik hiyerarşi süreci (AHS) metodu ile Behzat Deresi (Tokat) havzası taşkın risk analizi. Erzincan Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 15(2), 185–199. https://doi.org/10.46790/erzisosbil.1221464</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.46790/erzisosbil.1221464" target="_blank" rel="noopener">DOI</a> <a href="https://dergipark.org.tr/tr/pub/erzisosbil/article/1221464" target="_blank" rel="noopener">DergiPark</a></div>
-    </div></div>
+    <div class="pub" data-id="a-jisr2020" id="a-jisr2020">
+      <div class="yr">2020</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://avesis.ebyu.edu.tr/yayin/89e0e17c-ebe7-4e09-b590-6a80c80270d6/melen-cayi-havzasinda-17-18-temmuz-2019-tarihinde-meydana-gelen-sel-afetinin-ugurlu-esmahanim-dilaver-ve-davutaga-koylerine-akcakoca-etkilerinin-cografi-bilgi-sistemleri-cbs-yazilimlariyla-tespiti" target="_blank" rel="noopener">Melen Çayı Havzası'nda 17-18 Temmuz 2019 Tarihinde Meydana Gelen Sel Afetinin Uğurlu, Esmahanım, Dilaver ve Davutağa Köylerine (Akçakoca) Etkilerinin Coğrafi Bilgi Sistemleri (CBS) Yazılımlarıyla Tespiti</a></h3>
+        <div class="pa">Taş M. A., Ceylan M. A.</div>
+        <div class="kay"><span class="t jrnl">The Journal of International Social Research</span> <span class="t cilt">13(74), 174–192</span> <span class="t ix">Hakemli</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Düzce Akçakoca'da 17–18 Temmuz 2019 selinin Esmahanım, Uğurlu, Davutağa ve Dilaver köylerine etkisi Landsat 8 ve Sentinel 2 görüntüleriyle haritalanır. İncelenen yerleşimlerin yaklaşık %50'sinin afetten zarar gördüğü ve ani yağışlara hazırlıksız olduğu sonucuna varılmıştır.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Sel</span> <span class="t kw">Afet</span> <span class="t kw">Uzaktan Algılama</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., &amp; Ceylan, M. A. (2020). Melen Çayı havzası'nda 17-18 Temmuz 2019 tarihinde meydana gelen sel afetinin Uğurlu, Esmahanım, Dilaver ve Davutağa köylerine (Akçakoca) etkilerinin coğrafi bilgi sistemleri (CBS) yazılımlarıyla tespiti. The Journal of International Social Research, 13(74), 174–192. https://doi.org/10.17719/jisr.11220</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.17719/jisr.11220" target="_blank" rel="noopener"><span class="e">DOI</span> 10.17719/jisr.11220</a>
+        <a class="yer" href="https://www.sosyalarastirmalar.com/abstract/determination-of-the-effects-of-the-flood-disaster-which-occurred-in-the-melen-stream-basin-on-1718-july-2019-on-ugurlu--76262.html" target="_blank" rel="noopener" data-en="Article page (JISR)">Makale sayfası (JISR)</a>
+        <a class="pid" href="#a-jisr2020" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="a-burdur2021"><div class="yr">2021</div><div class="det">
-      <h3 class="pt">Burdur Havzası'ndaki Göllerde Yaşanan Seviye Değişikliklerinin Coğrafi Bilgi Sistemleri (CBS) ve Uzaktan Algılama (UA) ile Tespiti</h3>
-      <div class="pa">Taş M. A., Akpınar E.</div>
-      <div class="tags"><span class="t jrnl">Doğu Coğrafya Dergisi</span><span class="t ix">TR Dizin</span><span class="t doi">DOI: 10.17295/ataunidcd.984268</span><span class="t kw">Göl Seviyesi</span><span class="t kw">Uzaktan Algılama</span><span class="t kw">Kuraklık</span><span class="t kw">CBS</span></div>
-      <div class="abs">Burdur Havzası'nda altı gölde (Burdur, Acıgöl, Akgöl, Yarışlı, Karataş, Salda) 1985–2021 arası seviye değişimleri LANDSAT görüntüleriyle UA ve CBS kullanılarak araştırılır. Salda dışındaki göllerin sularının büyük ölçüde çekildiği, Acıgöl'ün %80 küçüldüğü ve Akgöl'ün tamamen kuruduğu bulunmuştur.</div>
-      <div class="apa"><span class="apatext">Taş, M. A., &amp; Akpınar, E. (2021). Burdur havzası'ndaki göllerde yaşanan seviye değişikliklerinin coğrafi bilgi sistemleri (CBS) ve uzaktan algılama (UA) ile tespiti. Doğu Coğrafya Dergisi, 26(46), 37–54. https://doi.org/10.17295/ataunidcd.984268</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.17295/ataunidcd.984268" target="_blank" rel="noopener">DOI</a> <a href="https://dergipark.org.tr/tr/pub/ataunidcd/article/984268" target="_blank" rel="noopener">DergiPark</a></div>
-    </div></div>
+    <div class="pub" data-id="a-igge2019" id="a-igge2019">
+      <div class="yr">2019</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.32003/iggei.519536" target="_blank" rel="noopener">Üsküdar'da Kapalı Sitelerin Dağılışı, Gelişimi ve Mahalle Yapısına Etkileri</a></h3>
+        <div class="pa">Taş M. A., Sargın S.</div>
+        <div class="kay"><span class="t jrnl">Int. J. of Geography and Geography Education</span> <span class="t cilt">(40), 208–229</span> <span class="t ix">TR Dizin</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Üsküdar'da 1980–2017 arasında kurulan 260 kapalı/güvenlikli sitenin yayılışı, kat sayıları, bina türleri, kuruluş yılları ve rayiç değerleri ArcGIS Pro ile haritalanır. Sitelerin mahallelere homojen dağılmadığı ve eğilimin hızla arttığı bulunmuş; geleneksel mahalle yapısıyla farkları irdelenmiştir.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Kentleşme</span> <span class="t kw">Kapalı Site</span> <span class="t kw">Şehir Coğrafyası</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., &amp; Sargın, S. (2019). Üsküdar'da kapalı sitelerin dağılışı, gelişimi ve mahalle yapısına etkileri. International Journal of Geography and Geography Education, (40), 208–229. https://doi.org/10.32003/iggei.519536</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.32003/iggei.519536" target="_blank" rel="noopener"><span class="e">DOI</span> 10.32003/iggei.519536</a>
+        <a class="yer" href="https://dergipark.org.tr/tr/pub/igge/article/519536" target="_blank" rel="noopener">DergiPark</a>
+        <a class="pid" href="#a-igge2019" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="a-jisr2020"><div class="yr">2020</div><div class="det">
-      <h3 class="pt">Melen Çayı Havzası'nda 17-18 Temmuz 2019 Tarihinde Meydana Gelen Sel Afetinin Uğurlu, Esmahanım, Dilaver ve Davutağa Köylerine (Akçakoca) Etkilerinin Coğrafi Bilgi Sistemleri (CBS) Yazılımlarıyla Tespiti</h3>
-      <div class="pa">Taş M. A., Ceylan M. A.</div>
-      <div class="tags"><span class="t jrnl">The Journal of International Social Research</span><span class="t ix">Hakemli</span><span class="t doi">DOI: 10.17719/jisr.11220</span><span class="t kw">Sel</span><span class="t kw">Afet</span><span class="t kw">Uzaktan Algılama</span><span class="t kw">CBS</span></div>
-      <div class="abs">Düzce Akçakoca'da 17–18 Temmuz 2019 selinin Esmahanım, Uğurlu, Davutağa ve Dilaver köylerine etkisi Landsat 8 ve Sentinel 2 görüntüleriyle haritalanır. İncelenen yerleşimlerin yaklaşık %50'sinin afetten zarar gördüğü ve ani yağışlara hazırlıksız olduğu sonucuna varılmıştır.</div>
-      <div class="apa"><span class="apatext">Taş, M. A., &amp; Ceylan, M. A. (2020). Melen Çayı havzası'nda 17-18 Temmuz 2019 tarihinde meydana gelen sel afetinin Uğurlu, Esmahanım, Dilaver ve Davutağa köylerine (Akçakoca) etkilerinin coğrafi bilgi sistemleri (CBS) yazılımlarıyla tespiti. The Journal of International Social Research, 13(74), 174–192. https://doi.org/10.17719/jisr.11220</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.17719/jisr.11220" target="_blank" rel="noopener">DOI</a> <a href="https://www.sosyalarastirmalar.com/" target="_blank" rel="noopener" data-en="Journal (JISR)">Dergi (JISR)</a></div>
-    </div></div>
+    <div class="pub" data-id="a-mcd2015" id="a-mcd2015">
+      <div class="yr">2015</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.14781/mcd.89157" target="_blank" rel="noopener">Kumköy – İğneada Arası Sahil Şeridi Yakın Çevresinin Strüktür ve Rölyefinin Planlama Kriterlerine Etkisi</a></h3>
+        <div class="pa">Taş M. A., Biricik A. S.</div>
+        <div class="kay"><span class="t jrnl">Marmara Coğrafya Dergisi</span> <span class="t cilt">(32), 196–210</span> <span class="t ix">TR Dizin</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Kumköy ile İğneada arasındaki kıyı kesiminin fiziki potansiyeli (rölyef, iklim, toprak, bitki örtüsü, hidrografya) ve bu potansiyelin bölge planlaması ile kalkınmadaki rolü incelenir; bölgenin yapılaşmasını şekillendirecek hedef ve kriterler ortaya konur.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Kıyı</span> <span class="t kw">Planlama</span> <span class="t kw">Jeomorfoloji</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., &amp; Biricik, A. S. (2015). Kumköy–İğneada arası sahil şeridi yakın çevresinin strüktür ve rölyefinin planlama kriterlerine etkisi. Marmara Coğrafya Dergisi, (32), 196–210. https://doi.org/10.14781/mcd.89157</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.14781/mcd.89157" target="_blank" rel="noopener"><span class="e">DOI</span> 10.14781/mcd.89157</a>
+        <a class="yer" href="https://dergipark.org.tr/tr/pub/marucog/article/4057" target="_blank" rel="noopener">DergiPark</a>
+        <a class="pid" href="#a-mcd2015" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
+    </section>
 
-    <div class="pub" data-id="a-igge2019"><div class="yr">2019</div><div class="det">
-      <h3 class="pt">Üsküdar'da Kapalı Sitelerin Dağılışı, Gelişimi ve Mahalle Yapısına Etkileri</h3>
-      <div class="pa">Taş M. A., Sargın S.</div>
-      <div class="tags"><span class="t jrnl">Int. J. of Geography and Geography Education</span><span class="t ix">TR Dizin</span><span class="t doi">DOI: 10.32003/iggei.519536</span><span class="t kw">Kentleşme</span><span class="t kw">Kapalı Site</span><span class="t kw">Şehir Coğrafyası</span><span class="t kw">CBS</span></div>
-      <div class="abs">Üsküdar'da 1980–2017 arasında kurulan 260 kapalı/güvenlikli sitenin yayılışı, kat sayıları, bina türleri, kuruluş yılları ve rayiç değerleri ArcGIS Pro ile haritalanır. Sitelerin mahallelere homojen dağılmadığı ve eğilimin hızla arttığı bulunmuş; geleneksel mahalle yapısıyla farkları irdelenmiştir.</div>
-      <div class="apa"><span class="apatext">Taş, M. A., &amp; Sargın, S. (2019). Üsküdar'da kapalı sitelerin dağılışı, gelişimi ve mahalle yapısına etkileri. International Journal of Geography and Geography Education, (40), 208–229. https://doi.org/10.32003/iggei.519536</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.32003/iggei.519536" target="_blank" rel="noopener">DOI</a> <a href="https://dergipark.org.tr/tr/pub/igge/article/519536" target="_blank" rel="noopener">DergiPark</a></div>
-    </div></div>
+    <section class="grp" id="bildiriler" data-tur="bildiri">
+    <h2><span data-i18n="ya.h.proc">Bildiriler</span> <span class="c">12</span></h2>
 
-    <div class="pub" data-id="a-mcd2015"><div class="yr">2015</div><div class="det">
-      <h3 class="pt">Kumköy – İğneada Arası Sahil Şeridi Yakın Çevresinin Strüktür ve Rölyefinin Planlama Kriterlerine Etkisi</h3>
-      <div class="pa">Taş M. A., Biricik A. S.</div>
-      <div class="tags"><span class="t jrnl">Marmara Coğrafya Dergisi</span><span class="t ix">TR Dizin</span><span class="t doi">DOI: 10.14781/mcd.89157</span><span class="t kw">Kıyı</span><span class="t kw">Planlama</span><span class="t kw">Jeomorfoloji</span></div>
-      <div class="abs">Kumköy ile İğneada arasındaki kıyı kesiminin fiziki potansiyeli (rölyef, iklim, toprak, bitki örtüsü, hidrografya) ve bu potansiyelin bölge planlaması ile kalkınmadaki rolü incelenir; bölgenin yapılaşmasını şekillendirecek hedef ve kriterler ortaya konur.</div>
-      <div class="apa"><span class="apatext">Taş, M. A., &amp; Biricik, A. S. (2015). Kumköy–İğneada arası sahil şeridi yakın çevresinin strüktür ve rölyefinin planlama kriterlerine etkisi. Marmara Coğrafya Dergisi, (32), 196–210. https://doi.org/10.14781/mcd.89157</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.14781/mcd.89157" target="_blank" rel="noopener">DOI</a> <a href="https://dergipark.org.tr/tr/pub/marucog/article/4057" target="_blank" rel="noopener">DergiPark</a></div>
-    </div></div>
+    <div class="pub" data-id="p-polat2026" id="p-polat2026" data-saha="polat">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt">Polat Gölü'nün Jeolojik-Jeomorfolojik Önemi ve Jeomiras Potansiyeli</h3>
+        <div class="pa">Taş M. A., Polat P., Çelik Y., Tagliasacchi E.</div>
+        <div class="kay"><span class="t jrnl">Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan</span> <span class="t ix">Özet Bildiri</span></div>
+        <div class="rel"><span data-en="Site:">Saha:</span> <a href="/polat/" data-en="Polat Lake — open 3D model">Polat Gölü — 3B modeli aç</a></div>
+        <details class="ek"><summary><span data-en="Citation">Künye</span></summary>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Jeomiras</span> <span class="t kw">Jeomorfoloji</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., Polat, P., Çelik, Y., &amp; Tagliasacchi, E. (2026). Polat Gölü'nün jeolojik-jeomorfolojik önemi ve jeomiras potansiyeli [Özet bildiri]. Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Polat%20G%C3%B6l%C3%BC%27n%C3%BCn%20Jeolojik-Jeomorfolojik%20%C3%96nemi%20ve%20Jeomiras%20Potansiyeli" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-polat2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <!-- ===== BİLDİRİLER ===== -->
-    <h2><span data-i18n="ya.h.proc">Bildiriler</span> <span class="c">(12)</span></h2>
+    <div class="pub" data-id="p-otlukbeli-jeopark2026" id="p-otlukbeli-jeopark2026" data-saha="otlukbeli">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt">Otlukbeli Travertenlerinin Jeolojik-Kültürel Mirası ve Erzincan-Otlukbeli Jeopark Potansiyeli</h3>
+        <div class="pa">Çelik Y., Tagliasacchi E., Polat P., Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan</span> <span class="t ix">Özet Bildiri</span></div>
+        <div class="rel"><span data-en="Site:">Saha:</span> <a href="/otlukbeli/" data-en="Otlukbeli Lake — open 3D model">Otlukbeli Gölü — 3B modeli aç</a></div>
+        <details class="ek"><summary><span data-en="Citation">Künye</span></summary>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Traverten</span> <span class="t kw">Jeopark</span></p>
+          <p class="apa"><span class="apatext">Çelik, Y., Tagliasacchi, E., Polat, P., &amp; Taş, M. A. (2026). Otlukbeli travertenlerinin jeolojik-kültürel mirası ve Erzincan-Otlukbeli jeopark potansiyeli [Özet bildiri]. Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Otlukbeli%20Travertenlerinin%20Jeolojik-K%C3%BClt%C3%BCrel%20Miras%C4%B1%20ve%20Erzincan-Otlukbeli%20Jeopark%20Potansiyeli" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-otlukbeli-jeopark2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-polat2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt">Polat Gölü'nün Jeolojik-Jeomorfolojik Önemi ve Jeomiras Potansiyeli</h3>
-      <div class="pa">Taş M. A., Polat P., Çelik Y., Tagliasacchi E.</div>
-      <div class="tags"><span class="t jrnl">Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan</span><span class="t ix">Özet Bildiri</span><span class="t kw">Jeomiras</span><span class="t kw">Jeomorfoloji</span></div>
-      <div class="apa"><span class="apatext">Taş, M. A., Polat, P., Çelik, Y., &amp; Tagliasacchi, E. (2026). Polat Gölü'nün jeolojik-jeomorfolojik önemi ve jeomiras potansiyeli [Özet bildiri]. Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-ergen2026" id="p-ergen2026">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt">Erzincan'ın Jeolojik Miras Alanlarına İlişkin Yeni Örnekler</h3>
+        <div class="pa">Ergen A., Bozkurt A., Ilgar A., Tuncay E., Esirtgen T., Özkan E., … Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan</span> <span class="t ix">Özet Bildiri</span></div>
+        <details class="ek"><summary><span data-en="Citation">Künye</span></summary>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Jeolojik Miras</span></p>
+          <p class="apa"><span class="apatext">Ergen, A., Bozkurt, A., Ilgar, A., Tuncay, E., Esirtgen, T., Özkan, E., … Taş, M. A. (2026). Erzincan'ın jeolojik miras alanlarına ilişkin yeni örnekler [Özet bildiri]. Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Erzincan%27%C4%B1n%20Jeolojik%20Miras%20Alanlar%C4%B1na%20%C4%B0li%C5%9Fkin%20Yeni%20%C3%96rnekler" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-ergen2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-otlukbeli-jeopark2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt">Otlukbeli Travertenlerinin Jeolojik-Kültürel Mirası ve Erzincan-Otlukbeli Jeopark Potansiyeli</h3>
-      <div class="pa">Çelik Y., Tagliasacchi E., Polat P., Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan</span><span class="t ix">Özet Bildiri</span><span class="t kw">Traverten</span><span class="t kw">Jeopark</span></div>
-      <div class="apa"><span class="apatext">Çelik, Y., Tagliasacchi, E., Polat, P., &amp; Taş, M. A. (2026). Otlukbeli travertenlerinin jeolojik-kültürel mirası ve Erzincan-Otlukbeli jeopark potansiyeli [Özet bildiri]. Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-konarli2026" id="p-konarli2026" data-saha="konarli">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt">Konarlı Şelalesi Saha Çalışması (Tercan, Erzincan) İlk Bulgular ve Jeoturizm Potansiyeli</h3>
+        <div class="pa">Polat P., Taş M. A., Çelik Y., Tagliasacchi E.</div>
+        <div class="kay"><span class="t jrnl">Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan</span> <span class="t ix">Yayımlanmamış Bildiri</span></div>
+        <div class="rel"><span data-en="Site:">Saha:</span> <a href="/konarli/" data-en="Konarlı Waterfall — open 3D model">Konarlı Şelalesi — 3B modeli aç</a></div>
+        <details class="ek"><summary><span data-en="Citation">Künye</span></summary>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Şelale</span> <span class="t kw">Jeoturizm</span></p>
+          <p class="apa"><span class="apatext">Polat, P., Taş, M. A., Çelik, Y., &amp; Tagliasacchi, E. (2026, 18–20 Haziran). Konarlı Şelalesi saha çalışması (Tercan, Erzincan) ilk bulgular ve jeoturizm potansiyeli [Bildiri sunumu]. Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Konarl%C4%B1%20%C5%9Eelalesi%20Saha%20%C3%87al%C4%B1%C5%9Fmas%C4%B1%20%28Tercan%2C%20Erzincan%29%20%C4%B0lk%20Bulgular%20ve%20Jeoturizm%20Potansiyeli" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-konarli2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-ergen2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt">Erzincan'ın Jeolojik Miras Alanlarına İlişkin Yeni Örnekler</h3>
-      <div class="pa">Ergen A., Bozkurt A., Ilgar A., Tuncay E., Esirtgen T., Özkan E., … Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan</span><span class="t ix">Özet Bildiri</span><span class="t kw">Jeolojik Miras</span></div>
-      <div class="apa"><span class="apatext">Ergen, A., Bozkurt, A., Ilgar, A., Tuncay, E., Esirtgen, T., Özkan, E., … Taş, M. A. (2026). Erzincan'ın jeolojik miras alanlarına ilişkin yeni örnekler [Özet bildiri]. Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-tjk-kultur2026" id="p-tjk-kultur2026" data-saha="otlukbeli">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt">Otlukbeli Travertenlerinin (Erzincan) Kültürel Jeoloji ve Jeolojik Miras Açısından İncelemesi</h3>
+        <div class="pa">Çelik Y., Tagliasacchi E., Polat P., Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">78. Türkiye Jeoloji Kurultayı, Ankara</span> <span class="t cilt" data-en="p. 334">s. 334</span> <span class="t ix">Özet Bildiri</span></div>
+        <div class="rel"><span data-en="Site:">Saha:</span> <a href="/otlukbeli/" data-en="Otlukbeli Lake — open 3D model">Otlukbeli Gölü — 3B modeli aç</a></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Otlukbeli travertenleri kültürel jeoloji ve jeolojik miras perspektifinden ele alınır (ilgili Türkiye Jeoloji Bülteni makalesinin kongre sunumu).</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Traverten</span> <span class="t kw">Kültürel Jeoloji</span> <span class="t kw">Jeolojik Miras</span></p>
+          <p class="apa"><span class="apatext">Çelik, Y., Tagliasacchi, E., Polat, P., &amp; Taş, M. A. (2026). Otlukbeli travertenlerinin (Erzincan, Doğu Anadolu) kültürel jeoloji ve jeolojik miras açısından incelemesi [Özet bildiri]. 78. Türkiye Jeoloji Kurultayı (s. 334), Ankara.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Otlukbeli%20Travertenlerinin%20%28Erzincan%29%20K%C3%BClt%C3%BCrel%20Jeoloji%20ve%20Jeolojik%20Miras%20A%C3%A7%C4%B1s%C4%B1ndan%20%C4%B0ncelemesi" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-tjk-kultur2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-konarli2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt">Konarlı Şelalesi Saha Çalışması (Tercan, Erzincan) İlk Bulgular ve Jeoturizm Potansiyeli</h3>
-      <div class="pa">Polat P., Taş M. A., Çelik Y., Tagliasacchi E.</div>
-      <div class="tags"><span class="t jrnl">Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan</span><span class="t ix">Yayımlanmamış Bildiri</span><span class="t kw">Şelale</span><span class="t kw">Jeoturizm</span></div>
-      <div class="apa"><span class="apatext">Polat, P., Taş, M. A., Çelik, Y., &amp; Tagliasacchi, E. (2026, 18–20 Haziran). Konarlı Şelalesi saha çalışması (Tercan, Erzincan) ilk bulgular ve jeoturizm potansiyeli [Bildiri sunumu]. Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı, Erzincan.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-tjk-jeomorf2026" id="p-tjk-jeomorf2026" data-saha="otlukbeli">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt">Otlukbeli Travertenlerinin (Erzincan) Jeomorfolojik ve Sedimantolojik İncelemesi</h3>
+        <div class="pa">Tagliasacchi E., Çelik Y., Polat P., Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">78. Türkiye Jeoloji Kurultayı, Ankara</span> <span class="t cilt" data-en="p. 529">s. 529</span> <span class="t ix">Özet Bildiri</span></div>
+        <div class="rel"><span data-en="Site:">Saha:</span> <a href="/otlukbeli/" data-en="Otlukbeli Lake — open 3D model">Otlukbeli Gölü — 3B modeli aç</a></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Otlukbeli travertenlerinin jeomorfolojik şekilleri (traverten konisi, bacası, terası) ve sedimantolojik özellikleri incelenir.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Traverten</span> <span class="t kw">Jeomorfoloji</span> <span class="t kw">Sedimantoloji</span></p>
+          <p class="apa"><span class="apatext">Tagliasacchi, E., Çelik, Y., Polat, P., &amp; Taş, M. A. (2026). Otlukbeli travertenlerinin (Erzincan, Doğu Anadolu) jeomorfolojik ve sedimantolojik incelemesi [Özet bildiri]. 78. Türkiye Jeoloji Kurultayı (s. 529), Ankara.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Otlukbeli%20Travertenlerinin%20%28Erzincan%29%20Jeomorfolojik%20ve%20Sedimantolojik%20%C4%B0ncelemesi" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-tjk-jeomorf2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-tjk-kultur2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt">Otlukbeli Travertenlerinin (Erzincan) Kültürel Jeoloji ve Jeolojik Miras Açısından İncelemesi</h3>
-      <div class="pa">Çelik Y., Tagliasacchi E., Polat P., Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">78. Türkiye Jeoloji Kurultayı, Ankara</span><span class="t ix">Özet Bildiri</span><span class="t kw">Traverten</span><span class="t kw">Kültürel Jeoloji</span><span class="t kw">Jeolojik Miras</span></div>
-      <div class="abs">Otlukbeli travertenleri kültürel jeoloji ve jeolojik miras perspektifinden ele alınır (ilgili Türkiye Jeoloji Bülteni makalesinin kongre sunumu).</div>
-      <div class="apa"><span class="apatext">Çelik, Y., Tagliasacchi, E., Polat, P., &amp; Taş, M. A. (2026). Otlukbeli travertenlerinin (Erzincan, Doğu Anadolu) kültürel jeoloji ve jeolojik miras açısından incelemesi [Özet bildiri]. 78. Türkiye Jeoloji Kurultayı (s. 334), Ankara.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-jeomorf-sem2024" id="p-jeomorf-sem2024">
+      <div class="yr">2024</div>
+      <div class="det">
+        <h3 class="pt">Kömür Çayı (Kemah-Erzincan) Havzası'nın Analitik Hiyerarşi Süreci (AHS) ve Frequency Ratio (FR) Metotları ile Karşılaştırmalı Heyelan Duyarlılık Analizi</h3>
+        <div class="pa">Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">Uluslararası Jeomorfoloji Sempozyumu 2024, Antalya</span> <span class="t ix">Özet Bildiri</span></div>
+        <details class="ek"><summary><span data-en="Citation">Künye</span></summary>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Heyelan</span> <span class="t kw">AHS</span> <span class="t kw">Frekans Oranı</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A. (2024). Kömür Çayı (Kemah-Erzincan) havzası'nın analitik hiyerarşi süreci (AHS) ve frequency ratio (FR) metotları ile karşılaştırmalı heyelan duyarlılık analizi [Özet bildiri]. Uluslararası Jeomorfoloji Sempozyumu 2024, Antalya.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=K%C3%B6m%C3%BCr%20%C3%87ay%C4%B1%20%28Kemah-Erzincan%29%20Havzas%C4%B1%27n%C4%B1n%20Analitik%20Hiyerar%C5%9Fi%20S%C3%BCreci%20%28AHS%29%20ve%20Frequency%20Ratio%20%28FR%29%20Metotlar%C4%B1%20ile%20Kar%C5%9F%C4%B1la%C5%9Ft%C4%B1rmal%C4%B1%20Heyelan%20Duyarl%C4%B1l%C4%B1k%20Analizi" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-jeomorf-sem2024" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-tjk-jeomorf2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt">Otlukbeli Travertenlerinin (Erzincan) Jeomorfolojik ve Sedimantolojik İncelemesi</h3>
-      <div class="pa">Tagliasacchi E., Çelik Y., Polat P., Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">78. Türkiye Jeoloji Kurultayı, Ankara</span><span class="t ix">Özet Bildiri</span><span class="t kw">Traverten</span><span class="t kw">Jeomorfoloji</span><span class="t kw">Sedimantoloji</span></div>
-      <div class="abs">Otlukbeli travertenlerinin jeomorfolojik şekilleri (traverten konisi, bacası, terası) ve sedimantolojik özellikleri incelenir.</div>
-      <div class="apa"><span class="apatext">Tagliasacchi, E., Çelik, Y., Polat, P., &amp; Taş, M. A. (2026). Otlukbeli travertenlerinin (Erzincan, Doğu Anadolu) jeomorfolojik ve sedimantolojik incelemesi [Özet bildiri]. 78. Türkiye Jeoloji Kurultayı (s. 529), Ankara.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-iuck2023" id="p-iuck2023">
+      <div class="yr">2023</div>
+      <div class="det">
+        <h3 class="pt">Analitik Hiyerarşi Süreci (AHS) Metodu ile Of İlçesi (Trabzon) Heyelan Risk Analizi</h3>
+        <div class="pa">Şenol C., Taş M. A., Yanık M. E.</div>
+        <div class="kay"><span class="t jrnl">3. İstanbul Uluslararası Coğrafya Kongresi</span> <span class="t ix">Özet Bildiri</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Of ilçesinde AHS yöntemiyle heyelan risk analizi sunulur (ilgili Afet ve Risk Dergisi makalesinin kongre versiyonu).</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Heyelan</span> <span class="t kw">AHS</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Şenol, C., Taş, M. A., &amp; Yanık, M. E. (2023). Analitik hiyerarşi süreci (AHS) metodu ile Of ilçesi (Trabzon) heyelan risk analizi [Özet bildiri]. 3. İstanbul Uluslararası Coğrafya Kongresi, İstanbul.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Analitik%20Hiyerar%C5%9Fi%20S%C3%BCreci%20%28AHS%29%20Metodu%20ile%20Of%20%C4%B0l%C3%A7esi%20%28Trabzon%29%20Heyelan%20Risk%20Analizi" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-iuck2023" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-jeomorf-sem2024"><div class="yr">2024</div><div class="det">
-      <h3 class="pt">Kömür Çayı (Kemah-Erzincan) Havzası'nın Analitik Hiyerarşi Süreci (AHS) ve Frequency Ratio (FR) Metotları ile Karşılaştırmalı Heyelan Duyarlılık Analizi</h3>
-      <div class="pa">Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">Uluslararası Jeomorfoloji Sempozyumu 2024, Antalya</span><span class="t ix">Özet Bildiri</span><span class="t kw">Heyelan</span><span class="t kw">AHS</span><span class="t kw">Frekans Oranı</span></div>
-      <div class="apa"><span class="apatext">Taş, M. A. (2024). Kömür Çayı (Kemah-Erzincan) havzası'nın analitik hiyerarşi süreci (AHS) ve frequency ratio (FR) metotları ile karşılaştırmalı heyelan duyarlılık analizi [Özet bildiri]. Uluslararası Jeomorfoloji Sempozyumu 2024, Antalya.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-ucek2022" id="p-ucek2022">
+      <div class="yr">2022</div>
+      <div class="det">
+        <h3 class="pt">Erzincan İlinde Yer Değiştiren Yerleşmelerin Coğrafi Bilgi Sistemleri (CBS) ve Uzaktan Algılama (UA) ile Tespiti</h3>
+        <div class="pa">Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">4. Uluslararası Coğrafya Eğitimi Kongresi, Karabük</span> <span class="t cilt" data-en="pp. 166–168">ss. 166–168</span> <span class="t ix">Özet Bildiri</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Erzincan'da doğal ve beşeri nedenlerle yer değiştiren (taşınan) yerleşmelerin CBS ve uzaktan algılama ile tespiti.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Yerleşme</span> <span class="t kw">Uzaktan Algılama</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A. (2022). Erzincan ilinde yer değiştiren yerleşmelerin coğrafi bilgi sistemleri (CBS) ve uzaktan algılama (UA) ile tespiti [Özet bildiri]. 4. Uluslararası Coğrafya Eğitimi Kongresi (ss. 166–168), Karabük.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Erzincan%20%C4%B0linde%20Yer%20De%C4%9Fi%C5%9Ftiren%20Yerle%C5%9Fmelerin%20Co%C4%9Frafi%20Bilgi%20Sistemleri%20%28CBS%29%20ve%20Uzaktan%20Alg%C4%B1lama%20%28UA%29%20ile%20Tespiti" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-ucek2022" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-iuck2023"><div class="yr">2023</div><div class="det">
-      <h3 class="pt">Analitik Hiyerarşi Süreci (AHS) Metodu ile Of İlçesi (Trabzon) Heyelan Risk Analizi</h3>
-      <div class="pa">Şenol C., Taş M. A., Yanık M. E.</div>
-      <div class="tags"><span class="t jrnl">3. İstanbul Uluslararası Coğrafya Kongresi</span><span class="t ix">Özet Bildiri</span><span class="t kw">Heyelan</span><span class="t kw">AHS</span><span class="t kw">CBS</span></div>
-      <div class="abs">Of ilçesinde AHS yöntemiyle heyelan risk analizi sunulur (ilgili Afet ve Risk Dergisi makalesinin kongre versiyonu).</div>
-      <div class="apa"><span class="apatext">Şenol, C., Taş, M. A., &amp; Yanık, M. E. (2023). Analitik hiyerarşi süreci (AHS) metodu ile Of ilçesi (Trabzon) heyelan risk analizi [Özet bildiri]. 3. İstanbul Uluslararası Coğrafya Kongresi, İstanbul.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-ucek2021" id="p-ucek2021">
+      <div class="yr">2021</div>
+      <div class="det">
+        <h3 class="pt">Burdur Havzası'ndaki Göllerde Yaşanan Seviye Değişikliklerinin Coğrafi Bilgi Sistemleri (CBS) ve Uzaktan Algılama (UA) ile Tespiti</h3>
+        <div class="pa">Taş M. A., Akpınar E.</div>
+        <div class="kay"><span class="t jrnl">Uluslararası Coğrafya Eğitimi Kongresi (UCEK), Sivas</span> <span class="t cilt" data-en="pp. 192–193">ss. 192–193</span> <span class="t ix">Özet Bildiri</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Burdur havzası göllerindeki seviye değişimlerinin CBS ve uzaktan algılama ile tespiti (ilgili Doğu Coğrafya Dergisi makalesinin kongre versiyonu).</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Göl Seviyesi</span> <span class="t kw">Uzaktan Algılama</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., &amp; Akpınar, E. (2021). Burdur havzası'ndaki göllerde yaşanan seviye değişikliklerinin coğrafi bilgi sistemleri (CBS) ve uzaktan algılama (UA) ile tespiti [Özet bildiri]. Uluslararası Coğrafya Eğitimi Kongresi (UCEK) (ss. 192–193), Sivas.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Burdur%20Havzas%C4%B1%27ndaki%20G%C3%B6llerde%20Ya%C5%9Fanan%20Seviye%20De%C4%9Fi%C5%9Fikliklerinin%20Co%C4%9Frafi%20Bilgi%20Sistemleri%20%28CBS%29%20ve%20Uzaktan%20Alg%C4%B1lama%20%28UA%29%20ile%20Tespiti" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-ucek2021" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-ucek2022"><div class="yr">2022</div><div class="det">
-      <h3 class="pt">Erzincan İlinde Yer Değiştiren Yerleşmelerin Coğrafi Bilgi Sistemleri (CBS) ve Uzaktan Algılama (UA) ile Tespiti</h3>
-      <div class="pa">Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">4. Uluslararası Coğrafya Eğitimi Kongresi, Karabük</span><span class="t ix">Özet Bildiri</span><span class="t kw">Yerleşme</span><span class="t kw">Uzaktan Algılama</span><span class="t kw">CBS</span></div>
-      <div class="abs">Erzincan'da doğal ve beşeri nedenlerle yer değiştiren (taşınan) yerleşmelerin CBS ve uzaktan algılama ile tespiti.</div>
-      <div class="apa"><span class="apatext">Taş, M. A. (2022). Erzincan ilinde yer değiştiren yerleşmelerin coğrafi bilgi sistemleri (CBS) ve uzaktan algılama (UA) ile tespiti [Özet bildiri]. 4. Uluslararası Coğrafya Eğitimi Kongresi (ss. 166–168), Karabük.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-turkdunya2020" id="p-turkdunya2020">
+      <div class="yr">2020</div>
+      <div class="det">
+        <h3 class="pt">Erzincan Ovası'nda 1955-2018 Yılları Arasında Arazi Kullanımındaki Değişmeler</h3>
+        <div class="pa">Bekar Ö. A., Yanık M. E., Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">III. Uluslararası Türk Dünyası Eğitim Bilimleri ve Sosyal Bilimler Kongresi, Antalya</span> <span class="t cilt" data-en="p. 67">s. 67</span> <span class="t ix">Özet Bildiri</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Erzincan Ovası'nda 1955–2018 döneminde arazi kullanımındaki değişimler ele alınır.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Arazi Kullanımı</span> <span class="t kw">Erzincan</span></p>
+          <p class="apa"><span class="apatext">Bekar, Ö. A., Yanık, M. E., &amp; Taş, M. A. (2020). Erzincan Ovası'nda 1955-2018 yılları arasında arazi kullanımındaki değişmeler [Özet bildiri]. III. Uluslararası Türk Dünyası Eğitim Bilimleri ve Sosyal Bilimler Kongresi (s. 67), Antalya.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Erzincan%20Ovas%C4%B1%27nda%201955-2018%20Y%C4%B1llar%C4%B1%20Aras%C4%B1nda%20Arazi%20Kullan%C4%B1m%C4%B1ndaki%20De%C4%9Fi%C5%9Fmeler" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-turkdunya2020" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="p-ucek2021"><div class="yr">2021</div><div class="det">
-      <h3 class="pt">Burdur Havzası'ndaki Göllerde Yaşanan Seviye Değişikliklerinin Coğrafi Bilgi Sistemleri (CBS) ve Uzaktan Algılama (UA) ile Tespiti</h3>
-      <div class="pa">Taş M. A., Akpınar E.</div>
-      <div class="tags"><span class="t jrnl">Uluslararası Coğrafya Eğitimi Kongresi (UCEK), Sivas</span><span class="t ix">Özet Bildiri</span><span class="t kw">Göl Seviyesi</span><span class="t kw">Uzaktan Algılama</span><span class="t kw">CBS</span></div>
-      <div class="abs">Burdur havzası göllerindeki seviye değişimlerinin CBS ve uzaktan algılama ile tespiti (ilgili Doğu Coğrafya Dergisi makalesinin kongre versiyonu).</div>
-      <div class="apa"><span class="apatext">Taş, M. A., &amp; Akpınar, E. (2021). Burdur havzası'ndaki göllerde yaşanan seviye değişikliklerinin coğrafi bilgi sistemleri (CBS) ve uzaktan algılama (UA) ile tespiti [Özet bildiri]. Uluslararası Coğrafya Eğitimi Kongresi (UCEK) (ss. 192–193), Sivas.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="p-cudes2017" id="p-cudes2017">
+      <div class="yr">2017</div>
+      <div class="det">
+        <h3 class="pt">Üsküdar'da Konut Alanlarında Kapalı Site Eğilimine Coğrafi Bir Yaklaşım</h3>
+        <div class="pa">Taş M. A., Sargın S.</div>
+        <div class="kay"><span class="t jrnl">CUDES, İstanbul</span> <span class="t ix">Özet Bildiri</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Üsküdar'daki konut alanlarında kapalı site eğilimine coğrafi yaklaşım (ilgili IGGE makalesinin erken/kongre versiyonu).</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Kentleşme</span> <span class="t kw">Kapalı Site</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., &amp; Sargın, S. (2017). Üsküdar'da konut alanlarında kapalı site eğilimine coğrafi bir yaklaşım [Özet bildiri]. International Congress on Current Debates in Social Sciences (CUDES), İstanbul.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=%C3%9Csk%C3%BCdar%27da%20Konut%20Alanlar%C4%B1nda%20Kapal%C4%B1%20Site%20E%C4%9Filimine%20Co%C4%9Frafi%20Bir%20Yakla%C5%9F%C4%B1m" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#p-cudes2017" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
+    </section>
 
-    <div class="pub" data-id="p-turkdunya2020"><div class="yr">2020</div><div class="det">
-      <h3 class="pt">Erzincan Ovası'nda 1955-2018 Yılları Arasında Arazi Kullanımındaki Değişmeler</h3>
-      <div class="pa">Bekar Ö. A., Yanık M. E., Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">III. Uluslararası Türk Dünyası Eğitim Bilimleri ve Sosyal Bilimler Kongresi, Antalya</span><span class="t ix">Özet Bildiri</span><span class="t kw">Arazi Kullanımı</span><span class="t kw">Erzincan</span></div>
-      <div class="abs">Erzincan Ovası'nda 1955–2018 döneminde arazi kullanımındaki değişimler ele alınır.</div>
-      <div class="apa"><span class="apatext">Bekar, Ö. A., Yanık, M. E., &amp; Taş, M. A. (2020). Erzincan Ovası'nda 1955-2018 yılları arasında arazi kullanımındaki değişmeler [Özet bildiri]. III. Uluslararası Türk Dünyası Eğitim Bilimleri ve Sosyal Bilimler Kongresi (s. 67), Antalya.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <section class="grp" id="kitaplar" data-tur="kitap">
+    <h2><span data-i18n="ya.h.bk">Kitaplar</span> <span class="c">1</span></h2>
 
-    <div class="pub" data-id="p-cudes2017"><div class="yr">2017</div><div class="det">
-      <h3 class="pt">Üsküdar'da Konut Alanlarında Kapalı Site Eğilimine Coğrafi Bir Yaklaşım</h3>
-      <div class="pa">Taş M. A., Sargın S.</div>
-      <div class="tags"><span class="t jrnl">CUDES, İstanbul</span><span class="t ix">Özet Bildiri</span><span class="t kw">Kentleşme</span><span class="t kw">Kapalı Site</span></div>
-      <div class="abs">Üsküdar'daki konut alanlarında kapalı site eğilimine coğrafi yaklaşım (ilgili IGGE makalesinin erken/kongre versiyonu).</div>
-      <div class="apa"><span class="apatext">Taş, M. A., &amp; Sargın, S. (2017). Üsküdar'da konut alanlarında kapalı site eğilimine coğrafi bir yaklaşım [Özet bildiri]. International Congress on Current Debates in Social Sciences (CUDES), İstanbul.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="k-melen2026" id="k-melen2026">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.5281/zenodo.23623974" target="_blank" rel="noopener">Melen Çayı Havzası: Coğrafi Planlama ve Entegre Havza Yönetimi</a></h3>
+        <div class="pa">Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">İksad Yayınevi</span> <span class="t ix">Kitap</span> <span class="t ix">Açık Erişim</span> <span class="t ix">CC BY 4.0</span> <span class="t ix">ISBN 978-625-378-763-9</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Melen Çayı Havzası'nın fiziki ve beşerî özellikleri, başta Coğrafi Bilgi Sistemleri olmak üzere çeşitli yöntemlerle analiz edilip sentezlenir ve geleceğe yönelik projeksiyonlar yapılır. Bulgular ulusal ve uluslararası eylem planları ile uygulama hükümleri ışığında değerlendirilir; insanın ve doğanın korunmasını esas alan bütüncül hedef ve stratejiler ortaya konur.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Havza Yönetimi</span> <span class="t kw">Coğrafi Planlama</span> <span class="t kw">CBS</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A. (2026). Melen Çayı Havzası: Coğrafi planlama ve entegre havza yönetimi. İksad Yayınevi. https://doi.org/10.5281/zenodo.23623974</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.5281/zenodo.23623974" target="_blank" rel="noopener"><span class="e">DOI</span> 10.5281/zenodo.23623974</a>
+        <a class="pid" href="#k-melen2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
+    </section>
 
-    <!-- ===== KİTAPLAR ===== -->
-    <h2><span data-i18n="ya.h.bk">Kitaplar</span> <span class="c">(1)</span></h2>
+    <section class="grp" id="bolumler" data-tur="bolum">
+    <h2><span data-i18n="ya.h.book">Kitap bölümleri</span> <span class="c">5</span></h2>
 
-    <div class="pub" data-id="k-melen2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt"><a href="https://doi.org/10.5281/zenodo.23623974" target="_blank" rel="noopener">Melen Çayı Havzası: Coğrafi Planlama ve Entegre Havza Yönetimi</a></h3>
-      <div class="pa">Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">İksad Yayınevi</span><span class="t ix">Kitap</span><span class="t ix">Açık Erişim</span><span class="t ix">CC BY 4.0</span><span class="t ix">ISBN 978-625-378-763-9</span><span class="t doi">DOI: 10.5281/zenodo.23623974</span><span class="t kw">Havza Yönetimi</span><span class="t kw">Coğrafi Planlama</span><span class="t kw">CBS</span></div>
-      <div class="abs">Melen Çayı Havzası'nın fiziki ve beşerî özellikleri, başta Coğrafi Bilgi Sistemleri olmak üzere çeşitli yöntemlerle analiz edilip sentezlenir ve geleceğe yönelik projeksiyonlar yapılır. Bulgular ulusal ve uluslararası eylem planları ile uygulama hükümleri ışığında değerlendirilir; insanın ve doğanın korunmasını esas alan bütüncül hedef ve stratejiler ortaya konur.</div>
-      <div class="apa"><span class="apatext">Taş, M. A. (2026). Melen Çayı Havzası: Coğrafi planlama ve entegre havza yönetimi. İksad Yayınevi. https://doi.org/10.5281/zenodo.23623974</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.5281/zenodo.23623974" target="_blank" rel="noopener">DOI</a></div>
-    </div></div>
+    <div class="pub" data-id="b-rize2023" id="b-rize2023">
+      <div class="yr">2023</div>
+      <div class="det">
+        <h3 class="pt">Multispektral Uydu Görüntüleri ile Rize Sahil Şeridi ve Kıyı Çizgisinin 1983-2023 Yılları Arası Değişim Trendi</h3>
+        <div class="pa">Taş M. A., Polat P.</div>
+        <div class="kay"><span class="t jrnl">Ekolojik, Politik ve Yönetsel Açıdan Türkiye'de Kıyı Alanları (Efil Yayınevi)</span> <span class="t cilt" data-en="pp. 137–160">ss. 137–160</span> <span class="t ix">Kitap Bölümü</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Rize'deki kıyı değişimleri multispektral uydu görüntüleriyle 40 yıllık dönemde, geniş coğrafi kapsam ve farklı bir perspektifle yeniden değerlendirilir.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Kıyı</span> <span class="t kw">Uzaktan Algılama</span> <span class="t kw">Kıyı Çizgisi</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., &amp; Polat, P. (2023). Multispektral uydu görüntüleri ile Rize sahil şeridi ve kıyı çizgisinin 1983-2023 yılları arası değişim trendi. A. Yazar (Ed.), Ekolojik, politik ve yönetsel açıdan Türkiye'de kıyı alanları içinde (ss. 137–160). Efil Yayınevi.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Multispektral%20Uydu%20G%C3%B6r%C3%BCnt%C3%BCleri%20ile%20Rize%20Sahil%20%C5%9Eeridi%20ve%20K%C4%B1y%C4%B1%20%C3%87izgisinin%201983-2023%20Y%C4%B1llar%C4%B1%20Aras%C4%B1%20De%C4%9Fi%C5%9Fim%20Trendi" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#b-rize2023" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <!-- ===== KİTAP BÖLÜMLERİ ===== -->
-    <h2><span data-i18n="ya.h.book">Kitap Bölümleri</span> <span class="c">(5)</span></h2>
+    <div class="pub" data-id="b-erzincan2022" id="b-erzincan2022">
+      <div class="yr">2022</div>
+      <div class="det">
+        <h3 class="pt">Erzincan İlinde Yer Değiştiren Yerleşmeler</h3>
+        <div class="pa">Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">Türkiye'de Yer Değiştiren Yerleşmeler (Kriter Yayınevi)</span> <span class="t cilt" data-en="pp. 181–244">ss. 181–244</span> <span class="t ix">Kitap Bölümü</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Erzincan ilinde doğal ve beşeri nedenlerle yer değiştiren yerleşmeler incelenir.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Yerleşme</span> <span class="t kw">Erzincan</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A. (2022). Erzincan ilinde yer değiştiren yerleşmeler. M. A. Ceylan &amp; Y. Dinç (Ed.), Seçilmiş örneklerle Türkiye'de yer değiştiren yerleşmeler içinde (ss. 181–244). Kriter Yayınevi.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Erzincan%20%C4%B0linde%20Yer%20De%C4%9Fi%C5%9Ftiren%20Yerle%C5%9Fmeler" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#b-erzincan2022" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="b-rize2023"><div class="yr">2023</div><div class="det">
-      <h3 class="pt">Multispektral Uydu Görüntüleri ile Rize Sahil Şeridi ve Kıyı Çizgisinin 1983-2023 Yılları Arası Değişim Trendi</h3>
-      <div class="pa">Taş M. A., Polat P.</div>
-      <div class="tags"><span class="t jrnl">Ekolojik, Politik ve Yönetsel Açıdan Türkiye'de Kıyı Alanları (Efil Yayınevi)</span><span class="t ix">Kitap Bölümü</span><span class="t kw">Kıyı</span><span class="t kw">Uzaktan Algılama</span><span class="t kw">Kıyı Çizgisi</span></div>
-      <div class="abs">Rize'deki kıyı değişimleri multispektral uydu görüntüleriyle 40 yıllık dönemde, geniş coğrafi kapsam ve farklı bir perspektifle yeniden değerlendirilir.</div>
-      <div class="apa"><span class="apatext">Taş, M. A., &amp; Polat, P. (2023). Multispektral uydu görüntüleri ile Rize sahil şeridi ve kıyı çizgisinin 1983-2023 yılları arası değişim trendi. A. Yazar (Ed.), Ekolojik, politik ve yönetsel açıdan Türkiye'de kıyı alanları içinde (ss. 137–160). Efil Yayınevi.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="b-tokat-afet2022" id="b-tokat-afet2022">
+      <div class="yr">2022</div>
+      <div class="det">
+        <h3 class="pt">Tokat İlinde Doğal Afetler</h3>
+        <div class="pa">Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">6000 Yılda Tokat (Paradigma Akademi)</span> <span class="t cilt" data-en="pp. 319–342">ss. 319–342</span> <span class="t ix">Kitap Bölümü</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Tokat ilinde görülen doğal afetler (taşkın/sel, kütle hareketleri/heyelan, deprem) coğrafi açıdan ele alınır.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Doğal Afet</span> <span class="t kw">Tokat</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A. (2022). Tokat ilinde doğal afetler. C. Şenol (Ed.), Horoztepe'den günümüze 6000 yılda Tokat içinde (ss. 319–342). Paradigma Akademi.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Tokat%20%C4%B0linde%20Do%C4%9Fal%20Afetler" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#b-tokat-afet2022" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="b-erzincan2022"><div class="yr">2022</div><div class="det">
-      <h3 class="pt">Erzincan İlinde Yer Değiştiren Yerleşmeler</h3>
-      <div class="pa">Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">Türkiye'de Yer Değiştiren Yerleşmeler (Kriter Yayınevi)</span><span class="t ix">Kitap Bölümü</span><span class="t kw">Yerleşme</span><span class="t kw">Erzincan</span></div>
-      <div class="abs">Erzincan ilinde doğal ve beşeri nedenlerle yer değiştiren yerleşmeler incelenir.</div>
-      <div class="apa"><span class="apatext">Taş, M. A. (2022). Erzincan ilinde yer değiştiren yerleşmeler. M. A. Ceylan &amp; Y. Dinç (Ed.), Seçilmiş örneklerle Türkiye'de yer değiştiren yerleşmeler içinde (ss. 181–244). Kriter Yayınevi.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="b-tokat-toprak2022" id="b-tokat-toprak2022">
+      <div class="yr">2022</div>
+      <div class="det">
+        <h3 class="pt">Tokat İli Toprak Özellikleri</h3>
+        <div class="pa">Taş M. A., Yanık M. E.</div>
+        <div class="kay"><span class="t jrnl">6000 Yılda Tokat (Paradigma Akademi)</span> <span class="t cilt" data-en="pp. 287–300">ss. 287–300</span> <span class="t ix">Kitap Bölümü</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Tokat ilinin toprak türleri, dağılışı ve coğrafi nitelikleri ele alınır.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Toprak</span> <span class="t kw">Tokat</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., &amp; Yanık, M. E. (2022). Tokat ili toprak özellikleri. C. Şenol (Ed.), Horoztepe'den günümüze 6000 yılda Tokat içinde (ss. 287–300). Paradigma Akademi.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Tokat%20%C4%B0li%20Toprak%20%C3%96zellikleri" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#b-tokat-toprak2022" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
 
-    <div class="pub" data-id="b-tokat-afet2022"><div class="yr">2022</div><div class="det">
-      <h3 class="pt">Tokat İlinde Doğal Afetler</h3>
-      <div class="pa">Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">6000 Yılda Tokat (Paradigma Akademi)</span><span class="t ix">Kitap Bölümü</span><span class="t kw">Doğal Afet</span><span class="t kw">Tokat</span></div>
-      <div class="abs">Tokat ilinde görülen doğal afetler (taşkın/sel, kütle hareketleri/heyelan, deprem) coğrafi açıdan ele alınır.</div>
-      <div class="apa"><span class="apatext">Taş, M. A. (2022). Tokat ilinde doğal afetler. C. Şenol (Ed.), Horoztepe'den günümüze 6000 yılda Tokat içinde (ss. 319–342). Paradigma Akademi.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="b-duzce2022" id="b-duzce2022">
+      <div class="yr">2022</div>
+      <div class="det">
+        <h3 class="pt">Düzce İlinde Başlıca Şelaleler ve Turizm Potansiyeli</h3>
+        <div class="pa">Ceylan M. A., Taş M. A.</div>
+        <div class="kay"><span class="t jrnl">Coğrafyada Yeni Yaklaşımlar (Gazi Kitabevi)</span> <span class="t cilt" data-en="pp. 137–178">ss. 137–178</span> <span class="t ix">Kitap Bölümü</span></div>
+        <details class="ek"><summary><span data-en="Abstract and citation">Özet ve künye</span></summary>
+          <p class="abs">Düzce ilindeki başlıca şelaleler ve bunların turizm potansiyeli coğrafi açıdan değerlendirilir.</p>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Şelale</span> <span class="t kw">Turizm</span> <span class="t kw">Düzce</span></p>
+          <p class="apa"><span class="apatext">Ceylan, M. A., &amp; Taş, M. A. (2022). Düzce ilinde başlıca şelaleler ve turizm potansiyeli. E. Kapluhan, F. Akbaş, &amp; Ş. Demir (Ed.), Coğrafyada yeni yaklaşımlar &amp; güncel araştırma ve incelemeler içinde (ss. 137–178). Gazi Kitabevi.</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=D%C3%BCzce%20%C4%B0linde%20Ba%C5%9Fl%C4%B1ca%20%C5%9Eelaleler%20ve%20Turizm%20Potansiyeli" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#b-duzce2022" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
+    </section>
 
-    <div class="pub" data-id="b-tokat-toprak2022"><div class="yr">2022</div><div class="det">
-      <h3 class="pt">Tokat İli Toprak Özellikleri</h3>
-      <div class="pa">Taş M. A., Yanık M. E.</div>
-      <div class="tags"><span class="t jrnl">6000 Yılda Tokat (Paradigma Akademi)</span><span class="t ix">Kitap Bölümü</span><span class="t kw">Toprak</span><span class="t kw">Tokat</span></div>
-      <div class="abs">Tokat ilinin toprak türleri, dağılışı ve coğrafi nitelikleri ele alınır.</div>
-      <div class="apa"><span class="apatext">Taş, M. A., &amp; Yanık, M. E. (2022). Tokat ili toprak özellikleri. C. Şenol (Ed.), Horoztepe'den günümüze 6000 yılda Tokat içinde (ss. 287–300). Paradigma Akademi.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <section class="grp" id="veri-setleri" data-tur="veri">
+    <h2><span data-en="Datasets">Veri setleri</span> <span class="c">1</span></h2>
 
-    <div class="pub" data-id="b-duzce2022"><div class="yr">2022</div><div class="det">
-      <h3 class="pt">Düzce İlinde Başlıca Şelaleler ve Turizm Potansiyeli</h3>
-      <div class="pa">Ceylan M. A., Taş M. A.</div>
-      <div class="tags"><span class="t jrnl">Coğrafyada Yeni Yaklaşımlar (Gazi Kitabevi)</span><span class="t ix">Kitap Bölümü</span><span class="t kw">Şelale</span><span class="t kw">Turizm</span><span class="t kw">Düzce</span></div>
-      <div class="abs">Düzce ilindeki başlıca şelaleler ve bunların turizm potansiyeli coğrafi açıdan değerlendirilir.</div>
-      <div class="apa"><span class="apatext">Ceylan, M. A., &amp; Taş, M. A. (2022). Düzce ilinde başlıca şelaleler ve turizm potansiyeli. E. Kapluhan, F. Akbaş, &amp; Ş. Demir (Ed.), Coğrafyada yeni yaklaşımlar &amp; güncel araştırma ve incelemeler içinde (ss. 137–178). Gazi Kitabevi.</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
+    <div class="pub" data-id="d-polat2026" id="d-polat2026" data-saha="polat">
+      <div class="yr">2026</div>
+      <div class="det">
+        <h3 class="pt"><a href="https://doi.org/10.17632/g3th763mrj" target="_blank" rel="noopener">Polat Lake high-resolution environmental baseline: UAV-SfM, spatially validated classification, geomorphometry, wetness and solar-radiation data</a></h3>
+        <div class="pa">Taş M. A., Polat P., Çelik Y., Tagliasacchi E.</div>
+        <div class="kay"><span class="t jrnl">Mendeley Data</span> <span class="t ix">Veri Seti</span> <span class="t ix">CC BY 4.0</span></div>
+        <div class="rel"><span data-en="Site:">Saha:</span> <a href="/polat/" data-en="Polat Lake — open 3D model">Polat Gölü — 3B modeli aç</a> <span class="ac" data-en="CC BY 4.0 covers only the files in the repository; the model on this site is protected separately.">CC BY 4.0 yalnız depodaki dosyaları kapsar; sitedeki model ayrıca korunur.</span></div>
+        <details class="ek"><summary><span data-en="Citation">Künye</span></summary>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">İHA-SfM</span> <span class="t kw">Polat Gölü</span> <span class="t kw">Jeomorfometri</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A., Polat, P., Çelik, Y., &amp; Tagliasacchi, E. (2026). Polat Lake high-resolution environmental baseline: UAV-SfM, spatially validated classification, geomorphometry, wetness and solar-radiation data [Veri seti]. Mendeley Data. https://doi.org/10.17632/g3th763mrj</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="doi" href="https://doi.org/10.17632/g3th763mrj" target="_blank" rel="noopener"><span class="e">DOI</span> 10.17632/g3th763mrj</a>
+        <a class="doi" href="https://doi.org/10.17632/g3th763mrj.3" target="_blank" rel="noopener"><span class="e" data-en="Version 3">3. sürüm</span> 10.17632/g3th763mrj.3</a>
+        <a class="yer" href="https://data.mendeley.com/datasets/g3th763mrj" target="_blank" rel="noopener">Mendeley Data</a>
+        <a class="pid" href="#d-polat2026" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
+    </section>
 
-    <!-- ===== VERİ SETLERİ ===== -->
-    <h2><span data-en="Datasets">Veri Setleri</span> <span class="c">(1)</span></h2>
+    <section class="grp" id="tez" data-tur="tez">
+    <h2><span data-i18n="ya.h.phd">Doktora tezi</span> <span class="c">1</span></h2>
 
-    <div class="pub" data-id="d-polat2026"><div class="yr">2026</div><div class="det">
-      <h3 class="pt"><a href="https://doi.org/10.17632/g3th763mrj" target="_blank" rel="noopener">Polat Lake high-resolution environmental baseline: UAV-SfM, spatially validated classification, geomorphometry, wetness and solar-radiation data</a></h3>
-      <div class="pa">Taş M. A., Polat P., Çelik Y., Tagliasacchi E.</div>
-      <div class="tags"><span class="t jrnl">Mendeley Data</span><span class="t ix">Veri Seti</span><span class="t ix">CC BY 4.0</span><span class="t doi">DOI: 10.17632/g3th763mrj</span><span class="t kw">İHA-SfM</span><span class="t kw">Polat Gölü</span><span class="t kw">Jeomorfometri</span></div>
-      <div class="apa"><span class="apatext">Taş, M. A., Polat, P., Çelik, Y., &amp; Tagliasacchi, E. (2026). Polat Lake high-resolution environmental baseline: UAV-SfM, spatially validated classification, geomorphometry, wetness and solar-radiation data [Veri seti]. Mendeley Data. https://doi.org/10.17632/g3th763mrj</span><button class="cpy" type="button">APA</button></div>
-      <div class="pl"><a href="https://doi.org/10.17632/g3th763mrj" target="_blank" rel="noopener">DOI</a> <a href="https://data.mendeley.com/datasets/g3th763mrj" target="_blank" rel="noopener">Mendeley Data</a></div>
-    </div></div>
+    <div class="pub" data-id="t-phd2021" id="t-phd2021">
+      <div class="yr">2021</div>
+      <div class="det">
+        <h3 class="pt">Melen Çayı Havzası'nın Coğrafi Planlanması ve Entegre Havza Yönetimi</h3>
+        <div class="pa" data-en="Marmara University, Institute of Social Sciences, Department of Geography">Marmara Üniversitesi Sosyal Bilimler Enstitüsü, Coğrafya Anabilim Dalı</div>
+        <div class="kay"><span class="t jrnl">Marmara Üniversitesi</span> <span class="t ix">Doktora tezi</span></div>
+        <details class="ek"><summary><span data-en="Citation">Künye</span></summary>
+          <p class="kon"><span class="vh" data-en="Topics:">Konular:</span> <span class="t kw">Havza Yönetimi</span> <span class="t kw">Coğrafi Planlama</span></p>
+          <p class="apa"><span class="apatext">Taş, M. A. (2021). Melen Çayı havzası'nın coğrafi planlanması ve entegre havza yönetimi [Doktora tezi, Marmara Üniversitesi].</span></p>
+        </details>
+      </div>
+      <div class="act">
+        <a class="yer" href="https://scholar.google.com/scholar?q=Melen%20%C3%87ay%C4%B1%20Havzas%C4%B1%27n%C4%B1n%20Co%C4%9Frafi%20Planlanmas%C4%B1%20ve%20Entegre%20Havza%20Y%C3%B6netimi" target="_blank" rel="noopener" data-en="Search on Google Scholar">Google Scholar’da ara</a>
+        <a class="pid" href="#t-phd2021" data-en="Permanent link">Kalıcı bağlantı</a>
+      </div>
+    </div>
+    </section>
 
-    <!-- ===== TEZ ===== -->
-    <h2><span data-i18n="ya.h.phd">Doktora Tezi</span></h2>
-    <div class="pub" data-id="t-phd2021"><div class="yr">2021</div><div class="det">
-      <h3 class="pt">Melen Çayı Havzası'nın Coğrafi Planlanması ve Entegre Havza Yönetimi</h3>
-      <div class="pa" data-en="Marmara University, Institute of Social Sciences, Department of Geography">Marmara Üniversitesi Sosyal Bilimler Enstitüsü, Coğrafya Anabilim Dalı</div>
-      <div class="tags"><span class="t jrnl">Marmara Üniversitesi</span><span class="t ix">Doktora Tezi</span><span class="t kw">Havza Yönetimi</span><span class="t kw">Coğrafi Planlama</span></div>
-      <div class="apa"><span class="apatext">Taş, M. A. (2021). Melen Çayı havzası'nın coğrafi planlanması ve entegre havza yönetimi [Doktora tezi, Marmara Üniversitesi].</span><button class="cpy" type="button">APA</button></div>
-    </div></div>
-
-    <div class="note" style="margin-top:18px;"><span data-en="This list is compiled from AVESİS, DergiPark and Google Scholar. Official / up-to-date list:">Liste AVESİS, DergiPark ve Google Scholar kaynaklarından derlenmiştir. Resmî/güncel liste:</span> <a href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener">AVESİS</a> · <a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ" target="_blank" rel="noopener">Google Scholar</a></div>
+        <p class="yok" id="yok" data-en="No record matches this combination." hidden>Bu birleşimde kayıt yok.</p>
+        <div class="note"><span data-en="This list is compiled from AVESİS, DergiPark and Google Scholar. Official / up-to-date list:">Liste AVESİS, DergiPark ve Google Scholar kaynaklarından derlenmiştir. Resmî/güncel liste:</span> <a href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener">AVESİS</a> · <a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ" target="_blank" rel="noopener">Google Scholar</a></div>
+      </div>
+    </div>
     <div id="cpy-status" class="vh" role="status" aria-live="polite"></div>
   </main>
-  <footer class="dfoot"><div class="dwrap"><span>© <span id="yr"></span> · <b>Mehmet Akif Taş</b></span><a class="dback" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.2M8.8 3.6 13.2 8l-4.4 4.4"/></svg><span data-i18n="ya.back">Portföy</span></a></div></footer>
+  <footer class="dfoot"><div class="dwrap">
+    <span class="dsign"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 16.3 15.2H1.7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.8" r="1.7" fill="currentColor"/></svg><span>© 2026 · <b>Mehmet Akif Taş</b></span></span>
+    <a class="dback dup" href="#ust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.2M8.8 3.6 13.2 8l-4.4 4.4"/></svg><span data-i18n="doc2.up">Başa dön</span></a>
+  </div></footer>
+  <script src="/yayinlar-en.js?v=20261213"></script>
   <script>
-    document.getElementById('yr').textContent = '2026';
-    (function(){
-      var rows = document.querySelectorAll('.pub');
-      if (!('IntersectionObserver' in window)) { rows.forEach(function(r){ r.classList.add('in'); }); return; }
-      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold:0.08, rootMargin:'0px 0px -4% 0px' });
-      rows.forEach(function(r){ io.observe(r); });
-    })();
-    // APA kopyala (kılavuz `copy-button`): her düğmenin adı görünür metinle başlar ve yayının başlığını taşır;
-    // sonuç (başarı ya da hata) görünür olarak ve ekran okuyucuya (role=status) bildirilir.
-    (function () {
-      var st = document.getElementById('cpy-status');
-      var en = function () { return !!(window.getLang && window.getLang() === 'en'); };
-      function name() {
-        document.querySelectorAll('.cpy').forEach(function (b) {
-          var pt = b.closest('.det') && b.closest('.det').querySelector('.pt');
-          b.setAttribute('aria-label', 'APA ' + (en() ? 'citation, copy: ' : 'atıfını kopyala: ') + (pt ? pt.textContent.trim() : ''));
-        });
-      }
-      function say(b, ok) {
-        var msg = ok ? (en() ? '✓ Copied' : '✓ Kopyalandı') : (en() ? 'Copy failed' : 'Kopyalanamadı');
-        b.textContent = msg; setTimeout(function () { b.textContent = 'APA'; }, 1400);
-        if (st) { st.textContent = ''; setTimeout(function () { st.textContent = ok ? (en() ? 'APA citation copied' : 'APA atıfı kopyalandı') : msg; }, 50); }
-      }
-      document.querySelectorAll('.cpy').forEach(function (b) {
-        b.onclick = function () {
-          var t = b.parentElement.querySelector('.apatext'); if (!t) return;
-          if (!(navigator.clipboard && navigator.clipboard.writeText)) { say(b, false); return; }
-          navigator.clipboard.writeText(t.textContent.trim()).then(function () { say(b, true); }, function () { say(b, false); });
-        };
+  /* Yayın arşivi: süzgeç + künye kopyalama. Yeni kayıt eklerken:
+     1) ilgili <section class="grp"> içine bir <div class="pub" data-id="…" id="…"> ekle (kimlik kalıcıdır, sonradan değişmez);
+     2) aşağıdaki KUNYE'ye aynı kimlikle alanları yaz; 3) İngilizcesini yayinlar-en.js'e ekle; 4) python scripts/csp_hash.py. */
+  (function () {
+    var $ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
+    var el = function (id) { return document.getElementById(id); };
+    var en = function () { return !!(window.getLang && window.getLang() === 'en'); };
+    var L = function (tr, e) { return en() ? e : tr; };
+
+    /* Künye alanları. y: yazarlar (| ile ayrık, + = "ve diğerleri") · k: dergi/toplantı/kitap · c: cilt · s: sayı · p: sayfa · n: ISSN/ISBN
+       a: toplantı yeri · ed: editör · e: yayınevi/kurum · l: dil · t: başlık (sayfadakinden farklıysa) · z: not.
+       Makale, kitap ve veri seti alanları Crossref/DataCite, ötekiler AVESİS kaydıyla karşılaştırıldı (13.12.2026). */
+    var KUNYE = {
+      'a-tjb2026': {"y":"Çelik, Yakup|Tagliasacchi, Ezher|Taş, Mehmet Akif|Polat, Pınar","k":"Türkiye Jeoloji Bülteni","c":"69","s":"4","p":"159-190","n":"1016-9164"},
+      'a-landtrendr2026': {"y":"Taş, Mehmet Akif","k":"Turkish Journal of Remote Sensing and GIS","c":"7","s":"1","p":"109-124","n":"2717-7165"},
+      'a-ege2025': {"y":"Taş, Mehmet Akif","k":"Ege Coğrafya Dergisi","c":"34","s":"2","p":"337-356","n":"2636-8056","l":"en"},
+      'a-menba2024': {"y":"Taş, Mehmet Akif","k":"Menba Kastamonu Üniversitesi Su Ürünleri Fakültesi Dergisi","c":"10","s":"3","p":"129-147","n":"2147-2254","l":"en"},
+      'a-afet2024': {"y":"Taş, Mehmet Akif|Şenol, Celal|Yanık, Muhammet Enes","k":"Afet ve Risk Dergisi","c":"7","s":"1","p":"279-302","n":"2636-8390"},
+      'a-flsrt2023': {"y":"Şenol, Celal|Taş, Mehmet Akif","k":"Frontiers in Life Sciences and Related Technologies","c":"4","s":"1","p":"20-31","n":"2718-062X","l":"en"},
+      'a-behzat2022': {"y":"Taş, Mehmet Akif|Yanık, Muhammet Enes","k":"Erzincan Üniversitesi Sosyal Bilimler Enstitüsü Dergisi","c":"15","s":"2","p":"185-199","n":"2148-9289"},
+      'a-burdur2021': {"y":"Taş, Mehmet Akif|Akpınar, Erdal","k":"Doğu Coğrafya Dergisi","c":"26","s":"46","p":"37-54","n":"1302-7956"},
+      'a-jisr2020': {"y":"Taş, Mehmet Akif|Ceylan, M. A.","k":"The Journal of International Social Research","c":"13","s":"74","p":"174-192","n":"1307-9581"},
+      'a-igge2019': {"y":"Taş, Mehmet Akif|Sargın, Sevil","k":"International Journal of Geography and Geography Education","s":"40","p":"208-229","n":"2630-6336"},
+      'a-mcd2015': {"y":"Taş, Mehmet Akif|Biricik, Ali Selçuk","k":"Marmara Coğrafya Dergisi","s":"32","p":"196-210","n":"1303-2429"},
+      'p-polat2026': {"y":"Taş, M. A.|Polat, P.|Çelik, Y.|Tagliasacchi, E.","k":"Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı","a":"Erzincan"},
+      'p-otlukbeli-jeopark2026': {"y":"Çelik, Y.|Tagliasacchi, E.|Polat, P.|Taş, M. A.","k":"Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı","a":"Erzincan"},
+      'p-ergen2026': {"y":"Ergen, A.|Bozkurt, A.|Ilgar, A.|Tuncay, E.|Esirtgen, T.|Özkan, E.|+","k":"Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı","a":"Erzincan","z":"Yazar listesi kısaltılmıştır; son yazar Taş, M. A."},
+      'p-konarli2026': {"tur":"sunum","y":"Polat, P.|Taş, M. A.|Çelik, Y.|Tagliasacchi, E.","k":"Uluslararası Katılımlı Erzincan Jeolojik ve Kültürel Miras Çalıştayı","a":"Erzincan"},
+      'p-tjk-kultur2026': {"y":"Çelik, Y.|Tagliasacchi, E.|Polat, P.|Taş, M. A.","t":"Otlukbeli Travertenlerinin (Erzincan, Doğu Anadolu) Kültürel Jeoloji ve Jeolojik Miras Açısından İncelemesi","k":"78. Türkiye Jeoloji Kurultayı","a":"Ankara","p":"334"},
+      'p-tjk-jeomorf2026': {"y":"Tagliasacchi, E.|Çelik, Y.|Polat, P.|Taş, M. A.","t":"Otlukbeli Travertenlerinin (Erzincan, Doğu Anadolu) Jeomorfolojik ve Sedimantolojik İncelemesi","k":"78. Türkiye Jeoloji Kurultayı","a":"Ankara","p":"529"},
+      'p-jeomorf-sem2024': {"y":"Taş, M. A.","k":"Uluslararası Jeomorfoloji Sempozyumu 2024","a":"Antalya"},
+      'p-iuck2023': {"y":"Şenol, C.|Taş, M. A.|Yanık, M. E.","k":"3. İstanbul Uluslararası Coğrafya Kongresi","a":"İstanbul"},
+      'p-ucek2022': {"y":"Taş, M. A.","k":"4. Uluslararası Coğrafya Eğitimi Kongresi","a":"Karabük","p":"166-168"},
+      'p-ucek2021': {"y":"Taş, M. A.|Akpınar, E.","k":"Uluslararası Coğrafya Eğitimi Kongresi (UCEK)","a":"Sivas","p":"192-193"},
+      'p-turkdunya2020': {"y":"Bekar, Ö. A.|Yanık, M. E.|Taş, M. A.","k":"III. Uluslararası Türk Dünyası Eğitim Bilimleri ve Sosyal Bilimler Kongresi","a":"Antalya","p":"67"},
+      'p-cudes2017': {"y":"Taş, M. A.|Sargın, S.","k":"International Congress on Current Debates in Social Sciences (CUDES)","a":"İstanbul"},
+      'k-melen2026': {"y":"Taş, Mehmet Akif","e":"İksad Yayınevi","n":"978-625-378-763-9"},
+      'b-rize2023': {"y":"Taş, M. A.|Polat, P.","k":"Ekolojik, politik ve yönetsel açıdan Türkiye'de kıyı alanları","ed":"Yazar, A.","e":"Efil Yayınevi","p":"137-160"},
+      'b-erzincan2022': {"y":"Taş, M. A.","k":"Seçilmiş örneklerle Türkiye'de yer değiştiren yerleşmeler","ed":"Ceylan, M. A.|Dinç, Y.","e":"Kriter Yayınevi","p":"181-244"},
+      'b-tokat-afet2022': {"y":"Taş, M. A.","k":"Horoztepe'den günümüze 6000 yılda Tokat","ed":"Şenol, C.","e":"Paradigma Akademi","p":"319-342"},
+      'b-tokat-toprak2022': {"y":"Taş, M. A.|Yanık, M. E.","k":"Horoztepe'den günümüze 6000 yılda Tokat","ed":"Şenol, C.","e":"Paradigma Akademi","p":"287-300"},
+      'b-duzce2022': {"y":"Ceylan, M. A.|Taş, M. A.","k":"Coğrafyada yeni yaklaşımlar & güncel araştırma ve incelemeler","ed":"Kapluhan, E.|Akbaş, F.|Demir, Ş.","e":"Gazi Kitabevi","p":"137-178"},
+      'd-polat2026': {"y":"Taş, Mehmet Akif|Polat, Pınar|Çelik, Yakup|Tagliasacchi, Ezher","e":"Mendeley Data","l":"en"},
+      't-phd2021': {"y":"Taş, M. A.","e":"Marmara Üniversitesi"}
+    };
+
+    /* ---- kayıtlar ---- */
+    var TUR = { a:'makale', p:'bildiri', k:'kitap', b:'bolum', d:'veri', t:'tez' }, YAYIN = { makale:1, bildiri:1, kitap:1, bolum:1 };
+    /* Konu etiketlerinden hangileri yöntem, hangileri yer adı. Yer adları konu listesine girmez: yalnız birkaç kayıtta
+       etiketlendikleri için eksik sonuç verirlerdi. AHP, AHS'nin İngilizce kısaltmasıdır. */
+    var YONTEM = { 'CBS':1, 'Uzaktan Algılama':1, 'AHS':1, 'Frekans Oranı':1, 'Makine Öğrenmesi':1, 'LandTrendr':1, 'Birim Hidrograf':1, 'İHA-SfM':1, 'Jeomorfometri':1 };
+    var YER = { 'Erzincan':1, 'Tokat':1, 'Düzce':1, 'Polat Gölü':1 };
+    var SAHA = { otlukbeli:['Otlukbeli Gölü', 'Otlukbeli Lake'], polat:['Polat Gölü', 'Polat Lake'], konarli:['Konarlı Şelalesi', 'Konarlı Waterfall'] };
+    var metin = function (e) { return (e.dataset.tr || e.textContent).trim(); };
+    var kayitlar = $('.pub').map(function (p) {
+      var id = p.dataset.id, doi = p.querySelector('.doi');
+      var r = { el:p, id:id, tur:TUR[id.charAt(0)], yil:[p.querySelector('.yr').textContent.trim()], saha:p.dataset.saha ? [p.dataset.saha] : [], konu:[], yontem:[],
+        baslik:metin(p.querySelector('.pt a') || p.querySelector('.pt')), doi:doi ? doi.getAttribute('href').replace('https://doi.org/', '') : '' };
+      $('.t.kw', p).forEach(function (t) { var a = metin(t); if (a === 'AHP') a = 'AHS'; if (!YER[a]) r[YONTEM[a] ? 'yontem' : 'konu'].push(a); });
+      return r;
+    });
+
+    /* ---- süzgeç: durum adreste (?tur=&yil=&konu=&yontem=&saha=) tutulur, bağlantı paylaşılabilir ---- */
+    var ALAN = ['yil', 'konu', 'yontem', 'saha'], D = { tur:'', yil:'', konu:'', yontem:'', saha:'' }, sec = {}, deger = {};
+    var HEP = { yil:['Tümü', 'All'], konu:['Tüm konular', 'All topics'], yontem:['Tüm yöntemler', 'All methods'], saha:['Tüm sahalar', 'All sites'] };
+    $('[data-s]').forEach(function (s) { sec[s.dataset.s] = s; s.addEventListener('change', function () { D[s.dataset.s] = s.value; uygula(true); }); });
+    ALAN.forEach(function (a) { var g = {}; kayitlar.forEach(function (r) { r[a].forEach(function (v) { g[v] = 1; }); }); deger[a] = Object.keys(g); });
+    function turUyar(r, t) { return !t || t === r.tur || (t === 'yayin' && !!YAYIN[r.tur]); }
+    function uyar(r, haric) {                       // haric: kendi seçeneklerini sayarken atlanan alan
+      return (haric === 'tur' || turUyar(r, D.tur)) && ALAN.every(function (a) { return a === haric || !D[a] || r[a].indexOf(D[a]) >= 0; });
+    }
+    function ad(a, v) {
+      if (a === 'saha') return SAHA[v] ? SAHA[v][en() ? 1 : 0] : v;
+      if (v === 'AHS') return L('AHS (AHP)', 'AHP');
+      return (en() && a !== 'yil' && window.PUBS_EN_KW && window.PUBS_EN_KW[v]) || v;
+    }
+    function uygula(yaz) {
+      var gor = 0, hepsi = kayitlar.length, suzuldu = !!(D.tur || D.yil || D.konu || D.yontem || D.saha);
+      kayitlar.forEach(function (r) { var v = uyar(r); r.el.hidden = !v; if (v) gor++; });
+      $('.grp').forEach(function (g) {
+        var hep = $('.pub', g).length, n = $('.pub:not([hidden])', g).length;
+        g.hidden = !n; g.querySelector('.c').textContent = n === hep ? String(hep) : n + ' / ' + hep;
       });
-      name(); window.addEventListener('langchange', function () { setTimeout(name, 0); });
-    })();
-  </script>
-<script>
-/* Her yayın başlığını Google Scholar aramasına bağla -> tıklayınca makaleye gider.
-   Başlıkta zaten bağlantı varsa (ör. veri setinin DOI'si) ona dokunulmaz. */
-document.querySelectorAll('.pt').forEach(function(el){
-  if(el.querySelector('a')) return;
-  var t=el.textContent.trim(); if(!t) return;
-  var a=document.createElement('a');
-  a.href='https://scholar.google.com/scholar?q='+encodeURIComponent(t);
-  a.target='_blank'; a.rel='noopener'; a.title='Makaleyi aç / ara (Google Scholar)'; a.textContent=t;
-  a.dataset.gs='1';
-  el.textContent=''; el.appendChild(a);
-});
+      ALAN.forEach(function (a) {
+        var s = sec[a], say = {}; kayitlar.forEach(function (r) { if (uyar(r, a)) r[a].forEach(function (v) { say[v] = (say[v] || 0) + 1; }); });
+        s.textContent = ''; s.add(new Option(HEP[a][en() ? 1 : 0], ''));
+        deger[a].slice().sort(a === 'yil' ? function (x, y) { return y - x; } : function (x, y) { return ad(a, x).localeCompare(ad(a, y), en() ? 'en' : 'tr'); })
+          .forEach(function (v) { var o = new Option(ad(a, v) + ' (' + (say[v] || 0) + ')', v); o.disabled = !say[v] && D[a] !== v; s.add(o); });
+        s.value = D[a]; s.classList.toggle('sec', !!D[a]);
+      });
+      $('#dizin a').forEach(function (a) {
+        a.querySelector('.n').textContent = kayitlar.filter(function (r) { return uyar(r, 'tur') && turUyar(r, a.dataset.tur); }).length;
+        if (a.dataset.tur === D.tur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      el('durum').textContent = suzuldu ? L(hepsi + ' kayıttan ' + gor + ' tanesi gösteriliyor', 'Showing ' + gor + ' of ' + hepsi + ' records') : L(hepsi + ' kayıt', hepsi + ' records');
+      el('temizle').hidden = !suzuldu; el('yok').hidden = gor > 0;
+      if (yaz) try {
+        var u = new URL(location.href); Object.keys(D).forEach(function (k) { if (D[k]) u.searchParams.set(k, D[k]); else u.searchParams.delete(k); });
+        u.hash = ''; history.replaceState(history.state, '', u.href);
+      } catch (e) {}
+    }
+    function temizle(yaz) { Object.keys(D).forEach(function (k) { D[k] = ''; }); uygula(yaz); }
+    $('#dizin a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); D.tur = a.dataset.tur; uygula(true);
+        if (el('kayitlar').getBoundingClientRect().top < 0) el('kayitlar').scrollIntoView();
+      });
+    });
+    el('temizle').addEventListener('click', function () { temizle(true); sec.yil.focus(); });
+    /* Kalıcı kimlikle gelen okur kaydı her durumda görür: süzgeç gizliyorsa temizlenir, kaydın ayrıntısı açılır. */
+    function kimlik() {
+      var h = location.hash.slice(1), p = /^[\w-]+$/.test(h) && el(h);
+      if (!p || !p.matches('.pub, .grp')) return;
+      if (p.hidden || (p.matches('.pub') && !uyar(kayitlar.filter(function (r) { return r.el === p; })[0]))) temizle(false);
+      var d = p.matches('.pub') && p.querySelector('.ek'); if (d) d.open = true;
+      p.scrollIntoView();
+    }
+    window.addEventListener('hashchange', kimlik);
+
+    /* ---- künye biçimleri ---- */
+    function yazarlar(k) { return k.y.split('|').filter(function (x) { return x !== '+'; }); }
+    function bib(r) {
+      var k = KUNYE[r.id], tur = k.tur || r.tur, f = [], T = { makale:'article', bildiri:'inproceedings', kitap:'book', bolum:'incollection', tez:'phdthesis' }[tur] || 'misc';
+      function ham(a, v) { if (v) f.push('  ' + a + ' = {' + v + '}'); }
+      function ek(a, v) { ham(a, v && String(v).replace(/([&%#_$])/g, '\\$1')); }
+      ek('author', yazarlar(k).join(' and ') + (/\|\+$/.test(k.y) ? ' and others' : '')); ek('title', '{' + (k.t || r.baslik) + '}'); ek('year', r.yil[0]);
+      if (tur === 'makale') { ek('journal', k.k); ek('volume', k.c); ek('number', k.s); ham('issn', k.n); }
+      if (tur === 'bildiri') { ek('booktitle', k.k); ek('address', k.a); }
+      if (tur === 'bolum') { ek('booktitle', k.k); ek('editor', k.ed.split('|').join(' and ')); }
+      if (tur === 'tez') ek('school', k.e); else if (tur === 'veri') ek('howpublished', k.e); else ek('publisher', k.e);
+      if (tur === 'kitap') ham('isbn', k.n);
+      ham('pages', (k.p || '').replace('-', '--'));
+      ek('note', [{ bildiri:'Özet bildiri', sunum:'Yayımlanmamış bildiri sunumu, ' + k.k + ', ' + k.a, veri:'Veri seti' }[tur], k.z].filter(Boolean).join('. '));
+      ham('doi', r.doi); if (r.doi) ham('url', 'https://doi.org/' + r.doi);
+      ham('language', k.l === 'en' ? 'english' : 'turkish');
+      return '@' + T + '{' + r.id + ',\n' + f.join(',\n') + '\n}\n';
+    }
+    function ris(r) {
+      var k = KUNYE[r.id], tur = k.tur || r.tur, o = [], s = (k.p || '').split('-');
+      function ek(a, v) { if (v) o.push(a + '  - ' + v); }
+      ek('TY', { makale:'JOUR', bildiri:'CPAPER', sunum:'UNPB', kitap:'BOOK', bolum:'CHAP', veri:'DATA', tez:'THES' }[tur]);
+      yazarlar(k).forEach(function (a) { ek('AU', a); }); ek('TI', k.t || r.baslik); ek('PY', r.yil[0]);
+      if (tur === 'makale' || tur === 'bildiri' || tur === 'bolum') ek('T2', k.k);
+      if (k.ed) k.ed.split('|').forEach(function (a) { ek('A2', a); });
+      ek('VL', k.c); ek('IS', k.s); ek('SP', s[0]); ek('EP', s[1]); ek('CY', k.a); ek('PB', k.e); ek('SN', k.n);
+      ek('N1', { bildiri:'Özet bildiri', sunum:'Yayımlanmamış bildiri sunumu, ' + k.k, tez:'Doktora tezi', veri:'Veri seti' }[tur]); ek('N1', k.z);
+      ek('LA', k.l || 'tr'); ek('DO', r.doi); if (r.doi) ek('UR', 'https://doi.org/' + r.doi);
+      return o.join('\r\n') + '\r\nER  - \r\n';
+    }
+    function kunye(r, b) { return b === 'bib' ? bib(r) : b === 'ris' ? ris(r) : r.el.querySelector('.apatext').textContent.trim(); }
+
+    /* ---- kopyalama: sonuç düğmenin içinde 2 sn görünür, ekran okuyucuya da bildirilir ---- */
+    var dug = [];
+    kayitlar.forEach(function (r) {
+      var g = document.createElement('div'); g.className = 'atf'; g.setAttribute('role', 'group');
+      [['apa', 'APA'], ['bib', 'BibTeX'], ['ris', 'RIS']].forEach(function (f) {
+        var b = document.createElement('button'), a = document.createElement('span'), o = document.createElement('span'), sure;
+        b.type = 'button'; b.className = 'cpy'; b.dataset.b = f[0]; a.className = 'ad'; a.textContent = f[1]; o.className = 'ok'; o.setAttribute('aria-hidden', 'true'); b.append(a, o); g.append(b);
+        function sonuc(ok) {
+          var st = el('cpy-status');
+          o.textContent = ok ? L('Kopyalandı', 'Copied') : L('Olmadı', 'Failed'); b.classList.toggle('is-ok', ok); b.classList.toggle('is-no', !ok);
+          st.textContent = ''; setTimeout(function () { st.textContent = ok ? f[1] + L(' künyesi kopyalandı', ' citation copied') : L('Künye kopyalanamadı', 'The citation could not be copied'); }, 50);
+          clearTimeout(sure); sure = setTimeout(function () { b.classList.remove('is-ok', 'is-no'); }, 2000);
+        }
+        b.addEventListener('click', function () {
+          if (!(navigator.clipboard && navigator.clipboard.writeText)) { sonuc(false); return; }
+          navigator.clipboard.writeText(kunye(r, f[0])).then(function () { sonuc(true); }, function () { sonuc(false); });
+        });
+        dug.push({ b:b, ad:f[1], r:r, g:g, o:o });
+      });
+      r.el.querySelector('.act').append(g);
+    });
+    function adlar() {
+      dug.forEach(function (d) {
+        d.b.setAttribute('aria-label', d.ad + L(' künyesini kopyala: ', ' citation, copy: ') + d.r.el.querySelector('.pt').textContent.trim());
+        d.g.setAttribute('aria-label', L('Künyeyi kopyala', 'Copy citation')); d.o.textContent = L('Kopyalandı', 'Copied');
+      });
+      $('.pid').forEach(function (p) { p.setAttribute('aria-label', L('Kalıcı bağlantı: ', 'Permanent link: ') + p.closest('.pub').querySelector('.pt').textContent.trim()); });
+      el('dizin').setAttribute('aria-label', L('Kayıt türleri', 'Record types')); el('suzgec').setAttribute('aria-label', L('Süzgeç', 'Filters'));
+    }
+
+    /* ---- açılış ---- */
+    try {
+      var q = new URLSearchParams(location.search), t = q.get('tur'); if (t && $('#dizin a').some(function (a) { return a.dataset.tur === t; })) D.tur = t;
+      ALAN.forEach(function (a) { var v = q.get(a); if (v && deger[a].indexOf(v) >= 0) D[a] = v; });
+    } catch (e) {}
+    function cevir() { uygula(false); adlar(); }
+    cevir();
+    document.addEventListener('DOMContentLoaded', function () { cevir(); kimlik(); });   // yayinlar-en.js çeviriyi bu olayda, bundan önce yapar
+    window.addEventListener('langchange', cevir);
+  })();
 </script>
-<script src="yayinlar-en.js?v=q6"></script>
 </body>
 </html>
