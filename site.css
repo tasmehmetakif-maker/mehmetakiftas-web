@@ -72,7 +72,7 @@ h2 { font:350 clamp(2.25rem,1.3rem + 4vw,5.25rem)/1 var(--serif); letter-spacing
 .top.is-hidden:not(:focus-within) { transform:translateY(-101%); }
 .top > .wrap { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:0 24px; min-height:var(--top-h); border-bottom:1px solid var(--rule); }
 .brand { justify-self:start; display:inline-flex; align-items:center; gap:var(--ust-ara); min-height:48px; font:400 var(--ust-ad)/1.15 var(--serif); letter-spacing:-.018em; }
-.brand svg { width:var(--ust-im); height:var(--ust-im); color:var(--accent); flex:0 0 auto; }
+.brand svg { width:var(--ust-im); height:var(--ust-im); flex:0 0 auto; }
 .nav { display:flex; gap:clamp(24px,3vw,44px); align-self:stretch; }
 .nav a { position:relative; display:inline-flex; align-items:center; min-height:44px; font-size:.9375rem; white-space:nowrap; }
 .nav a::after { bottom:calc(50% - 15px); transform:scaleX(0); background:var(--accent); }
@@ -423,7 +423,7 @@ h1 i { font-weight:320; word-spacing:.07em; padding-bottom:.07em; }         /* ล
 .foot { padding:0 0 clamp(26px,4vw,48px); font-size:.875rem; line-height:1.55; color:var(--fg2); }
 .foot .wrap { border-top:1px solid var(--rule); padding-top:14px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 30px; align-items:start; } .foot .wrap > div:first-child { padding-top:10px; } .foot b { font-weight:500; color:var(--fg); }
 .foot .legal { grid-column:1/-1; max-width:92ch; } .foot .vcount b { font-family:var(--mono); font-weight:400; } .foot .vc-sep { margin:0 6px; }
-.foot .up { display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:500; color:var(--fg); } .foot .nir { width:18px; height:18px; color:var(--accent); } .foot .up:hover { color:var(--acct); }
+.foot .up { display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:500; color:var(--fg); } .foot .nir { width:22px; height:22px; } .foot .up:hover { color:var(--acct); }
 
 /* ==========================================================================================
    PAFTA (รถn izleme)

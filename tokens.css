@@ -31,11 +31,11 @@
   --ease-odak:cubic-bezier(.22,1,.36,1);     /* odak ve kart geçişi */
   --t-bas:100ms; --t-cizgi:200ms; --t-odak:220ms; --t-menu:320ms; --t-gecis:280ms; --t-bolum:380ms; --t-ad:480ms; --t-ac:440ms; --t-kapa:340ms;
   /* Üst çubuk: ana sayfa (.top) ve belge sayfaları (.dtop) aynı ölçüyü buradan alır; sayfa değişince kimlik yerinden oynamaz. */
-  --ust-w:1520px; --ust-h:84px; --ust-ad:1.375rem; --ust-im:20px; --ust-ara:12px;
+  --ust-w:1520px; --ust-h:84px; --ust-ad:1.375rem; --ust-im:26px; --ust-ara:12px;
   /* Dış kenar ve dikey ritim */
   --gut:clamp(20px,5vw,72px);
   --b1:4px; --b2:8px; --b3:12px; --b4:16px; --b5:24px; --b6:32px; --b7:48px; --b8:72px; --b9:96px;
 }
-@media (max-width:40em) { :root { --ust-h:64px; --ust-ad:1.25rem; --ust-im:18px; --ust-ara:9px; } }
+@media (max-width:40em) { :root { --ust-h:64px; --ust-ad:1.25rem; --ust-im:23px; --ust-ara:9px; } }
 @media (orientation:landscape) and (max-height:50em) { :root { --ust-h:72px; } }
-@media (max-width:22em) { :root { --ust-ad:1.0625rem; --ust-im:16px; --ust-ara:6px; } }
+@media (max-width:22em) { :root { --ust-ad:1.0625rem; --ust-im:19px; --ust-ara:6px; } }

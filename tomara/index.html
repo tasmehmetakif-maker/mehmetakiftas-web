@@ -19,12 +19,12 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://mehmetakiftas.com/tomara-onizleme.jpg" />
 <link rel="canonical" href="https://mehmetakiftas.com/tomara/" />
-<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261214" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261214" />
 <meta name="theme-color" content="#0C0E0D" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Tomara Şelalesi-Şiran (Gümüşhane) — İHA fotogrametrisi 3B modeli","description":"Tomara Şelalesi ve çevresinin yüksek çözünürlüklü fotogrametri 3B modeli. Döndür, yakınlaş, gerçek metre ile ölç; DEM (yükseklik/eğim/bakı).","url":"https://mehmetakiftas.com/tomara/","image":"https://mehmetakiftas.com/tomara-onizleme.jpg","creator":{"@type":"Person","name":"Mehmet Akif Taş"},"measurementTechnique":"SfM–MVS fotogrametri (Agisoft Metashape)","keywords":["fotogrametri","3B model","SfM","DEM","ortofoto","Gaussian Splatting","jeomorfoloji"],"isAccessibleForFree":true,"dateCreated":"2026-06-02","spatialCoverage":{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":40.080245,"longitude":39.050229}}}</script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261112" />
-<link rel="stylesheet" href="/tokens.css?v=20261214" />
+<link rel="stylesheet" href="/tokens.css?v=20261214b" />
 <!-- model anahtarı (Worker) ve bot denetimi (Turnstile) için bağlantı erken kurulur -->
 <link rel="preconnect" href="https://surek-ultra.tas-mehmet-akif.workers.dev" crossorigin />
 <link rel="preconnect" href="https://challenges.cloudflare.com" />
@@ -55,7 +55,7 @@
   /* Üst çubuk: [nirengi → ana sayfa][ad, ilçe · il][sekmeler][TR/EN · Konum · Atlasa dön]. Yazı, sitenin gezinmesiyle aynı: Archivo 500, cümle düzeni.
      Yer bilgisi dar alanda gizlenir (erişilebilir adda kalır); sekmeler gerekirse yatay kayar. */
   #tabs { container:ust / inline-size; position:fixed; top:0; left:0; right:0; height:var(--hdr); display:flex; gap:6px; align-items:center; padding:0 12px 0 4px; background:var(--night); border-bottom:1px solid var(--rule); z-index:20; }
-  .nir { display:grid; place-items:center; width:2.75rem; height:2.75rem; flex:0 0 auto; color:var(--bone); } .nir:hover { color:var(--acct); } .nir svg { width:1.125rem; height:1.125rem; }
+  .nir { display:grid; place-items:center; width:2.75rem; height:2.75rem; flex:0 0 auto; color:var(--bone); } .nir:hover { color:var(--acct); } .nir svg { width:1.5rem; height:1.5rem; }
   #tabs h1 { font:400 1.0625rem/1.2 var(--serif); letter-spacing:-.01em; margin-right:12px; flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; }
   #tabs h1 small { margin-left:.5em; font:400 .8125rem/1.2 var(--sans); letter-spacing:0; color:var(--fg2); }
   .tab:focus-visible { outline-color:var(--bone); outline-offset:-3px; } .tab.active:focus-visible { outline-color:var(--ink); }   /* taşma kutusu dıştaki çerçeveyi kırpar */
@@ -159,7 +159,7 @@
 </head>
 <body>
   <header id="tabs">
-    <a class="nir" href="/" aria-label="Mehmet Akif Taş, ana sayfa" data-i18n-aria="inc.anasayfa" data-i18n-title="inc.anasayfa"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2 16.3 15.2H1.7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.8" r="1.7" fill="currentColor"/></svg></a>
+    <a class="nir" href="/" aria-label="Mehmet Akif Taş, ana sayfa" data-i18n-aria="inc.anasayfa" data-i18n-title="inc.anasayfa"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 29C11 29 14 24 19 15 22 9.5 26 9.5 29 14 31.5 18 33.5 20 37 20 43 20 45 29 60 29" fill="none" stroke="var(--accent,#E8491D)" stroke-width="6.2"/><path d="M4 43C12 43 15 37 20 30.5 23 26.5 26 27 29 30.5 32 34 34 35 38 35 45 35 47 43 60 43M4 57C13 57 17 51 21 46.5 24 43 27 43.5 30 46.5 33 49 35 49.5 39 49.5 46 49.5 49 57 60 57" fill="none" stroke="currentColor" stroke-width="6.2"/></svg></a>
     <h1 title="Tomara Şelalesi-Şiran (Gümüşhane)" data-i18n-title="ak.mn.tomara"><span data-i18n="v2.n.tomara">Tomara Şelalesi</span> <small data-i18n="v2.y.tomara">Şiran · Gümüşhane</small></h1>
     <div class="tabbar" role="tablist" aria-label="Görünümler" data-i18n-aria="tabs.aria">
       <button class="tab active" type="button" role="tab" id="tab-model" aria-controls="view-model" aria-selected="true" tabindex="0" data-view="model" data-i18n="tab.model">3B Model</button>
@@ -500,7 +500,7 @@
   <!-- Foto-gerçekçi (Gaussian Splatting) görünümü: splat.html iframe'de, sekme ilk açılınca yüklenir -->
   <div class="view" id="view-splat" role="tabpanel" aria-labelledby="tab-splat">
     <iframe id="splat-frame" title="Foto-gerçekçi görünüm (Gaussian Splatting)" data-vt-title="splat.title"
-      data-src="../splat.html?m=tomara&v=78d79270e4&up=0.025,0.011,1.000&clook=-0.036,0.087,-0.025&cpos=0.327,0.681,0.924&mindist=0.14&maxdist=2.59&minpol=0&maxpol=60&alpha=6&zmax=8&g=2ce04da29a"
+      data-src="../splat.html?m=tomara&v=78d79270e4&up=0.025,0.011,1.000&clook=-0.036,0.087,-0.025&cpos=0.327,0.681,0.924&mindist=0.14&maxdist=2.59&minpol=0&maxpol=60&alpha=6&zmax=8&g=9b811d2b0c"
       style="width:100%; height:100%; border:0; display:block; background:#0C0E0D;"
       allow="fullscreen; xr-spatial-tracking" loading="lazy"></iframe>
   </div>

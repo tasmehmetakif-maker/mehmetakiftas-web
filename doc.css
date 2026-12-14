@@ -40,7 +40,7 @@ h1, h2, h3 { overflow-wrap:break-word; }
 .dtop { position:relative; z-index:40; background:var(--bg); }
 .dtop > .dwrap { width:min(100% - 2 * var(--gut), var(--ust-w)); display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:minmax(calc(var(--dtop-h) - 1px),auto); align-items:center; gap:0 16px; border-bottom:1px solid var(--rule); }
 .dbrand { justify-self:start; display:inline-flex; align-items:center; gap:var(--ust-ara); min-height:48px; font:400 var(--ust-ad)/1.15 var(--serif); letter-spacing:-.018em; }
-.dbrand svg { width:var(--ust-im); height:var(--ust-im); color:var(--accent); flex:0 0 auto; }
+.dbrand svg { width:var(--ust-im); height:var(--ust-im); flex:0 0 auto; }
 .dnav { grid-column:1 / -1; grid-row:2; display:flex; flex-wrap:wrap; gap:0 clamp(18px,6vw,30px); }
 .dnav a { position:relative; display:inline-flex; align-items:center; min-height:44px; font-size:.9375rem; color:var(--fg2); transition:color .2s ease; }
 .dnav a::before { content:''; position:absolute; inset:0 -6px; }                  /* dokunma alanı yazının iki yanına taşar; yazı araları eşit kalır */
@@ -71,7 +71,7 @@ h1, h2, h3 { overflow-wrap:break-word; }
 .dfoot { margin-top:clamp(56px,8vw,96px); padding-bottom:clamp(24px,4vw,40px); font-size:.875rem; color:var(--fg2); }
 .dfoot > .dwrap { border-top:1px solid var(--rule); padding-top:10px; display:flex; align-items:center; justify-content:space-between; gap:4px 28px; flex-wrap:wrap; }
 .dfoot .dsign { display:inline-flex; align-items:center; gap:11px; min-height:44px; }
-.dfoot .dsign svg { width:15px; height:15px; color:var(--accent); flex:0 0 auto; }
+.dfoot .dsign svg { width:20px; height:20px; flex:0 0 auto; }
 .dfoot b { font-weight:500; color:var(--fg); }
 .dback { display:inline-flex; align-items:center; gap:9px; min-height:44px; font:500 .875rem/1.2 var(--sans); transition:color .2s ease; }
 .dback svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:square; transform:scaleX(-1); }
