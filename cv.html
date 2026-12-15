@@ -95,7 +95,11 @@
     .ile { margin-top:5mm; grid-template-columns:1fr 1fr; } .ile > div { min-height:0; padding:1.2mm 0; } .ile a { min-height:0; }
     .bl { margin-top:6.5mm; } h2 { font-size:14pt; line-height:1.4; padding-bottom:1mm; break-after:avoid; }
     .item { grid-template-columns:22mm minmax(0,1fr); gap:0 4mm; padding:1.9mm 0; break-inside:avoid; }
-    .t { font-size:10.8pt; } .d, .p, .ders { font-size:9.4pt; line-height:1.45; } .ders li { display:inline; padding:0; } .ders li:not(:last-child)::after { content:'\00A0\00B7\0020'; color:var(--fg2); }
+    .t { font-size:10.8pt; } .d, .p, .ders { font-size:9.4pt; line-height:1.45; }
+    .ders { columns:2; column-gap:6mm; }
+    .ders:has(li:only-child) { columns:1; }
+    .ders li { break-inside:avoid; padding:0 0 1.2mm; }
+    .ders li:last-child { padding-bottom:0; }
     .p, .fn { max-width:none; } .p, .tags { margin-top:2.6mm; }
     .gost { break-inside:avoid; } .gost th, .gost td { padding-top:1.1mm; padding-bottom:1.1mm; } .fn { margin-top:2mm; } .foot { margin-top:7mm; }
   }
@@ -135,7 +139,7 @@
 
     <section class="bl">
       <h2 data-en="Profile">Profil</h2>
-      <p class="p" data-en="I conduct physical and human geography research based on Geographic Information Systems (GIS) and remote sensing. Main topics: natural-hazard susceptibility analyses (landslide, flood; AHP / Frequency Ratio), land-use and ecosystem change, monitoring of lake-level and forest-cover change with satellite imagery (Landsat, Sentinel), geomorphology and geological–cultural heritage (travertines). I turn field data into high-resolution 3D models, orthophotos and DEMs through UAV photogrammetry (Agisoft Metashape).">Coğrafi Bilgi Sistemleri (CBS) ve uzaktan algılama tabanlı fiziki ve beşeri coğrafya araştırmaları yürütüyorum. Başlıca konular: doğal afet duyarlılık analizleri (heyelan, taşkın; AHP / Frekans Oranı), arazi kullanımı ve ekosistem değişimi, göl seviyesi ve orman örtüsü değişimlerinin uydu görüntüleriyle (Landsat, Sentinel) izlenmesi, jeomorfoloji ve jeolojik–kültürel miras (travertenler). Saha verilerini İHA fotogrametrisiyle (Agisoft Metashape) yüksek çözünürlüklü 3B model, ortofoto ve DEM'e dönüştürüyorum.</p>
+      <p class="p" data-en="I use geographic information systems (GIS) and remote sensing to study physical and human geography. I map susceptibility to landslides and floods. In my landslide research, I compare results from the analytic hierarchy process and frequency ratio methods. I use Landsat and Sentinel imagery to track changes in land use, forest cover and lake surface area. I also study travertine formation and its geological heritage value. I process UAV imagery in Agisoft Metashape to produce 3D models, orthophotos and digital elevation models.">Fiziki ve beşerî coğrafya araştırmalarımda coğrafi bilgi sistemleri (CBS) ve uzaktan algılama yöntemlerini kullanıyorum. Heyelan ve taşkın duyarlılığını haritalıyorum. Heyelan çalışmalarımda analitik hiyerarşi süreci ile frekans oranı yöntemlerinin sonuçlarını karşılaştırıyorum. Landsat ve Sentinel görüntülerinden arazi kullanımındaki, orman örtüsündeki ve göl yüzey alanlarındaki değişimleri izliyorum. Travertenlerin oluşumu ve jeolojik miras değeri de çalışma konularım arasında. İHA görüntülerinden Agisoft Metashape ile üç boyutlu modeller, ortofotolar ve sayısal yükseklik modelleri üretiyorum.</p>
     </section>
 
     <section class="bl">
@@ -149,8 +153,8 @@
       <h2 data-en="Academic appointments">Akademik görevler</h2>
       <div class="item"><span class="yr">2021–</span><div><h3 class="t" data-en="Assistant Professor">Dr. Öğr. Üyesi</h3><p class="d" data-en="Erzincan Binali Yıldırım University, Faculty of Arts and Sciences, Department of Geography">Erzincan Binali Yıldırım Üniversitesi, Fen-Edebiyat Fakültesi, Coğrafya Bölümü</p></div></div>
       <div class="item"><span class="yr">2019–2021</span><div><h3 class="t" data-en="Research Assistant">Araştırma Görevlisi</h3><p class="d" data-en="Erzincan Binali Yıldırım University, Faculty of Arts and Sciences, Department of Geography">Erzincan Binali Yıldırım Üniversitesi, Fen-Edebiyat Fakültesi, Coğrafya Bölümü</p></div></div>
-      <div class="item"><span class="yr">2023–</span><div><h3 class="t" data-en="Vice Chair of the Department">Bölüm Başkan Yardımcısı</h3><p class="d" data-en="Department of Geography">Coğrafya Bölümü</p></div></div>
-      <div class="item"><span class="yr">2021–</span><div><h3 class="t" data-en="Head of Division">Anabilim Dalı Başkanı</h3><p class="d" data-en="Department of Geography">Coğrafya Bölümü</p></div></div>
+      <div class="item"><span class="yr">2023–</span><div><h3 class="t" data-en="Deputy Head of Department">Bölüm Başkan Yardımcısı</h3><p class="d" data-en="Department of Geography">Coğrafya Bölümü</p></div></div>
+      <div class="item"><span class="yr">2021–</span><div><h3 class="t" data-en="Head of the GIS Division">CBS Anabilim Dalı Başkanı</h3><p class="d" data-en="Department of Geography">Coğrafya Bölümü</p></div></div>
       <div class="item"><span class="yr">2024–</span><div><h3 class="t" data-en="Departmental committee and coordination duties">Bölüm komisyon ve koordinatörlük görevleri</h3><p class="d" data-en="Vice Chair of the Advisory Board; Chair of the Students with Disabilities, Occupational Health and Safety, and Student Representative Election committees; member of eight committees and coordination units">Danışma Kurulu Başkan Yardımcılığı; Engelli Öğrenciler, İş Sağlığı ve Güvenliği ve Öğrenci Temsilcilik Seçim komisyonları başkanlığı; sekiz komisyon ve koordinatörlük üyeliği</p></div></div>
     </section>
 
@@ -168,7 +172,7 @@
           <tr id="oa-line" hidden><th scope="row" data-en="OpenAlex (live)">OpenAlex (canlı)</th><td id="oa-cit">–</td><td id="oa-h">–</td><td id="oa-i10">–</td></tr>
         </tbody>
       </table>
-      <p class="fn" data-en="Citation metrics: AVESİS and Google Scholar (updated manually; last update: 11 Nov 2026). Web of Science, Scopus, TR Dizin and Sobiad values are those shown on the AVESİS profile. The sources differ in coverage, so their figures are not added together; “–” means the profile gives no value.">Atıf metrikleri: AVESİS ve Google Scholar (elle güncellenir; son güncelleme: 11.11.2026). Web of Science, Scopus, TR Dizin ve Sobiad değerleri AVESİS profilindekilerdir. Kaynakların kapsamı farklıdır, sayılar birbirine eklenmez; “–” profilde değer verilmediğini gösterir.</p>
+      <p class="fn" data-en="Citation metrics: AVESİS and Google Scholar (updated manually; last update: 15 Dec 2026). Web of Science, Scopus, TR Dizin and Sobiad values are those shown on the AVESİS profile. The sources differ in coverage, so their figures are not added together; “–” means the profile gives no value.">Atıf metrikleri: AVESİS ve Google Scholar (elle güncellenir; son güncelleme: 15.12.2026). Web of Science, Scopus, TR Dizin ve Sobiad değerleri AVESİS profilindekilerdir. Kaynakların kapsamı farklıdır, sayılar birbirine eklenmez; “–” profilde değer verilmediğini gösterir.</p>
       <p class="fn"><span data-en="Publications:">Yayın:</span> <b data-m="pubs">29</b> <span data-en="(11 journal articles, 12 conference papers, 1 book, 5 book chapters)">(11 makale, 12 bildiri, 1 kitap, 5 kitap bölümü)</span> · <span data-en="3D models:">3B model:</span> <b>11</b></p>
     </section>
 
@@ -195,15 +199,15 @@
     </section>
 
     <section class="bl">
-      <h2 data-en="Courses I teach">Verdiğim dersler</h2>
-      <div class="item"><h3 class="yr" data-en="PhD">Doktora</h3><ul class="ders"><li data-en="GIS and Remote Sensing in Disaster Management">Afet Yönetiminde Coğrafi Bilgi Sistemleri ve Uzaktan Algılama</li></ul></div>
-      <div class="item"><h3 class="yr" data-en="MSc">Yüksek lisans</h3><ul class="ders"><li data-en="Remote Sensing and Geographic Information Systems">Uzaktan Algılama ve Coğrafi Bilgi Sistemleri</li><li data-en="Basin-Scale Terrain Modeling and Analyses">Havza Bazında Arazi Modellemesi ve Analizler</li><li data-en="Geographic Information Systems II">Coğrafi Bilgi Sistemleri II</li><li data-en="Scientific Research Methods and Publication Ethics">Bilimsel Araştırma Yöntemleri ve Yayın Etiği</li></ul></div>
-      <div class="item"><h3 class="yr" data-en="BSc">Lisans</h3><ul class="ders"><li data-en="Geographic Information Systems 1">Coğrafi Bilgi Sistemleri 1</li><li data-en="Geographic Information Systems 2">Coğrafi Bilgi Sistemleri 2</li><li data-en="Analyses in Geographic Information Systems">Coğrafi Bilgi Sisteminde Analizler</li><li data-en="Advanced Analysis in Geographic Information Systems">Coğrafi Bilgi Sisteminde İleri Seviye Analiz</li><li data-en="Spatial Statistics">Mekansal İstatistik</li><li data-en="Cartographic Design and Visualization">Kartografik Tasarım ve Görselleştirme</li><li data-en="Hydrography">Hidrografya</li><li data-en="Soil Geography">Toprak Coğrafyası</li><li data-en="Plant Geography">Bitki Coğrafyası</li><li data-en="Plant Geography of Türkiye">Türkiye Bitki Coğrafyası</li><li data-en="Structural Geomorphology">Yapısal Jeomorfoloji</li><li data-en="Karst Geomorphology">Karst Jeomorfolojisi</li><li data-en="Petrography">Kayaçlar Bilgisi</li><li data-en="Field Applications">Arazi Uygulamaları</li><li data-en="Scientific Research Methods">Bilimsel Araştırma Yöntemleri</li><li data-en="Professional Photography">Mesleki Fotoğrafçılık</li><li data-en="Introduction to Photography and Photography Practice">Fotoğrafçılığa Giriş ve Fotoğrafçılık Uygulamaları</li><li data-en="Professional Computing">Mesleki Bilgisayar</li><li data-en="Professional Foreign Language">Mesleki Yabancı Dil</li></ul></div>
+      <h2 data-i18n="ak.teach.courses">Verdiğim dersler</h2>
+      <div class="item"><h3 class="yr" data-en="PhD">Doktora</h3><ul class="ders"><li data-i18n="ak.crs.1">Afet Yönetiminde Coğrafi Bilgi Sistemleri ve Uzaktan Algılama</li></ul></div>
+      <div class="item"><h3 class="yr" data-en="MSc">Yüksek lisans</h3><ul class="ders"><li data-i18n="ak.crs.2">Uzaktan Algılama ve Coğrafi Bilgi Sistemleri</li><li data-i18n="ak.crs.3">Havza Bazında Arazi Modellemesi ve Analizler</li><li data-i18n="ak.crs.4">Coğrafi Bilgi Sistemleri II</li><li data-i18n="ak.crs.5">Bilimsel Araştırma Yöntemleri ve Yayın Etiği</li></ul></div>
+      <div class="item"><h3 class="yr" data-en="BSc">Lisans</h3><ul class="ders"><li data-i18n="ak.crs.6">Coğrafi Bilgi Sistemleri 1</li><li data-i18n="ak.crs.7">Coğrafi Bilgi Sistemleri 2</li><li data-i18n="ak.crs.8">Coğrafi Bilgi Sisteminde Analizler</li><li data-i18n="ak.crs.9">Coğrafi Bilgi Sisteminde İleri Seviye Analiz</li><li data-i18n="ak.crs.10">Mekânsal İstatistik</li><li data-i18n="ak.crs.11">Kartografik Tasarım ve Görselleştirme</li><li data-i18n="ak.crs.12">Hidrografya</li><li data-i18n="ak.crs.13">Toprak Coğrafyası</li><li data-i18n="ak.crs.17">Karst Jeomorfolojisi</li><li data-i18n="ak.crs.19">Arazi Uygulamaları</li><li data-i18n="ak.crs.20">Bilimsel Araştırma Yöntemleri</li><li data-i18n="ak.crs.21">Mesleki Fotoğrafçılık</li><li data-i18n="ak.crs.22">Fotoğrafçılığa Giriş ve Fotoğrafçılık Uygulamaları</li><li data-i18n="ak.crs.23">Mesleki Bilgisayar</li><li data-i18n="ak.crs.24">Mesleki Yabancı Dil</li></ul></div>
     </section>
 
     <section class="bl">
       <h2 data-en="Thesis supervision">Tez danışmanlıkları</h2>
-      <div class="item tek"><h3 class="t" data-en="Flood Risk Analysis of the Terme Basin (Samsun) with the AHP Method">Analitik Hiyerarşi Süreci (AHS) Metodu ile Terme Havzası (Samsun) Taşkın Risk Analizi</h3><p class="d" data-en="Y. Ayvaz · 2025 · MSc">Y. Ayvaz · 2025 · Yüksek lisans</p></div>
+      <div class="item tek"><h3 class="t" data-i18n="ak.th.t1">Analitik Hiyerarşi Süreci (AHS) Metodu ile Terme Havzası (Samsun) Taşkın Risk Analizi</h3><p class="d" data-i18n="ak.th.m1">Yücel Ayvaz · 2025 · Yüksek lisans</p></div>
     </section>
 
     <section class="bl">
@@ -217,7 +221,7 @@
     <span class="dsign"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 29C11 29 14 24 19 15 22 9.5 26 9.5 29 14 31.5 18 33.5 20 37 20 43 20 45 29 60 29" fill="none" stroke="var(--accent,#E8491D)" stroke-width="6.2"/><path d="M4 43C12 43 15 37 20 30.5 23 26.5 26 27 29 30.5 32 34 34 35 38 35 45 35 47 43 60 43M4 57C13 57 17 51 21 46.5 24 43 27 43.5 30 46.5 33 49 35 49.5 39 49.5 46 49.5 49 57 60 57" fill="none" stroke="currentColor" stroke-width="6.2"/></svg><span>© 2026 · <b>Mehmet Akif Taş</b></span></span>
     <a class="dback dup" href="#ust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.2M8.8 3.6 13.2 8l-4.4 4.4"/></svg><span data-i18n="doc2.up">Başa dön</span></a>
   </div></footer>
-  <script src="/i18n.js?v=20261214"></script>
+  <script src="/i18n.js?v=20261215d"></script>
   <script>
     /* Dil i18n.js'ten gelir. Bu sayfada çeviriler öğelerin data-en özniteliğindedir; iç içe data-en KULLANMA (innerHTML yazılır). */
     (function () {

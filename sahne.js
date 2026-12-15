@@ -35,7 +35,7 @@ const PARCA = `
   #include <common>
   varying vec2 vUv; varying vec2 vEg; varying float vH; varying float vDer; varying float vUz;
   uniform sampler2D tY, tK, tO, tG, tF; uniform vec3 uIsik, uAg; uniform vec4 uPer, uKenar; uniform vec2 uSol;
-  uniform float uIzo, uKot, uKotAc, uGor, uPx, uAyr, uGuc; uniform vec2 uIv, uZ, uEkran; uniform float uFil;
+  uniform float uIzo, uKot, uKotAc, uGor, uPx, uAyr, uGuc, uAcilis; uniform vec2 uIv, uZ, uEkran; uniform float uFil;
   // Eşyükselti: ekranda 'kal' piksel; çizgiler pikselden sıklaşınca titremek yerine söner.
   float cizgi(float h, float iv, float d, float kal){
     float f = abs(fract(h / iv - .5) - .5) * iv / d;
@@ -64,7 +64,13 @@ const PARCA = `
     alc = mix(alc, vec3(.23, .245, .245), su * .85);
     alc = alc / (1. + alc * .30);
     vec3 c = pow(max(kab, 0.), vec3(.4545)) * uAg.y + pow(max(alc, 0.), vec3(.4545)) * uAg.z;
-    if (uAg.x > .001) c += texture2D(tO, vUv).rgb * uAg.x;                                   // doku: özgün renk, nötr ışık
+    if (uAg.x > .001) {
+      // Yalnız açılışta gerçek dokuyu yamaç normalleri ve arazi gölgesiyle aydınlat.
+      vec3 renk = texture2D(tO, vUv).rgb;
+      vec3 isik = vec3(.54, .60, .70) + vec3(1., .85, .63) * (1.35 * anahtar * uGuc + .17 * gok);
+      renk *= mix(vec3(1.), isik, uAcilis * (1. - .75 * su));
+      c += renk * uAg.x;
+    }
     // ---- görsel izohips (gerçek kot, m)
     float d = max(fwidth(vH), 1e-3), kara = 1. - su;
     if (uIzo > .001) {
@@ -139,8 +145,13 @@ export async function vitrin(host, o = {}) {
     golgeKirli = true;
   }
   function isikKoy(d) { D.isik = tam(d); if (oldu) { isikYaz(); iste(); } yay('isik', D.isik); }
-  function turBasla(q) { tur = { bas: D.isik, yay: q.yay, sure: q.sure, t: 0 }; yay('tur', true); iste(); }
-  function turBit() { if (tur) { tur = null; yay('tur', false); } }
+  function turBasla(q) { tur = { bas: D.isik, yay: q.yay, sure: q.sure, acilis: q.acilis, t: 0 }; yay('tur', true); iste(); }
+  function turBit() {
+    if (!tur) return;
+    const eski = tur; tur = null;
+    if (eski.acilis) { U.uAcilis.value = 0; isikKoy(eski.bas); }
+    yay('tur', false);
+  }
 
   /* ---- kamera ----
      Odak F=(x,y,z) ekranın (u,v) noktasında ve d derinliğinde durur; yalnız yön (az, el) değişir. Yön, yatay "sağ" ekseninden
@@ -165,7 +176,7 @@ export async function vitrin(host, o = {}) {
   }
   const hedefle = (k, ad) => Object.assign({}, k, ad === 'ust' ? { az: kam0.az, el: Math.PI / 2, d: k.dU } : { az: kam0.az, el: kam0.el, d: k.dE });
   function bakisYaz(ad) { if (D.bakis !== ad) { D.bakis = ad; yay('bakis', ad); } }
-  function kes() { turBekle = null; if (gec) { gec = null; bakisYaz('ara'); } }
+  function kes() { if (tur && tur.acilis) turBit(); turBekle = null; if (gec) { gec = null; bakisYaz('ara'); } }
   function gecis(b, ad) {
     turBekle = null; turBit(); gec = null;
     if (azalt()) kam = b; else gec = { a: Object.assign({}, kam), b, t: 0 };
@@ -216,9 +227,11 @@ export async function vitrin(host, o = {}) {
     const yurut = (v, h, sn) => { if (v === h || sabit) return h; const q = v < h ? Math.min(h, v + dt / sn) : Math.max(h, v - dt / sn); if (q !== h) surer = true; return q; };
     if (agT < 1) { agT = yurut(agT, 1, .28); const s = yumusak(agT), h = MALZEME[D.malzeme]; ag3 = agBas.map((a, i) => ara(a, h[i], s)); }
     izoA = yurut(izoA, D.izohips ? 1 : 0, .26); kotA = yurut(kotA, D.izohips && D.kot !== null ? 1 : 0, .2); gor = yurut(gor, 1, .42);
+    if (sabit && tur) turBit();
     if (tur) {
       const u = tur, q = .16, n = 1 - q, t = u.t = Math.min(1, u.t + dt / u.sure);                                // yumuşak kalkış ve duruş, ortada sabit hız
       const s = t < q ? t * t / (2 * q) : t > n ? n - (1 - t) * (1 - t) / (2 * q) : t - q / 2;
+      if (u.acilis) U.uAcilis.value = yumusak(t / .12) * yumusak((1 - t) / .18);
       isikKoy(u.bas + u.yay * s / n); if (t >= 1) turBit(); else surer = true;
     }
     if (gec) {
@@ -340,7 +353,7 @@ export async function vitrin(host, o = {}) {
     U = {
       tY: { value: dokuYap(top) }, tK: { value: veriDoku(kA, kw, kh) }, tO: { value: veriDoku(new Uint8Array([40, 42, 40, 255]), 1, 1) }, tG: { value: gRt.texture },
       uIsik: { value: new V(0, 1, 0) }, uAg: { value: new V(...ag3) }, uSaha: v4(EN, BOY, 0, 0), uMerkez: v4(0, 0, 0, 1), uYon: v2(0, -1), uKotC: v2(1000, J.zmin),
-      uPer: v4(0, 0, 1, 1), uSol: v2(8, 9), uKenar: v4(1, 1, 1, 1), uEkran: v2(1, 1), uIzo: { value: 0 }, uKot: { value: 0 }, uKotAc: { value: 0 }, uGor: { value: 1 }, uPx: { value: 1 }, uFil: { value: 1 }, tF: { value: filigran() }, uAyr: { value: 1.6 }, uGuc: { value: 1 },
+      uPer: v4(0, 0, 1, 1), uSol: v2(8, 9), uKenar: v4(1, 1, 1, 1), uEkran: v2(1, 1), uIzo: { value: 0 }, uKot: { value: 0 }, uKotAc: { value: 0 }, uGor: { value: 1 }, uPx: { value: 1 }, uFil: { value: 1 }, tF: { value: filigran() }, uAyr: { value: 1.6 }, uGuc: { value: 1 }, uAcilis: { value: 0 },
       uIv: v2(J.aralik, J.ana), uZ: v2(ara(J.zmin, J.zmaks, .18), ara(J.zmin, J.zmaks, .95)),
     };
     const mat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: KOSE, fragmentShader: PARCA, side: THREE.DoubleSide, transparent: true, premultipliedAlpha: true });
@@ -375,10 +388,10 @@ export async function vitrin(host, o = {}) {
       return dokuAl().then(uygula, () => { if (istenen === ad) { istenen = D.malzeme; yay('malzeme', D.malzeme); } return false; });
     },
     isik(d) { if (bitti || !Number.isFinite(d)) return; turBekle = null; turBit(); isikKoy(d); },
-    isikTur({ sure = 6, yay: aci = 360 } = {}) {                             // sure: saniye
+    isikTur({ sure = 6, yay: aci = 360, acilis = false } = {}) {                             // sure: saniye
       if (bitti || !oldu || dur.size) return;
       if (azalt()) { isikKoy(Math.floor(tam(D.isik - S.bilgi.isik + 1) / 90) * 90 + 90 + S.bilgi.isik); return; }  // dört sabit konum, anında
-      if (gec) turBekle = { sure, yay: aci }; else { turBit(); turBasla({ sure, yay: aci }); }                     // aynı anda tek ana hareket
+      if (gec) turBekle = { sure, yay: aci, acilis }; else { turBit(); turBasla({ sure, yay: aci, acilis }); }                     // aynı anda tek ana hareket
     },
     isikDurdur() { turBekle = null; turBit(); },
     bak(ad) { if (bitti || (ad !== 'egik' && ad !== 'ust')) return; if (!oldu) D.bakis = ad; else if (D.bakis !== ad) gecis(hedefle(kam, ad), ad); },

@@ -5,7 +5,7 @@
    ========================================================================================== */
 (function () {
   'use strict';
-  var doc = document, root = doc.documentElement, win = window, SURUM = '20261213';
+  var doc = document, root = doc.documentElement, win = window, SURUM = '20261215';
   var rmq = win.matchMedia ? matchMedia('(prefers-reduced-motion:reduce)') : { matches: false }, fine = win.matchMedia ? matchMedia('(hover:hover) and (pointer:fine)') : { matches: false };
   function RM() { return rmq.matches; }
   function $(s, r) { return (r || doc).querySelector(s); }
@@ -131,7 +131,7 @@
      VİTRİN SAHNESİ
      Önce durağan kare ve yazı; sahne sayfa yüklendikten sonra gelir. İlk girişte açılış perdesi bitene dek beklenir, sonra
      yüzey bir kez eşyükseltiden dokuya belirir. Sahne perdeden geç gelirse perde kalkar kalkmaz kare görünür, yüzey onun
-     üstünde belirir. Sonraki girişlerde kare sessizce canlı sahneye döner. Kendiliğinden dönme yok. 'sade' (denetimsiz)
+     üstünde belirir. Sonraki girişlerde kare sessizce canlı sahneye döner. Yüzey hazır olunca ışık bir kez döner. 'sade' (denetimsiz)
      sınıfı yalnız WebGL yoksa, veri tasarrufunda ya da gerçek hatada eklenir; yavaş ağ hata değildir.
      ========================================================================================== */
   var V = { s: null, bekle: false };
@@ -140,6 +140,19 @@
     var perde = $('#preloader'), ilk = !!perde, K = { yatay: {}, dikey: {} };
     var gIsik = $('#isik'), gTur = $('#tur'), gMalz = $('#malz'), gIzo = $('#izo'), gBak = $('#bak'), gKot = $('#kot'), kotc = $('#kotc'), kotD = $('#kot-d'), sifir = $('#sifir'), kimAc = $('#kim-ac'), ses = $('#sahne-ses');
     var nokta = null, sesT = 0;
+    // İlk ziyaret Buzul. Her yeni yüklemede yalnız seçilen sahanın görsellerini iste.
+    var sahalar = ['buzul', 'polat', 'tomara', 'kemah'], saha = sahalar[0];
+    try {
+      saha = sahalar[(sahalar.indexOf(localStorage.getItem('vitrin_son')) + 1) % sahalar.length];
+      localStorage.setItem('vitrin_son', saha);
+    } catch (_) { saha = sahalar[Math.floor(Math.random() * sahalar.length)]; }
+    var kapak = saha === 'buzul' ? '/vitrin-ilk' : '/vitrin/' + saha + '-ilk';
+    $('source', kare).srcset = kapak + '-m.webp?v=' + SURUM;
+    $('img', kare).src = kapak + '.webp?v=' + SURUM;
+    $('#kim-ad').setAttribute('data-i18n', 'v2.n.' + saha);
+    $('#kim-ad').textContent = T('v2.n.' + saha);
+    kimAc.setAttribute('data-i18n', 'v2.y.' + saha);
+    kimAc.textContent = T('v2.y.' + saha);
     function kareKal() { kare.classList.remove('git'); kare.classList.add('kal'); hero.classList.add('sade'); }
     // Yazının kapladığı yere göre karartma: adın arkasından hiçbir boyutta parlak kaya geçmez.
     function perdeYaz() {
@@ -156,10 +169,10 @@
     if (!win.WebGL2RenderingContext || (navigator.connection && navigator.connection.saveData)) { kareKal(); return; }
     function kur() {
       import('/sahne.js?v=' + SURUM).then(function (m) {
-        return m.vitrin(host, { veri: '/vitrin/buzul.json?v=' + SURUM, azalt: RM, mobil: Math.min(innerWidth, innerHeight) < 600 || innerWidth < 700, dokuBasla: true, belirme: ilk ? 2800 : false, kadraj: K });
+        return m.vitrin(host, { veri: '/vitrin/' + saha + '.json?v=' + SURUM, azalt: RM, mobil: Math.min(innerWidth, innerHeight) < 600 || innerWidth < 700, dokuBasla: true, belirme: ilk ? 2800 : false, kadraj: K });
       }).then(function (s) {
         V.s = s; bagla(s);
-        if (perde && perde.isConnected) { V.bekle = true; s.duraklat(); win.addEventListener('pl:bitti', bitti, { once: true }); } else if (ilk) bitti();
+        if (!RM() && perde && perde.isConnected) { V.bekle = true; s.duraklat(); win.addEventListener('pl:bitti', bitti, { once: true }); } else if (ilk) bitti();
         if (Object.keys(acik).length) s.duraklat();
         function bitti() {                                     // perde kalktı. Tuval perdeden önce geldiyse kare hiç görünmez; geç geldiyse kare, belirme bitene ('hazir') dek altta kalır
           if (V.hata) return; if (root.classList.contains('pl-ilk')) kare.classList.add('git');
@@ -178,7 +191,7 @@
     }
     function metin() {
       var s = V.s; if (!s || !s.bilgi) return; var D = s.durum;
-      kimAc.textContent = T(D.izohips ? (fine.matches ? 'v2.kim.sec' : 'v2.kim.izo') : D.malzeme === 'kabartma' ? 'v2.kim.kab' : 'v2.kim.doku');
+      kimAc.textContent = T(D.izohips ? (fine.matches ? 'v2.kim.sec' : 'v2.kim.izo') : D.malzeme === 'kabartma' ? 'v2.kim.kab' : 'v2.kim.doku', { yer: T('v2.y.' + saha), a: s.bilgi.aralik, b: s.bilgi.ana });
       iki(gMalz, D.malzeme === 'kabartma'); iki(gBak, D.bakis === 'ust'); sifir.hidden = D.bakis !== 'ara' && !nokta; isikYaz(D.isik);
       var tl = $('.iki > span', gTur); tl.setAttribute('data-i18n', RM() ? 'v2.cevir' : 'v2.tur'); tl.textContent = T(tl.getAttribute('data-i18n'));
     }
@@ -189,16 +202,20 @@
       nokta.innerHTML = '<svg aria-hidden="true"><use href="#i-nir"/></svg>'; nokta.appendChild(el('b', '', Math.round(kot) + ' m')); host.appendChild(nokta);
     }
     function bagla(s) {
-      s.on('hata', function () { V.hata = true; V.s = null; den.hidden = true; kotc.hidden = true; sifir.hidden = true; noktaSil(); hero.classList.remove('canli'); kimAc.textContent = T('v2.kim.kare'); kareKal(); });
+      s.on('hata', function () { V.hata = true; V.s = null; den.hidden = true; kotc.hidden = true; sifir.hidden = true; noktaSil(); hero.classList.remove('canli'); kimAc.textContent = T('v2.y.' + saha); kareKal(); });
       s.on('hazir', function () {
         setTimeout(function () { if (!V.hata) kare.classList.add('git'); }, ilk || RM() ? 0 : 520);
         hero.classList.add('canli'); den.hidden = false;
         var b = s.bilgi, a = b.kotAralik, c = $('#kotc-c'); gKot.min = a[0]; gKot.max = a[1]; gKot.value = b.kot; $('#kot-ust').textContent = a[1]; $('#kot-alt').textContent = a[0];
         if (!c.firstChild) for (var h = Math.ceil(a[0] / b.aralik) * b.aralik; h <= a[1]; h += b.aralik) { var i = el('i', h % b.ana ? '' : 'ana'); i.style.bottom = (h - a[0]) / (a[1] - a[0]) * 100 + '%'; c.appendChild(i); }
         kotYaz(); metin();
+        if (!RM()) s.isikTur({ sure: 3, acilis: true });
       });
       s.on('isik', isikYaz); s.on('malzeme', metin); s.on('bakis', metin); s.on('tur', function (o) { iki(gTur, o); });
     }
+    den.addEventListener('click', function (e) {
+      if (V.s && !gTur.contains(e.target) && V.s.durum.malzeme === 'doku') V.s.isikDurdur();
+    }, true);
     function kabartma() { if (V.s.durum.malzeme !== 'kabartma') V.s.malzeme('kabartma'); }        // dokuda ışık etkisizdir: ışığa dokunmak kabartmaya geçirir
     gIsik.addEventListener('input', function () { if (!V.s) return; kabartma(); V.s.isik(+gIsik.value); });
     gIsik.addEventListener('keydown', function (e) {           // iki uç aynı yöndür: ok tuşu 360'tan 0'a geçer

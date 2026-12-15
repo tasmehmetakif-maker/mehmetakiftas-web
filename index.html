@@ -37,7 +37,7 @@ try { document.documentElement.classList.add(sessionStorage.getItem('pl_seen') ?
 <link rel="stylesheet" href="/tokens.css?v=20261214b" />
 <link rel="stylesheet" href="site.css?v=20261214b" />
 <script src="view-guard.js?v=ef99b8cabc" data-mode="lite"></script>
-<script src="i18n.js?v=20261214"></script>
+<script src="i18n.js?v=20261215d"></script>
 <script defer src="/counter.js"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <!-- İçe aktarma haritası gövdeden ÖNCE: açılış perdesi ve canlı model aynı three.js kopyasını kullanır -->
@@ -249,7 +249,8 @@ html.pl-seen #preloader { display:none !important; }
        WebGL yoksa, veri tasarrufu açıksa ya da dosya gelmezse kare kalır, denetimler hiç görünmez. -->
   <section class="hero gece" id="hakkinda" data-theme="night">
     <div class="hero-alan">
-      <picture class="hero-kare" id="hero-kare"><source media="(orientation:portrait)" srcset="/vitrin-ilk-m.webp?v=20261213" /><img src="/vitrin-ilk.webp?v=20261213" alt="" fetchpriority="high" decoding="async" /></picture>
+      <picture class="hero-kare" id="hero-kare"><source media="(orientation:portrait)" /><img alt="" fetchpriority="high" decoding="async" /></picture>
+      <noscript><picture class="hero-kare"><source media="(orientation:portrait)" srcset="/vitrin-ilk-m.webp?v=20261213" /><img src="/vitrin-ilk.webp?v=20261213" alt="" fetchpriority="high" decoding="async" /></picture></noscript>
       <div class="hero-sahne" id="sahne"></div>
     </div>
     <div class="wrap hero-ic">
@@ -271,7 +272,7 @@ html.pl-seen #preloader { display:none !important; }
         <span class="kotc-uc" id="kot-alt"></span>
       </div>
       <div class="hero-alt" id="hero-alt">
-        <div class="kimlik"><b id="kim-ad" data-i18n="v2.n.buzul">Katır Buzul Gölleri</b><span id="kim-ac" data-i18n="v2.kim.kare">Kemah · Erzincan</span><button type="button" class="sifir" id="sifir" hidden data-i18n="v2.sifir">Başlangıç görünümü</button></div>
+        <div class="kimlik"><b id="kim-ad" data-i18n="v2.n.buzul">Katır Buzul Gölleri</b><span id="kim-ac" data-i18n="v2.y.buzul">Kemah · Erzincan</span><button type="button" class="sifir" id="sifir" hidden data-i18n="v2.sifir">Başlangıç görünümü</button></div>
         <div class="denetim" id="denetim" role="group" aria-label="Arazi görünümü" data-i18n-aria="v2.denetim" hidden>
           <button type="button" class="ab" id="malz"><span class="iki"><span data-i18n="v2.isikla">Işıkla incele</span><span data-i18n="v2.doku">Gerçek doku</span></span></button>
           <div class="isik"><svg class="i" aria-hidden="true"><use href="#i-gun"/></svg><label for="isik" data-i18n="v2.isik">Işık yönü</label><input id="isik" type="range" min="0" max="360" step="1" value="205" /><button type="button" class="ab" id="tur"><span class="iki"><span data-i18n="v2.tur">Işığı gezdir</span><span data-i18n="v2.dur">Durdur</span></span></button></div>
@@ -452,7 +453,7 @@ html.pl-seen #preloader { display:none !important; }
         <h2 class="h2-k" data-i18n="ak.cite.h2">Atıf metrikleri</h2>
         <p data-i18n="ak.cite.sub">AVESİS ve Google Scholar atıf metrikleri (elle güncellenir); OpenAlex verisi canlı olarak çekilir.</p>
         <div class="cidx-b">
-          <p class="note"><span data-i18n="ak.cite.src">Kaynak: AVESİS ve Google Scholar (son güncelleme: 11.11.2026). Toplam atıf, AVESİS'in bildirdiği sayıdır.</span> Google Scholar <span data-i18n="v2.i10">i10-indeksi</span>: <b data-m="gs_i10">2</b>.</p>
+          <p class="note"><span data-i18n="ak.cite.src">Kaynak: AVESİS ve Google Scholar (son güncelleme: 15.12.2026). Toplam atıf, AVESİS'in bildirdiği sayıdır.</span> Google Scholar <span data-i18n="v2.i10">i10-indeksi</span>: <b data-m="gs_i10">2</b>.</p>
           <p class="note"><a href="https://avesis.ebyu.edu.tr/akif.tas" target="_blank" rel="noopener">AVESİS</a> · <a href="https://scholar.google.com/citations?user=zmL04OYAAAAJ" target="_blank" rel="noopener">Google Scholar</a><span id="oa-line" hidden> · <span data-i18n="ak.cite.oa">OpenAlex (canlı)</span>: <b id="oa-cit">–</b> <span data-i18n="ak.cite.oacit">atıf</span> · <span data-i18n="v2.h.ad">h-indeksi</span> <b id="oa-h">–</b></span></p>
         </div>
       </div>
@@ -487,12 +488,12 @@ html.pl-seen #preloader { display:none !important; }
         <div>
           <h2 class="h2-k" data-i18n="v2.profil.h2">Hakkımda</h2>
           <p class="lead" data-i18n="ak.hero.tag">Saha verilerini İHA fotogrametrisiyle yüksek çözünürlüklü, ölçülebilir 3B arazi modellerine dönüştürüyorum.</p>
-          <p data-i18n="ak.hero.bio">Coğrafi Bilgi Sistemleri (CBS) ve uzaktan algılama tabanlı fiziki ve beşeri coğrafya araştırmaları yürütüyorum. Başlıca çalışma konularım: doğal afet duyarlılık analizleri (heyelan ve taşkın; AHP / Frekans Oranı yöntemleri), arazi kullanımı ve ekosistem değişimi, göl seviyesi ile orman örtüsü değişimlerinin uydu görüntüleriyle (Landsat, Sentinel) izlenmesi, jeomorfoloji ve jeolojik–kültürel miras (travertenler). Modellerin yanında ortofoto ve sayısal yükseklik modeli (DEM) de üretiyorum; işlemeyi Agisoft Metashape ile yapıyorum.</p>
+          <p data-i18n="ak.hero.bio">Fiziki ve beşerî coğrafya araştırmalarımda coğrafi bilgi sistemleri (CBS) ve uzaktan algılama yöntemlerini kullanıyorum. Heyelan ve taşkın duyarlılığını haritalıyorum. Heyelan çalışmalarımda analitik hiyerarşi süreci ile frekans oranı yöntemlerinin sonuçlarını karşılaştırıyorum. Landsat ve Sentinel görüntülerinden arazi kullanımındaki, orman örtüsündeki ve göl yüzey alanlarındaki değişimleri izliyorum. Travertenlerin oluşumu ve jeolojik miras değeri de çalışma konularım arasında. İHA görüntülerini Agisoft Metashape ile işleyerek ortofoto ve sayısal yükseklik modelleri üretiyorum.</p>
           <p class="kucuk" data-i18n="ak.hero.src">Bilgiler ve fotoğraf AVESİS profilinden alındı.</p>
         </div>
       </div>
       <div class="profil-a">
-        <div><h3 class="etk" data-i18n="ak.b.edu">Eğitim ve kurum</h3><div class="fact-edu"><b data-i18n="ak.edu.l1">Doktora:</b><span data-i18n="ak.edu.v1">Marmara Üniversitesi, Coğrafya (2021)</span><b data-i18n="ak.edu.l3">Yüksek lisans:</b><span data-i18n="ak.edu.v3">Marmara Üniversitesi, Coğrafya (2015)</span><b data-i18n="ak.edu.l4">Lisans:</b><span data-i18n="ak.edu.v4">Marmara Üniversitesi, Coğrafya (2012)</span><b data-i18n="ak.edu.l2">Kurum:</b><span data-i18n="ak.edu.v2">EBYÜ, Coğrafya Bölümü — CBS Anabilim Dalı</span><b data-i18n="ak.edu.l5">Görev:</b><span data-i18n="ak.edu.v5">Bölüm Başkan Yardımcısı (2023–), Anabilim Dalı Başkanı (2021–)</span></div></div>
+        <div><h3 class="etk" data-i18n="ak.b.edu">Eğitim ve kurum</h3><div class="fact-edu"><b data-i18n="ak.edu.l1">Doktora:</b><span data-i18n="ak.edu.v1">Marmara Üniversitesi, Coğrafya (2021)</span><b data-i18n="ak.edu.l3">Yüksek lisans:</b><span data-i18n="ak.edu.v3">Marmara Üniversitesi, Coğrafya (2015)</span><b data-i18n="ak.edu.l4">Lisans:</b><span data-i18n="ak.edu.v4">Marmara Üniversitesi, Coğrafya (2012)</span><b data-i18n="ak.edu.l2">Kurum:</b><span data-i18n="ak.edu.v2">EBYÜ, Coğrafya Bölümü — CBS Anabilim Dalı</span><b data-i18n="ak.edu.l5">Görev:</b><span data-i18n="ak.edu.v5">Bölüm Başkan Yardımcısı (2023–), CBS Anabilim Dalı Başkanı (2021–)</span></div></div>
         <div><h3 class="etk" data-i18n="ak.b.research">Araştırma alanları</h3><p class="areas"><span data-i18n="ak.tag.gis">CBS</span><span data-i18n="ak.tag.rs">Uzaktan Algılama</span><span data-i18n="ak.tag.haz">Doğal Afetler</span><span data-i18n="ak.tag.land">Heyelan</span><span data-i18n="ak.tag.flood">Taşkın</span><span data-i18n="ak.tag.geom">Jeomorfoloji</span><span data-i18n="ak.tag.photo">Fotogrametri</span><span data-i18n="ak.tag.tr">Türkiye Coğrafyası</span></p></div>
         <div><h3 class="etk" data-i18n="ak.b.links">Bağlantılar</h3><div class="linklist">
                   <a href="cv.html" target="_blank" rel="noopener"><span data-i18n="ak.cv2">Özgeçmiş (CV)</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a>
@@ -525,8 +526,8 @@ html.pl-seen #preloader { display:none !important; }
       <div class="cal">
         <h3 data-i18n="ak.ev.h3">ERJEOKUM 2026 — Erzincan'ın Jeolojik ve Kültürel Mirası Çalıştayı</h3>
         <p class="it" data-i18n="ak.ev.meta">Erzincan Binali Yıldırım Üniversitesi · "Milyonlarca yıllık jeolojik mirası keşfet"</p>
-        <p data-i18n="ak.ev.body">Erzincan bölgesinin jeolojik ve kültürel mirası: travertenler, volkanik yapılar, jeomorfoloji, tarihi mimari ve kültürel koruma. EBYÜ ev sahipliğinde; MTA, UNESCO Türkiye Millî Komisyonu ve jeoloji/coğrafya derneklerinin desteğiyle, dört oturum ve teknik arazi gezileriyle uluslararası katılımlı çalıştay.</p>
-        <div class="cal-a"><p><span class="etk" data-i18n="ak.ev.rolel">Görev</span> <b data-i18n="ak.ev.rolev">Ulusal Sekreterya</b> <span data-i18n="ak.ev.rolep">(Düzenleme Kurulu) · Davetli Konuşmacı</span></p>
+        <p data-i18n="ak.ev.body">Erzincan Binali Yıldırım Üniversitesinin ev sahipliği yaptığı çalıştayda dört oturum ve teknik saha gezileri düzenlendi. Polat Gölü’nün jeomorfolojik özelliklerini ve jeolojik miras değerini ele alan çalışmamız Erzincan-Çağlayan oturumunda yer aldı.</p>
+        <div class="cal-a"><p><span class="etk" data-i18n="ak.ev.rolel">Görev</span> <b data-i18n="ak.ev.rolev">Ulusal Sekretarya</b> <span data-i18n="ak.ev.rolep">(Düzenleme Kurulu) · Davetli Konuşmacı</span></p>
           <a class="btn" href="https://erjeokum2026.org/" target="_blank" rel="noopener"><span data-i18n="ak.ev.btn">Çalıştay sitesi</span><svg class="i" aria-hidden="true"><use href="#i-ne"/></svg></a></div>
       </div>
     </div>
@@ -537,6 +538,7 @@ html.pl-seen #preloader { display:none !important; }
       <div class="yan" data-reveal><h2 class="h2-k" data-i18n="ak.teach.h2">Dersler ve danışmanlık</h2></div>
       <div>
         <h3 class="etk" data-i18n="ak.teach.courses">Verdiğim dersler</h3>
+        <p class="kucuk" data-i18n="ak.teach.note">Aynı dersin farklı yıllardaki kayıtları tek başlık altında gösterilir.</p>
         <div class="dersler">
           <div class="ders ders-hd"><h4 data-i18n="ak.lv.phd">Doktora</h4><ul>
             <li><span data-i18n="ak.crs.1">Afet Yönetiminde Coğrafi Bilgi Sistemleri ve Uzaktan Algılama</span></li>
@@ -552,15 +554,11 @@ html.pl-seen #preloader { display:none !important; }
             <li><span data-i18n="ak.crs.7">Coğrafi Bilgi Sistemleri 2</span></li>
             <li><span data-i18n="ak.crs.8">Coğrafi Bilgi Sisteminde Analizler</span></li>
             <li><span data-i18n="ak.crs.9">Coğrafi Bilgi Sisteminde İleri Seviye Analiz</span></li>
-            <li><span data-i18n="ak.crs.10">Mekansal İstatistik</span></li>
+            <li><span data-i18n="ak.crs.10">Mekânsal İstatistik</span></li>
             <li><span data-i18n="ak.crs.11">Kartografik Tasarım ve Görselleştirme</span></li>
             <li><span data-i18n="ak.crs.12">Hidrografya</span></li>
             <li><span data-i18n="ak.crs.13">Toprak Coğrafyası</span></li>
-            <li><span data-i18n="ak.crs.14">Bitki Coğrafyası</span></li>
-            <li><span data-i18n="ak.crs.15">Türkiye Bitki Coğrafyası</span></li>
-            <li><span data-i18n="ak.crs.16">Yapısal Jeomorfoloji</span></li>
             <li><span data-i18n="ak.crs.17">Karst Jeomorfolojisi</span></li>
-            <li><span data-i18n="ak.crs.18">Kayaçlar Bilgisi</span></li>
             <li><span data-i18n="ak.crs.19">Arazi Uygulamaları</span></li>
             <li><span data-i18n="ak.crs.20">Bilimsel Araştırma Yöntemleri</span></li>
             <li><span data-i18n="ak.crs.21">Mesleki Fotoğrafçılık</span></li>
@@ -573,10 +571,9 @@ html.pl-seen #preloader { display:none !important; }
         <ul class="theses">
             <li>
               <b data-i18n="ak.th.t1">Analitik Hiyerarşi Süreci (AHS) Metodu ile Terme Havzası (Samsun) Taşkın Risk Analizi</b>
-              <span class="mono" data-i18n="ak.th.m1">Y. Ayvaz · 2025 · Yüksek lisans</span>
+              <span class="mono" data-i18n="ak.th.m1">Yücel Ayvaz · 2025 · Yüksek lisans</span>
             </li>
           </ul>
-        <p class="kucuk" data-i18n="ak.teach.note">Yeni danışmanlıklar tamamlandıkça eklenecek.</p>
       </div>
     </div>
   </section>
@@ -646,7 +643,7 @@ html.pl-seen #preloader { display:none !important; }
     okul:      { photos:639,  w:372,  h:282,  zmin:1316, zmax:1350, gsd:6.3,  cam:'DJI FC9313', img:'okul-kapak.jpg', tarih:'2026-07-05' }
   };
   </script>
-  <script src="site.js?v=20261214"></script>
+  <script src="site.js?v=20261215c"></script>
 <script>
 /* Atıf metrikleri: kartlardaki değerleri scripts/atif_guncelle.py AVESİS ve Google Scholar'dan yazar.
    OpenAlex değerleri ayrı satırda, canlı gösterilir (taban/Math.max karışımı yok). */

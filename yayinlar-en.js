@@ -12,7 +12,7 @@ window.PUBS_EN = {
   /* ===== Makaleler ===== */
   'a-tjb2026': {
     t: "The Importance of the Otlukbeli (Erzincan) Travertines in Terms of Geological and Cultural Heritage (Eastern Anatolia)",
-    a: "The Otlukbeli travertines (Erzincan) are evaluated as geological and cultural heritage (a geosite). The area hosts a travertine barrier lake (Otlukbeli Lake) formed by rare mineral-rich waters, together with travertine cones, chimneys, terraces and ridges."
+    a: "The study examined about 60 travertine cones and 15 ridges in Otlukbeli. Field measurements and GIS mapping helped distinguish areas of active carbonate deposition from older formations. The authors discuss the value of protecting the site for research, education and geotourism."
   },
   'a-landtrendr2026': {
     t: "Classification of Forest Disturbance and Recovery Dynamics Using the LandTrendr Algorithm and Machine Learning: A Case Study of Milas-Bodrum",
@@ -24,7 +24,7 @@ window.PUBS_EN = {
   },
   'a-menba2024': {
     t: "Assessment of Potential Flood Magnitude in the Endek Stream Basin (Horasan-Erzurum) Using Unit Hydrographs",
-    a: "Flood hazard in the Endek Stream and Kırmızı Stream basins (Horasan-Erzurum) is assessed with unit hydrographs and GIS. Flow direction/accumulation/slope are derived from a 25 m DEM. Peak discharge reaches 14,408 m³/s in ~18.5 h for Endek and 4,251 m³/s in ~2.5 h for Kırmızı; the model was validated by correctly predicting the 2010 Saçlık Village flood (6 fatalities)."
+    a: "The study used a 25 m digital elevation model to estimate travel times in two basins in Horasan, Erzurum. Simulated discharge peaked after about 18.5 hours in the Endek basin (14,408.3 m³/s) and 2.5 hours in the Kırmızı basin (4,251.3 m³/s). The study compared these estimates with reports of the July 2010 flood in Saçlık village."
   },
   'a-afet2024': {
     t: "Landslide Risk Susceptibility Analysis in Of District (Trabzon) by Analytical Hierarchy Process (AHS) Method",
@@ -32,7 +32,7 @@ window.PUBS_EN = {
   },
   'a-flsrt2023': {
     t: "Trends of changing land use dynamics in the Terkos Lake basin between 1980 and 2023 and their impact on natural ecosystems",
-    a: "The degradation of natural ecosystems by population, agricultural, industrial and transport pressure in the Terkos (Durusu) Lake basin (Istanbul) over 1980–2023 is examined. Areas affected by airport expansion, the motorway and urbanization are mapped and the decline in vegetation cover is documented."
+    a: "The study examined land use in the Terkos Lake basin from 1980 to 2023. It assessed the effects of population growth, agriculture, industry and transport, traced changes in green spaces and identified vulnerable areas in the aquatic ecosystem."
   },
   'a-behzat2022': {
     t: "Flood Risk Analysis of Behzat River (Tokat) Basin with Analytic Hierarchy Process (AHP) Method",
@@ -44,7 +44,7 @@ window.PUBS_EN = {
   },
   'a-jisr2020': {
     t: "Determination of the Effects of the 17-18 July 2019 Flood Disaster in the Melen Stream Basin on the Villages of Uğurlu, Esmahanım, Dilaver and Davutağa (Akçakoca) Using Geographic Information Systems (GIS) Software",
-    a: "The impact of the 17–18 July 2019 flood on the villages of Esmahanım, Uğurlu, Davutağa and Dilaver in Akçakoca (Düzce) is mapped with Landsat 8 and Sentinel 2 imagery. About 50% of the studied settlements were damaged and found unprepared for sudden rainfall."
+    a: "The study examined the effects of the 17–18 July 2019 flood on Uğurlu, Esmahanım, Dilaver and Davutağa in Akçakoca. The authors mapped the flood extent using Landsat 8 and Sentinel-2 imagery. Damage affected up to 50% of the built-up area."
   },
   'a-igge2019': {
     t: "Development and Distribution of Gated Communities and Their Effects on Neighborhood Structure in Üsküdar",
@@ -68,11 +68,11 @@ window.PUBS_EN = {
     t: "Konarlı Waterfall Field Study (Tercan, Erzincan): Preliminary Findings and Geotourism Potential"
   },
   'p-tjk-kultur2026': {
-    t: "A Study of the Otlukbeli Travertines (Erzincan) from the Perspective of Cultural Geology and Geological Heritage",
+    t: "A Study of the Otlukbeli Travertines (Erzincan, Eastern Anatolia) from the Perspective of Cultural Geology and Geological Heritage",
     a: "The Otlukbeli travertines are addressed from the perspective of cultural geology and geological heritage (conference presentation of the related Geological Bulletin of Turkey article)."
   },
   'p-tjk-jeomorf2026': {
-    t: "Geomorphological and Sedimentological Study of the Otlukbeli Travertines (Erzincan)",
+    t: "Geomorphological and Sedimentological Study of the Otlukbeli Travertines (Erzincan, Eastern Anatolia)",
     a: "The geomorphological forms (travertine cone, chimney, terrace) and sedimentological features of the Otlukbeli travertines are examined."
   },
   'p-jeomorf-sem2024': {
