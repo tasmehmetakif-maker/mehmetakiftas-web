@@ -22,7 +22,7 @@ const el = (ad, oz = {}, ...ic) => {
 };
 const sv = (ad, oz = {}, ...ic) => { const n = document.createElementNS('http://www.w3.org/2000/svg', ad); for (const k in oz) n.setAttribute(k, oz[k]); n.append(...ic); return n; };
 const TURUNCU = 0xe8491d, MAVI = 0x7fc4e8, KEMIK = 0xece9e1;
-const AZALT = matchMedia('(prefers-reduced-motion:reduce)');
+const azHareket = () => document.documentElement.dataset.hareket === "az";
 
 /* ---------- ANALİZ PAKETİ ---------- */
 /** gzip'li PAF1 → {J, izgara, surum, katman(ad)}. `bas` açılmış dosyanın başından mutlak bayt konumudur. */
@@ -342,7 +342,7 @@ export function kur(c) {
   /* ---------- KAMERA ---------- */
   let ucus = null;
   function kameraGit(poz, hdf, ani) {
-    if (ani || AZALT.matches) { camera.position.copy(poz); controls.target.copy(hdf); controls.update(); ucus = null; c.kirlet(); return; }
+    if (ani || azHareket()) { camera.position.copy(poz); controls.target.copy(hdf); controls.update(); ucus = null; c.kirlet(); return; }
     const a = new THREE.Spherical().setFromVector3(_v.copy(camera.position).sub(controls.target)), b = new THREE.Spherical().setFromVector3(_v.copy(poz).sub(hdf)), tam = 2 * Math.PI;
     b.theta = a.theta + ((b.theta - a.theta + Math.PI) % tam + tam) % tam - Math.PI;
     ucus = { a, b, ha: controls.target.clone(), hb: hdf.clone(), t: performance.now(), s: 850 }; c.kirlet();
@@ -403,7 +403,7 @@ export function kur(c) {
   /* Merkez kayması 220 ms'de yumuşar; ölçüm her an o anki izdüşümü kullanır. */
   function kaymaYurut() {
     const no = ++kaymaNo, a = [...kayma], b = kaymaHedef, t0 = performance.now(); if (a[0] === b[0] && a[1] === b[1]) return;
-    if (AZALT.matches || !c.model) { kayma = [...b]; return; }
+    if (azHareket() || !c.model) { kayma = [...b]; return; }
     requestAnimationFrame(function adim(t) { if (no !== kaymaNo) return; const p = Math.min(1, Math.max(0, (t - t0) / 220)), s = 1 - (1 - p) ** 3; kayma = [0, 1].map((i) => (p < 1 ? a[i] + (b[i] - a[i]) * s : b[i])); gorus(); if (p < 1) requestAnimationFrame(adim); });
   }
   function gorus() { const W = host.clientWidth, Y = host.clientHeight; if (W && Y) { camera.setViewOffset(W, Y, kayma[0], kayma[1], W, Y); ekran.set(W, Y); c.kirlet(); } }
@@ -970,7 +970,7 @@ export function kur(c) {
       const z = J().izohips, s = { min: IZ.min, max: IZ.maks, step: IZ.adim }; Object.assign(II.surgu, s); Object.assign(II.kot, { ...s, step: 'any' }); $('#i-aralik').textContent = T('inc.i.aralik', { a: kotYaz(z.aralik), b: kotYaz(z.ana), x: kt(IZ.min), y: kt(IZ.maks) });
       if (KU.alt === null) { const i = Math.floor(IZ.katlar.length * .4); KU.alt = IZ.katlar[i] ?? IZ.min; KU.ust = IZ.katlar[i + 1] ?? IZ.maks; } for (const k of ['alt', 'ust']) { Object.assign(II[k], { ...s, step: 'any' }); if (document.activeElement !== II[k]) II[k].value = KU[k]; }
     }
-    II.tur.hidden = AZALT.matches; II.tur.classList.toggle('on', !!IZ.tur); II.tur.textContent = T(IZ.tur ? 'inc.i.dur' : 'inc.i.gez'); kotKutu(); izBilgi(); kusakYaz(); c.kirlet(); HR.kirli = true;
+    II.tur.hidden = azHareket(); II.tur.classList.toggle('on', !!IZ.tur); II.tur.textContent = T(IZ.tur ? 'inc.i.dur' : 'inc.i.gez'); kotKutu(); izBilgi(); kusakYaz(); c.kirlet(); HR.kirli = true;
   }
   const izTurDur = () => { if (IZ.tur) { IZ.tur = 0; izYaz(); } };
   const kotAdim = (d) => { if (!IZ.katlar) return; izTurDur(); const e = 1e-6, l = IZ.katlar, k = d > 0 ? l.find((v) => v > IZ.kot + e) : [...l].reverse().find((v) => v < IZ.kot - e); if (k !== undefined) kotSec(k, { duyur: true }); };
@@ -1367,6 +1367,14 @@ export function kur(c) {
     const y = $('#vg-terms'); if (e.key !== 'Escape' || e.defaultPrevented || document.body.dataset.view !== 'model' || $('dialog[open]') || (y && !y.hidden)) return;
     if (IZ.tur) izTurDur(); else if (D.durum === 'hesap') iptal(); else if (D.duzelt >= 0 || D.refSec) { D.duzelt = -1; D.refSec = false; guncelle(false); } else if (D.arac) { const b = DUGME[D.arac]; aracSec(null); b.focus(); }
     else if (tur) turDurdur(); else if (gunAcik && bicim === 'kesfet') { gunes(false); bGun.focus(); } else if (dar.matches && !inc.classList.contains('kapali')) bicimSec(bicim, false);
+  });
+  addEventListener('hareketdegisti', () => {
+    if (azHareket()) {
+      if (ucus) ucusKare(ucus.t + ucus.s);
+      kaymaYurut(); gorus();
+      if (DEM) izTurDur();
+    }
+    if (DEM) II.tur.hidden = azHareket();
   });
   let ustOnce = null;
   const dilYaz = () => { tuval.setAttribute('aria-label', T('inc.tuval')); const u = T(ustOnce ? 'inc.egik' : 'inc.ust'); $('#k-ust').title = u; $('#k-ust').setAttribute('aria-label', u); };

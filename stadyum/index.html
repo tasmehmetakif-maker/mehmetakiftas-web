@@ -31,7 +31,7 @@
 <!-- OpenSeadragon yalnız Ortofoto/DEM sekmesinde gerekir: ayrıştırmayı durdurmasın (defer; sıra korunur) -->
 <script defer src="/vendor/openseadragon@4.1.0/build/openseadragon/openseadragon.min.js"></script>
 <script defer src="../openseadragon-scalebar.js"></script>
-<script src="../i18n.js?v=20261214"></script>
+<script src="../i18n.js?v=20261220a"></script>
 <script>/* Sekme başlığı dile göre: "<model adı> — 3B Model" / "<model name> — 3D Model" */
 (function () { function tt() { if (!window.T) return; var n = window.T('ak.mn.stadyum'); if (n && n.indexOf('ak.mn.') !== 0) document.title = n + ' — ' + window.T('tab.model'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tt); else tt(); window.addEventListener('langchange', tt); })();</script>
@@ -75,13 +75,15 @@
      (body > #vg-wm, z 9) aynı düzlemde sıralanır. Görüntü 9'un altında, yazılı panel ve düğmeler 10 ve üstünde. */
   .view { position:absolute; top:var(--hdr); left:0; right:0; bottom:var(--vg-ftr, 0px); display:none; }
   .view.active { display:block; }
-  @media (max-width:80rem) { #tabs h1 small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } }
+  @media (min-width:64.01rem) { #tabs h1 { flex-shrink:0; } }
+  @media (min-width:64.01rem) and (max-width:75rem) { .tab { padding:0 8px; } .homelink { padding:0 8px; } }
+  @media (max-width:85rem) { #tabs h1 small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } }
   /* Dar ekran (≤64rem = 16 px kökte 1024 px): iki satır — 1) ad + TR-EN/Konum/Atlasa dön, 2) yatay kaydırılan
      sekmeler. Eşik rem: metin ölçeği büyük olan cihazda (ör. Windows %131 → 1rem 21 px) eşik de büyür; üst çubuk tek
      satıra sığmazken iki satıra geçer (eski 760 px eşikte 768–1024 px arasında başlık 0–228 px'e düşüyordu). */
   @media (max-width:30rem){ .maplink .maplbl { display:none; } }   /* telefonda Konum yalnız simge (adı aria-label'da) */
   @media (max-width:64rem){
-    :root { --hdr:5.5rem; }
+    :root { --hdr:calc(5.5rem + 2px); }
     #tabs { flex-wrap:wrap; align-content:center; row-gap:0; column-gap:6px; padding:0 10px 0 0; }
     #tabs h1 { flex:1 1 0; font-size:1rem; margin-right:0; } .nir { margin-right:-6px; }
     .tabbar { order:3; flex:1 0 100%; padding-left:4px; }
@@ -91,6 +93,12 @@
   }
   /* Telefon: saha adı kesilmez, gerekirse iki–üç satıra iner; nirengi yer açmak için kalkar (Atlasa dön de ana sayfaya gider) */
   @media (max-width:30rem) { .nir { display:none; } #tabs h1 { margin-left:12px; font-size:.9375rem; line-height:1.12; white-space:normal; } }
+  .atlas-geri svg { display:none; }
+  @media (max-width:25rem) {
+    .atlas-geri span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .atlas-geri svg { display:block; width:18px; height:18px; }
+    .atlas-geri { min-width:34px; justify-content:center; }
+  }
   @media (max-width:22.5rem) { #tabs h1 { font-size:.8125rem; line-height:1.05; } .homelink { padding:0 8px; } }
   /* Büyük metin (%200): ad iki satıra iner; nirengi ve Konum gizlenir (Atlasa dön aynı yere gider, konum künyededir) */
   @container ust (max-width:17rem) { .nir, .homelink.maplink { display:none; } #tabs h1 { margin-left:10px; font-size:.75rem; line-height:1.05; white-space:normal; } }
@@ -153,8 +161,10 @@
   .maplegend .abar { width:154px; height:16px; border-radius:0; background:linear-gradient(to right, rgb(255,97,97), rgb(176,255,97) 25%, rgb(97,255,255) 50%, rgb(176,97,255) 75%, rgb(255,97,97)); }
   .maplegend .al { display:flex; justify-content:space-between; width:154px; color:var(--fg2); font:400 .6562rem/1.2 var(--mono); margin-top:3px; }
 </style>
-<link rel="stylesheet" href="../viewer-premium.css?v=20261214" />
-<link rel="stylesheet" href="../inceleme.css?v=5ecb9e25b5" />
+<link rel="stylesheet" href="../viewer-premium.css?v=20261220a" />
+<script src="/hareket.js?v=20261220a"></script>
+<link rel="stylesheet" href="/hareket.css?v=20261220a" />
+<link rel="stylesheet" href="../inceleme.css?v=c698d3e439" />
 <script src="../view-guard.js?v=ef99b8cabc"></script>
 </head>
 <body>
@@ -166,9 +176,10 @@
       <button class="tab" type="button" role="tab" id="tab-splat" aria-controls="view-splat" aria-selected="false" tabindex="-1" data-view="splat" data-i18n="tab.splat">Foto-gerçekçi</button>
     </div>
     <div class="hdr-right">
+      <button class="fx-ac" type="button" hidden></button>
       <span id="lang-switch"></span>
       <a href="https://www.google.com/maps/place/39.749521,39.494942/@39.749521,39.494942,900m/data=!3m1!1e3" class="homelink maplink" target="_blank" rel="noopener" data-i18n-aria="nav.map.t" data-i18n-title="nav.map.t" title="Konumu Google Haritalar'da uydu görüntüsü üzerinde göster (yeni sekmede açılır)" aria-label="Konumu Google Haritalar'da uydu görüntüsü üzerinde göster (yeni sekmede açılır)"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 .75A5.25 5.25 0 0 0 .75 6c0 3.9 5.25 9.25 5.25 9.25S11.25 9.9 11.25 6A5.25 5.25 0 0 0 6 .75Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6" r="1.9" fill="currentColor"/></svg><span class="maplbl" data-i18n="nav.map">Konum</span></a>
-      <a href="/#modeller" class="homelink" data-i18n="nav.portfolio" data-i18n-title="nav.portfolio.t" title="Ana sayfadaki arazi atlasına dön">Atlasa dön</a>
+      <a href="/#modeller" class="homelink atlas-geri" data-i18n-title="nav.portfolio.t" title="Ana sayfadaki arazi atlasına dön"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="nav.portfolio">Atlasa dön</span></a>
     </div>
   </header>
 
@@ -349,7 +360,7 @@
   <!-- Foto-gerçekçi (Gaussian Splatting) görünümü: splat.html iframe'de, sekme ilk açılınca yüklenir -->
   <div class="view" id="view-splat" role="tabpanel" aria-labelledby="tab-splat">
     <iframe id="splat-frame" title="Foto-gerçekçi görünüm (Gaussian Splatting)" data-vt-title="splat.title"
-      data-src="../splat.html?m=stadyum&v=2ee9b48c6c&up=0,0,1&cpos=-0.5,-2.5,2.2&clook=-0.5,-0.3,0.18&maxpol=52&mindist=1.3&maxdist=4.8&alpha=8&g=9b811d2b0c"
+      data-src="../splat.html?m=stadyum&v=2ee9b48c6c&up=0,0,1&cpos=-0.5,-2.5,2.2&clook=-0.5,-0.3,0.18&maxpol=52&mindist=1.3&maxdist=4.8&alpha=8&g=a15e869965"
       style="width:100%; height:100%; border:0; display:block; background:#0C0E0D;"
       allow="fullscreen; xr-spatial-tracking" loading="lazy"></iframe>
   </div>
@@ -361,7 +372,7 @@
   { "imports": {
     "three": "/vendor/three@0.169.0/build/three.module.min.js",
     "three/addons/": "/vendor/three@0.169.0/examples/jsm/",
-    "/olcum.js": "/olcum.js?v=5ecb9e25b5"
+    "/olcum.js": "/olcum.js?v=c698d3e439"
   }}
   </script>
   <script type="module">
@@ -369,7 +380,7 @@
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-  import { kur, paketDeposu, demAraclari } from '/inceleme.js?v=5ecb9e25b5';
+  import { kur, paketDeposu, demAraclari } from '/inceleme.js?v=c698d3e439';
 
   let activeRender = null;
   const Tt = (k, v) => (window.T ? window.T(k, v) : k);          // i18n.js sözlüğü (paylaşımlı anahtarlar)
@@ -596,11 +607,19 @@
     // ---- Belirme (efekt.js): model ilk yüklendiğinde eşyükselti çizgileriyle belirir, gerçek doku alttan yükselir; kamera
     // yüksekten yerine iner. Yasal pencere açıkken bekler; fare/dokunma/tuşla kamera anında kullanıcıya geçer. Süs katmanı:
     // geometriye, rakama ve ölçüm araçlarına dokunmaz; hareket-azalt ayarında ya da modül yüklenemezse hiç çalışmaz.
-    const EFEKT = matchMedia('(prefers-reduced-motion:reduce)').matches ? Promise.resolve(null) : import('/efekt.js?v=20261213').catch(() => null);
+    const azHareket = () => document.documentElement.dataset.hareket === "az";
+    const efektAl = () => import('/efekt.js?v=20261213').catch(() => null);
+    let EFEKT = azHareket() ? null : efektAl();
     let efekt = null, ucus = null;
     function belirBitir(){ if(efekt) efekt.bitir(); efekt = null; ucus = null; kirlet(); }
+    addEventListener('hareketdegisti', () => {
+      if (!azHareket() || !efekt) return;
+      if (ucus) ucusCiz(1);
+      belirBitir();
+    });
     async function belir(kameraUcsun){
-      const obj = current, E = await EFEKT; if(!E || obj !== current) return;
+      if (azHareket()) return;
+      const obj = current, E = await (EFEKT ||= efektAl()); if(!E || obj !== current || azHareket()) return;
       try { efekt = E.belirme(THREE, obj, { a: MIDZ != null ? TILT_N : 1, b: MIDZ != null ? MIDZ + c0.y + TILT_N * ZOFF : 0, iv: 2 || 5, sure: 3400 }); } catch(e){ console.error(e); efekt = null; }
       if(efekt && kameraUcsun) { ucus = { son: new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)), s: new THREE.Spherical() }; ucusCiz(0); }
     }

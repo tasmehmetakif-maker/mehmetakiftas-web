@@ -235,7 +235,7 @@ export async function vitrin(host, o = {}) {
       isikKoy(u.bas + u.yay * s / n); if (t >= 1) turBit(); else surer = true;
     }
     if (gec) {
-      gec.t = Math.min(1, gec.t + dt / .84); const s = yumusak(gec.t), { a, b } = gec;
+      gec.t = sabit ? 1 : Math.min(1, gec.t + dt / .84); const s = yumusak(gec.t), { a, b } = gec;
       for (const k of KAM) kam[k] = ara(a[k], b[k], s);
       kam.d = Math.exp(ara(Math.log(a.d), Math.log(b.d), s));
       if (gec.t >= 1) { kam = b; gec = null; if (turBekle) { const q = turBekle; turBekle = null; turBasla(q); surer = true; } } else surer = true;
@@ -244,6 +244,7 @@ export async function vitrin(host, o = {}) {
       const m = 1 - Math.exp(-dt * 6.5); ix += (hx - ix) * m; iy += (hy - iy) * m;                                 // zamana bağlı yaklaşma
       if (Math.abs(hx - ix) + Math.abs(hy - iy) < .0025) { ix = hx; iy = hy; } else surer = true;
     }
+    if (sabit && efekt) { efekt.bitir(); efekt = null; bitir(); }
     if (efekt) { if (efekt.kare(saat * 1000) >= 1) { efekt = null; bitir(); } else surer = true; }
     return surer;
   }
@@ -371,7 +372,7 @@ export async function vitrin(host, o = {}) {
     host.appendChild(el); S.el = el; oldu = true; boyut(true);
     const ro = new ResizeObserver(() => boyut()); ro.observe(host); temizlik.push(() => ro.disconnect());
     const io = new IntersectionObserver((g) => durum('ekrandisi', !g[g.length - 1].isIntersecting)); io.observe(host); temizlik.push(() => io.disconnect());
-    if (belir && EF) {
+    if (belir && EF && !azalt()) {
       try { sahne.updateMatrixWorld(true); efekt = EF.belirme(THREE, ag, { a: 1000, b: J.zmin, iv: J.aralik, saydam: true, sure: typeof o.belirme === 'number' ? o.belirme : 3000 }); } catch (e) { efekt = null; }
     }
     if (!efekt) { gor = azalt() ? 1 : 0; bitir(); }

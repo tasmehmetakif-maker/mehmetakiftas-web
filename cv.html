@@ -27,7 +27,9 @@
 <meta name="theme-color" content="#0C0E0D" media="(prefers-color-scheme: dark)" />
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261112" />
 <link rel="stylesheet" href="/tokens.css?v=20261214b" />
-<link rel="stylesheet" href="/doc.css?v=20261214b" />
+<link rel="stylesheet" href="/doc.css?v=20261220a" />
+<script src="/hareket.js?v=20261220a"></script>
+<link rel="stylesheet" href="/hareket.css?v=20261220a" />
 <style>
   /* ===== Özgeçmiş — tek kolon, yazdırılabilir (bilimsel monografi) ===== */
   .cv { width:min(100% - 2 * var(--gut), 54rem); margin-inline:auto; padding-top:clamp(36px,5vw,72px); }
@@ -117,7 +119,7 @@
       <a href="/yayinlar.html" data-i18n="doc2.nav.pubs">Yayınlar</a>
       <a href="/#projeler" data-i18n="doc2.nav.res">Araştırmalar</a>
     </nav>
-    <span id="lang-switch"></span>
+    <div class="fx-belge"><button class="fx-ac" type="button" hidden></button><span id="lang-switch"></span></div>
   </div></header>
   <main class="cv" id="main">
     <div class="top">
@@ -221,7 +223,7 @@
     <span class="dsign"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 29C11 29 14 24 19 15 22 9.5 26 9.5 29 14 31.5 18 33.5 20 37 20 43 20 45 29 60 29" fill="none" stroke="var(--accent,#E8491D)" stroke-width="6.2"/><path d="M4 43C12 43 15 37 20 30.5 23 26.5 26 27 29 30.5 32 34 34 35 38 35 45 35 47 43 60 43M4 57C13 57 17 51 21 46.5 24 43 27 43.5 30 46.5 33 49 35 49.5 39 49.5 46 49.5 49 57 60 57" fill="none" stroke="currentColor" stroke-width="6.2"/></svg><span>© 2026 · <b>Mehmet Akif Taş</b></span></span>
     <a class="dback dup" href="#ust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.2M8.8 3.6 13.2 8l-4.4 4.4"/></svg><span data-i18n="doc2.up">Başa dön</span></a>
   </div></footer>
-  <script src="/i18n.js?v=20261215d"></script>
+  <script src="/i18n.js?v=20261220a"></script>
   <script>
     /* Dil i18n.js'ten gelir. Bu sayfada çeviriler öğelerin data-en özniteliğindedir; iç içe data-en KULLANMA (innerHTML yazılır). */
     (function () {

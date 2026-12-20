@@ -10,9 +10,7 @@
 #inc, #inc-sonuc, .hud, .status { font-variant-numeric:tabular-nums; }
 
 /* Sayfalar arası yumuşak geçiş (destekleyen tarayıcılarda; hareket azaltma tercihinde yok) */
-@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }
+@view-transition { navigation:auto; }
 
 /* hareket azaltma: yer değiştiren geçişler kapanır, renk/saydamlık geçişleri kalır */
-@media (prefers-reduced-motion:reduce) {
-  *, *::before, *::after { transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, filter !important; }
-}
+:where(html[data-hareket="az"]) *, :where(html[data-hareket="az"]) *::before, :where(html[data-hareket="az"]) *::after { transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, filter !important; }

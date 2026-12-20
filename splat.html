@@ -11,6 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261214" />
 <script src="view-guard.js?v=ef99b8cabc"></script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261112" />
+<script src="/hareket.js?v=20261220a"></script>
 <link rel="stylesheet" href="/tokens.css?v=20261214b" />
 <style>
   /* ===== PAFTA — foto-gerçekçi görünüm (iframe). Renkler görüntüleyiciyle aynı. ===== */
@@ -80,7 +81,7 @@
   .spinner{width:38px;height:38px;margin:0 auto 18px;border-radius:50%;
     border:1.5px solid rgba(236,233,225,.2);border-top-color:var(--accent);animation:spin 1s linear infinite}
   /* hareket azaltmada yavaş döner (yükleniyor bilgisi kaybolmasın; kılavuz `motion`) */
-  @media (prefers-reduced-motion:reduce){.spinner{animation-duration:6s}.scrim,.panel,#boot,.hint{transition:opacity .2s}.panel{transform:none}}
+  html[data-hareket="az"] .spinner { animation-duration:6s } html[data-hareket="az"] :is(.scrim,.panel,#boot,.hint) { transition:opacity .2s } html[data-hareket="az"] .panel { transform:none }
   @keyframes spin{to{transform:rotate(360deg)}}
   .boot-card h1{font:400 1.3125rem/1.2 var(--serif);letter-spacing:-.015em;margin:0 0 8px}
   .boot-card p{font-size:.8rem;color:var(--muted);margin:0;line-height:1.5}

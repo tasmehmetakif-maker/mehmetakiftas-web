@@ -5,9 +5,9 @@
    ========================================================================================== */
 (function () {
   'use strict';
-  var doc = document, root = doc.documentElement, win = window, SURUM = '20261215';
-  var rmq = win.matchMedia ? matchMedia('(prefers-reduced-motion:reduce)') : { matches: false }, fine = win.matchMedia ? matchMedia('(hover:hover) and (pointer:fine)') : { matches: false };
-  function RM() { return rmq.matches; }
+  var doc = document, root = doc.documentElement, win = window, SURUM = '20261220a';
+  var fine = win.matchMedia ? matchMedia('(hover:hover) and (pointer:fine)') : { matches: false };
+  function RM() { return root.dataset.hareket === "az"; }
   function $(s, r) { return (r || doc).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
   function T(k, v) { return win.T ? win.T(k, v) : k; }
@@ -243,10 +243,16 @@
   })();
 
   /* ---------- Bölüm görünmesi ---------- */
+  var bolumGoz;
   function gorunme() {
-    var l = $$('[data-reveal]'); if (!('IntersectionObserver' in win) || RM()) { l.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (g) { g.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 });
-    l.forEach(function (e) { io.observe(e); });
+    var l = $$('[data-reveal]');
+    if (bolumGoz) bolumGoz.disconnect();
+    if (!('IntersectionObserver' in win) || RM()) { l.forEach(function (e) { e.classList.add('in'); }); return; }
+    bolumGoz = new IntersectionObserver(function (g, io) { g.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 });
+    l.forEach(function (e) {
+      if (e.getBoundingClientRect().top >= win.innerHeight) e.classList.remove('in');
+      bolumGoz.observe(e);
+    });
   }
 
   /* ==========================================================================================
@@ -480,6 +486,14 @@
     f.addEventListener('pointerleave', function () { if (mf === f) mercekKapat(); }); f.addEventListener('pointerdown', mercekKapat);
   });
   win.addEventListener('scroll', function () { if (mi) mercekIste(); }, { passive: true });
+
+  win.addEventListener('hareketdegisti', function () {
+    gorunme(); mercekKapat();
+    if (V.s && !V.hata) {
+      if (RM()) { V.s.isikDurdur(); V.s.boyut(); }
+      if (V.metin) V.metin();
+    }
+  });
 
   /* ---------- Klavye ---------- */
   doc.addEventListener('keydown', function (e) {
