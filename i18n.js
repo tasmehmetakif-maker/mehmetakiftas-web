@@ -226,7 +226,10 @@
     'ak.pub.alld': ['Özet, DOI, bildiriler ve kitap bölümleriyle', 'With abstracts, DOIs, proceedings and book chapters'],
 
     // ===== ANA SAYFA (index.html) — ek anahtarlar =====
-    'ak.doc.title': ['Dr. Öğr. Üyesi Mehmet Akif Taş — 3B Modeller ve Yayınlar', 'Asst. Prof. Dr. Mehmet Akif Taş — 3D Models and Publications'],
+    'erz.area': ['Erzincan coğrafyası ve 10 saha modeli', 'Geography of Erzincan and 10 field models'],
+    'erz.tool': ['Akademik teşvik hesaplama', 'Academic incentive calculator'],
+    'erz.cite': ['Otomatik atıf bulma', 'Automatic citation search'],
+    'ak.doc.title': ['Mehmet Akif Taş | Erzincan Coğrafyası, CBS ve 3B Modeller', 'Asst. Prof. Dr. Mehmet Akif Taş — 3D Models and Publications'],
     'ak.title': ['Dr. Öğr. Üyesi', 'Asst. Prof. Dr.'],
     'ak.pl.aria': ['Site yükleniyor', 'Loading site'],
     'ak.pl.eyebrow': ['Akademik Portföy · 3B Arazi Modelleri', 'Academic Portfolio · 3D Terrain Models'],
