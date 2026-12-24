@@ -39,7 +39,7 @@
     'ak.cite.by': ['Dizinlere göre atıf', 'Citations by index'],
     'ak.cite.c1': ['Kaynak', 'Source'], 'ak.cite.c2': ['Atıf', 'Citations'], 'ak.cite.other': ['Diğer kaynaklar', 'Other sources'],
     'ak.cite.works': ['Yayın', 'Publications'],
-    'ak.cite.src': ['Kaynak: AVESİS ve Google Scholar (son güncelleme: 15.12.2026). Toplam atıf, AVESİS\'in bildirdiği sayıdır.', 'Sources: AVESİS and Google Scholar (last updated: 15 Dec 2026). The total is the figure reported by AVESİS.'],
+    'ak.cite.src': ['Kaynak: AVESİS ve Google Scholar (son güncelleme: 24.12.2026). Toplam atıf, AVESİS\'in bildirdiği sayıdır.', 'Sources: AVESİS and Google Scholar (last updated: 24 Dec 2026). The total is the figure reported by AVESİS.'],
     'ak.cite.oa': ['OpenAlex (canlı)', 'OpenAlex (live)'],
     'ak.cite.oacit': ['atıf', 'citations'],
     'ak.proj.h2': ['Projeler', 'Projects'],
